@@ -89,9 +89,9 @@ h2 { font: 700 20px/1.2 var(--display); margin: 0; letter-spacing: -.01em; }
 .step h3 { margin: 0; font: 700 15px/1.3 var(--display); }
 .step p { margin: 0; color: var(--muted); font-size: 14px; }
 .step .n { font: 500 12px var(--mono); color: var(--accent); }
-.sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sheets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .sheets img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 6px; border: 1px solid var(--line); }
-.sheets img.wide { grid-column: span 3; aspect-ratio: 16/9; object-fit: cover; }
+.sheets img.wide { grid-column: span 4; aspect-ratio: 16/9; object-fit: cover; }
 .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13.5px; }
 .facts li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
 .facts li span:last-child { font: 500 12.5px var(--mono); color: var(--muted); text-align: right; }
@@ -148,16 +148,16 @@ kbd { font: 500 11.5px var(--mono); border: 1px solid var(--line); border-bottom
       <div class="step">
         <span class="n">1 · generate</span>
         <h3>Atlases, not one drawing</h3>
-        <p>Nano Banana 2.1 with the blog's hybrid examples attached: Raka turned three-quarters, his body in nine pieces with whole arms and legs, twelve heads (expressions plus a looking-down angle), nine hands, and the empty park.</p>
+        <p>Nano Banana 2.1 with the blog's hybrid examples attached: Raka turned three-quarters, his body in pieces with whole legs, twelve heads (expressions plus a looking-down angle), twelve drawn arm poses with their hands, and the empty park.</p>
         <div class="sheets" id="sheets"></div>
       </div>
       <div class="step">
         <span class="n">2 · rig</span>
-        <h3>Bending meshes on bones</h3>
-        <p>Each arm and leg is one drawing on a grid of triangles, weighted across two or three bones, so elbows and knees bend instead of hinging. The hair and the shirt hem have bones of their own that trail behind.</p>
+        <h3>Drawn poses on bending meshes</h3>
+        <p>Each leg is one drawing on a grid of triangles, weighted across three bones, so knees bend instead of hinging. Each arm comes from an atlas of drawn poses: the animation travels between poses and every frame bends the nearest drawing onto the bones, so the phone at his chest is a drawing, not a rotated stick.</p>
         <ul class="facts">
           <li><span>Bones</span><span>19, with hair and hem</span></li>
-          <li><span>Atlases</span><span>12 + 5 heads, 9 hands</span></li>
+          <li><span>Atlases</span><span>12 + 5 heads, 12 arm poses</span></li>
           <li><span>Legs</span><span>two-bone IK, feet planted on the path</span></li>
           <li><span>Renderer</span><span>WebGL, skinned on the CPU</span></li>
         </ul>
@@ -181,6 +181,7 @@ const SHEETS = /*SHEETS*/;
 
 const PIECES = /*PIECES*/;   // name -> data URI
 const META = /*META*/;       // name -> {size, align?}
+const ARMS = /*ARMS*/;       // arm drawing -> {arm, group, scale, joints[shoulder, elbow, wrist, tip], shoulder}
 
 // ---------- tiny 2D affine maths: [a, b, c, d, e, f] maps (x, y) to (a x + c y + e, b x + d y + f)
 const M = {
@@ -264,13 +265,46 @@ for (const n of FRONT_NAMES) {
 Object.assign(DRAWINGS, {
   torso: { img: 'torso', P: place(0, 0), w: 'torso' },
   hips: { img: 'hips', P: place(10, 295), w: ['root'] },
-  armN: { img: 'armN', P: place(-17, 37), w: ['upperN', 'foreN'] },
-  armF: { img: 'armF', P: place(145, 28), w: ['upperF', 'foreF'] },
   legN: { img: 'legN', P: place(-20, 330), w: ['thighN', 'shinN', 'footN'] },
   legF: { img: 'legF', P: place(126.6, 309.8, 0.88), w: ['thighF', 'shinF', 'footF'] },
 });
-for (const [k, v] of Object.entries(HANDS)) DRAWINGS[k] = { ...v, w: [k.startsWith('handN') ? 'handN' : 'handF'] };
-const ORDER = ['armF', 'handF', 'legF', 'legN', 'hips', 'head', 'torso', 'armN', 'handN'];
+const ORDER = ['armF', 'legF', 'legN', 'hips', 'head', 'torso', 'armN'];
+
+// ---------- arms: an atlas of drawn poses, each skinned from its own rest pose ----------
+const ARM = {};
+for (const [name, a] of Object.entries(ARMS)) {
+  const [sh] = a.joints;
+  const j = a.joints.map(([x, y]) => [a.shoulder[0] + a.scale * (x - sh[0]), a.shoulder[1] + a.scale * (y - sh[1])]);
+  const ang = [0, 1, 2].map((k) => Math.atan2(j[k + 1][1] - j[k][1], j[k + 1][0] - j[k][0]));
+  const len = [0, 1, 2].map((k) => Math.hypot(j[k + 1][0] - j[k][0], j[k + 1][1] - j[k][1]));
+  const Bd = [0, 1, 2].map((k) => M.mul(M.t(j[k][0], j[k][1]), M.r(ang[k])));
+  ARM[name] = { ...a, name, j, len, Binv: Bd.map(M.inv), segs: [0, 1, 2].map((k) => [j[k], j[k + 1]]),
+    par: { u: ang[0] / D2R, f: wrap(ang[1] - ang[0]) / D2R, h: wrap(ang[2] - ang[1]) / D2R, l0: len[0], l1: len[1], l2: len[2] } };
+  DRAWINGS[name] = { img: name, P: M.mul(M.t(a.shoulder[0], a.shoulder[1]), M.mul(M.s(a.scale), M.t(-sh[0], -sh[1]))), w: 'arm', arm: name };
+}
+const angd = (a, b) => ((((b - a) % 360) + 540) % 360) - 180;
+function armParams(t, keys) {
+  if (t <= keys[0][0]) return { ...ARM[keys[0][1]].par };
+  for (let i = 1; i < keys.length; i++) {
+    const [t1, n1, e = 'io'] = keys[i];
+    if (t <= t1) {
+      const [t0, n0] = keys[i - 1];
+      const a = ARM[n0].par, b = ARM[n1].par, u = E[e]((t - t0) / (t1 - t0));
+      return { u: a.u + angd(a.u, b.u) * u, f: a.f + angd(a.f, b.f) * u, h: a.h + angd(a.h, b.h) * u,
+        l0: lerp(a.l0, b.l0, u), l1: lerp(a.l1, b.l1, u), l2: lerp(a.l2, b.l2, u) };
+    }
+  }
+  return { ...ARM[keys[keys.length - 1][1]].par };
+}
+function nearestArm(arm, group, q) {
+  let best = null, bd = 1e9;
+  for (const a of Object.values(ARM)) {
+    if (a.arm !== arm || a.group !== group) continue;
+    const dd = Math.abs(angd(a.par.u, q.u)) + 1.5 * Math.abs(angd(a.par.f, q.f)) + 0.4 * Math.abs(angd(a.par.h, q.h));
+    if (dd < bd) { bd = dd; best = a.name; }
+  }
+  return best;
+}
 
 // ---------- the photograph's camera ----------
 const W = 1376, H = 774, HORIZON = 435, EYE = 1.6, F = 1039.5 / 1.6, CX = 690, MAN = 1.7;
@@ -385,10 +419,8 @@ function pose(t) {
   // arms swing against the legs, the forearms drag a little behind
   const sw = (lag) => { const s2 = stepPhase(Math.max(0, d - lag)); return (s2.foot === 0 ? 1 : -1) * Math.cos(Math.PI * s2.q); };
   const armA = 13 * amp;
-  P.rot.upperN = armA * sw(0.05);
-  P.rot.upperF = -armA * sw(0.05) * 0.8;
-  P.rot.foreN = -6 * amp - 14 * amp * Math.max(0, -sw(0.12));
-  P.rot.foreF = -6 * amp - 12 * amp * Math.max(0, sw(0.12));
+  P.swN = [armA * sw(0.05), -4 * amp - 12 * amp * Math.max(0, -sw(0.12))];
+  P.swF = [-armA * sw(0.05) * 0.8, -4 * amp - 10 * amp * Math.max(0, sw(0.12))];
   // head and hair follow the body a beat later
   const sh = stepPhase(Math.max(0, d - 0.08));
   P.rot.neck = 2.5 * amp + 1.2 * amp * Math.cos(2 * Math.PI * (sh.q - 0.62));
@@ -402,33 +434,37 @@ function pose(t) {
   add('root', idle * 1.0 * Math.sin((2 * Math.PI * t) / 6.2));
   add('spine', -idle * 0.8 * Math.sin((2 * Math.PI * t) / 6.2 + 0.6));
   add('neck', idle * 1.2 * Math.sin((2 * Math.PI * t) / 4.7 + 1.3));
-  add('upperN', idle * 1.2 * br); add('upperF', -idle * 1.0 * br);
+  P.brA = idle * 1.2 * br;
 
   // the buzz in the pocket while he walks: a glance down
   add('neck', 9 * bump(t, 3.45, 4.6));
 
-  // near arm: into the pocket, phone up to the chest, phone back down to the side
-  add('upperN', k(t, [[5.0, 0], [5.3, 8], [5.55, 6], [6.05, -30, 'back'], [10.3, -30], [10.9, 2]]));
-  add('foreN', k(t, [[5.0, 0], [5.3, -6], [5.55, -18], [6.05, -112, 'back'], [10.3, -112], [10.9, -16]]));
-  P.vN = t >= 5.25 && t < 5.55 ? 'handN_fist' : t >= 5.55 ? 'handN_phone' : 'handN';
-  P.rot.handN = t >= 5.55 ? k(t, [[5.55, 30], [6.05, 26], [10.3, 26], [10.9, 132]]) : 0;
+  // near arm: drawn poses (hang, pocket, phone halfway, phone at the chest, phone low)
+  const qN = armParams(t, [[0, 'N_hang'], [5.0, 'N_hang'], [5.3, 'N_pocket'], [5.5, 'N_pocket'], [5.78, 'N_half'],
+    [6.1, 'N_chest', 'back'], [10.25, 'N_chest'], [10.6, 'N_half'], [11.0, 'N_low', 'o']]);
+  P.groupN = t < 5.52 ? 'free' : 'phone';
   const buzz2 = t > 7.3 && t < 7.75 ? Math.sin(2 * Math.PI * 24 * t) * (1 - (t - 7.3) / 0.45) : 0;
-  add('handN', 5 * buzz2);
-
+  qN.h += 6 * buzz2;
+  P.qN = qN;
+  P.rot.upperN = 0; P.rot.foreN = 0;
   // head: down to read, then the news
   add('neck', k(t, [[5.6, 0], [6.1, 10], [7.85, 10], [8.0, 14], [8.3, -8, 'back'], [9.0, -2], [10.4, -2], [10.8, 0]]));
   add('spine', k(t, [[5.6, 0], [6.1, -3], [7.85, -3], [8.1, -7], [8.35, 3, 'back'], [8.9, 0]]));
   P.sy.spine = 1 + 0.035 * bump(t, 8.15, 8.6) - 0.02 * bump(t, 7.9, 8.2);
   add('hair', 9 * bump(t, 8.2, 8.7) - 6 * bump(t, 9.1, 9.45));
 
-  // far arm: flinch at the news, wind up, punch up, two pumps, then wave
-  add('upperF', k(t, [[8.1, 0], [8.4, -28, 'back'], [8.8, -10], [9.05, 18], [9.3, -168, 'back'], [10.2, -168], [10.55, -140, 'io'], [12.6, -140], [13.2, -2, 'io']]));
-  const pumps = 38 * (bump(t, 9.45, 9.75) + bump(t, 9.8, 10.1));
-  const wv = Math.sin(2 * Math.PI * 1.9 * (t - 10.6));
-  const waveOn = clamp((t - 10.6) / 0.25) * clamp((12.55 - t) / 0.3);
-  add('foreF', k(t, [[8.1, 0], [8.4, -20], [8.8, -10], [9.05, -70], [9.3, -12, 'back'], [10.2, -12], [10.55, -38], [12.6, -38], [13.2, -6]]) - pumps + 24 * wv * waveOn);
-  P.vF = t >= 9.0 && t < 10.4 ? 'handF_fist' : t >= 10.4 && t < 12.95 ? (wv * waveOn > 0.15 ? 'handF_wave2' : 'handF_wave') : 'handF';
-  add('handF', t >= 10.4 && t < 12.95 ? -8 * wv * waveOn : 0);
+  // far arm: startle, wind up, punch up, pump twice, then wave between two drawn waves
+  const qF = armParams(t, [[0, 'F_hang'], [8.15, 'F_hang'], [8.42, 'F_startle', 'back'], [8.8, 'F_startle'], [9.02, 'F_hang'],
+    [9.12, 'F_pump'], [9.34, 'F_cheer', 'back'], [9.5, 'F_cheer'], [9.64, 'F_pump'], [9.8, 'F_cheer', 'back'], [9.94, 'F_pump'],
+    [10.1, 'F_cheer', 'back'], [10.3, 'F_cheer'], [10.6, 'F_wave'], [10.60, 'F_wave'], [10.87, 'F_wave2'], [11.14, 'F_wave'], [11.41, 'F_wave2'], [11.68, 'F_wave'], [11.95, 'F_wave2'], [12.22, 'F_wave'], [12.95, 'F_hang', 'io']]);
+  P.groupF = t >= 9.05 && t < 10.45 ? 'fist' : 'open';
+  P.qF = qF;
+  P.rot.upperF = 0; P.rot.foreF = 0;
+
+  P.qN.u += P.swN[0] + P.brA; P.qN.f += P.swN[1];
+  P.qF.u += P.swF[0] - P.brA; P.qF.f += P.swF[1];
+  P.drawN = nearestArm('armN', P.groupN, P.qN);
+  P.drawF = nearestArm('armF', P.groupF, P.qF);
 
   // faces: the head's atlas, with the turn to camera hidden on a blink
   let face = step(t, [[0, 'face_neutral'], [3.55, 'face_talk'], [3.8, 'face_neutral'], [5.9, 'face_down'], [6.7, 'face_down_worried'],
@@ -504,6 +540,21 @@ function solve(P) {
     world(fiB);
   }
   for (const n of ['spine', 'chest', 'hem', 'neck', 'head', 'hair', 'upperF', 'foreF', 'handF', 'upperN', 'foreN', 'handN']) world(BI[n]);
+  const Wc = Wm[BI.chest], cb = bind[BI.chest];
+  const crot = M.ang(Wc) - cb.ang;
+  P.armW = {};
+  for (const [arm, q, dn] of [['armN', P.qN, P.drawN], ['armF', P.qF, P.drawF]]) {
+    const d = ARM[dn];
+    const sh = M.ap(M.mul(Wc, cb.Binv), d.shoulder[0], d.shoulder[1]);
+    const a0 = crot + q.u * D2R, a1 = a0 + q.f * D2R, a2 = a1 + q.h * D2R;
+    const el = [sh[0] + q.l0 * Math.cos(a0), sh[1] + q.l0 * Math.sin(a0)];
+    const wr = [el[0] + q.l1 * Math.cos(a1), el[1] + q.l1 * Math.sin(a1)];
+    const tip = [wr[0] + q.l2 * Math.cos(a2), wr[1] + q.l2 * Math.sin(a2)];
+    const Wk = [M.mul(M.t(sh[0], sh[1]), M.mul(M.r(a0), M.s(q.l0 / d.len[0], 1))),
+      M.mul(M.t(el[0], el[1]), M.mul(M.r(a1), M.s(q.l1 / d.len[1], 1))),
+      M.mul(M.t(wr[0], wr[1]), M.r(a2))];
+    P.armW[arm] = { K: Wk.map((w, k) => M.mul(w, d.Binv[k])), pts: [sh, el, wr, tip], name: dn };
+  }
   return Wm.map((w, i) => M.mul(w, bind[i].Binv));   // skinning matrices
 }
 
@@ -514,6 +565,15 @@ function weightsFor(d, x, y) {
   if (d.w === 'head') {
     const h = clamp((-95 - y) / 80) * 0.75;
     return [[BI.head, 1 - h], [BI.hair, h]];
+  }
+  if (d.w === 'arm') {
+    const ws = ARM[d.arm].segs.map(([a, b]) => {
+      const vx = b[0] - a[0], vy = b[1] - a[1];
+      const u = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy));
+      return Math.pow(1 / (Math.hypot(x - (a[0] + u * vx), y - (a[1] + u * vy)) + 6), 5);
+    });
+    const sum = ws[0] + ws[1] + ws[2];
+    return ws.map((w, k) => [k, w / sum]);
   }
   if (d.w === 'torso') {
     const hem = smooth(clamp((y - 262) / 75)) * 0.75;
@@ -539,7 +599,7 @@ function buildMesh(name) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const cx = c.getContext('2d'); cx.drawImage(im, 0, 0);
   const alpha = cx.getImageData(0, 0, w, h).data;
-  const cell = d.w === 'head' || d.w === 'torso' || Array.isArray(d.w) && d.w.length > 1 ? 16 : 1e9;
+  const cell = d.w === 'head' || d.w === 'torso' || d.w === 'arm' || Array.isArray(d.w) && d.w.length > 1 ? 16 : 1e9;
   const nx = Math.max(1, Math.ceil(w / cell)), ny = Math.max(1, Math.ceil(h / cell));
   const used = (i, j) => {
     const x0 = Math.floor((i * w) / nx), x1 = Math.ceil(((i + 1) * w) / nx), y0 = Math.floor((j * h) / ny), y1 = Math.ceil(((j + 1) * h) / ny);
@@ -651,8 +711,8 @@ function quad(m, w, h, uvs) {
 let showRig = false;
 function slotDrawing(slot, P) {
   if (slot === 'head') return P.face;
-  if (slot === 'handN') return P.vN;
-  if (slot === 'handF') return P.vF;
+  if (slot === 'armN') return P.drawN;
+  if (slot === 'armF') return P.drawF;
   return slot;
 }
 function render(t) {
@@ -676,7 +736,7 @@ function render(t) {
   for (const slot of ORDER) {
     const name = slotDrawing(slot, P);
     const mesh = MESH[name];
-    const out = skin(mesh, K, place);
+    const out = skin(mesh, DRAWINGS[name].w === 'arm' ? P.armW[slot].K : K, place);
     draw(out, mesh.uv, mesh.idx, TEX[DRAWINGS[name].img]);
     drawn.push(mesh);
   }
@@ -722,7 +782,7 @@ function render(t) {
     ox.drawImage(IMG.fx_bubble_coin, -14, -IMG.fx_bubble_coin.height);
   }
   if (P.fx.sparkle > 0) {
-    const hp = M.ap(boneW('handF'), 0, 0);
+    const hp = M.ap(place, P.armW.armF.pts[3][0], P.armW.armF.pts[3][1]);
     const sc = P.S * dpr * P.cam.z * 0.8 * P.fx.sparkle * (0.85 + 0.15 * Math.sin(t * 18));
     ox.globalAlpha = P.fx.sparkle;
     ox.setTransform(sc, 0, 0, sc, hp[0] + 90 * P.S * dpr, hp[1] - 70 * P.S * dpr);
@@ -737,7 +797,7 @@ function render(t) {
     }
   };
   if (P.fx.pocket > 0) arcs(M.mul(place, M.t(40, 330)), P.fx.pocket, 40);
-  if (P.fx.buzz > 0) arcs(M.mul(boneW('handN'), M.mul(M.r(-Math.PI / 2), M.t(0, 0))), P.fx.buzz, 70);
+  if (P.fx.buzz > 0) { const tp = P.armW.armN.pts[3]; arcs(M.mul(place, M.t(tp[0], tp[1])), P.fx.buzz, 70); }
   ox.globalAlpha = 1;
   if (showRig) drawRig(P, drawn);
   if (P.fade > 0) { ox.setTransform(1, 0, 0, 1, 0, 0); ox.fillStyle = `rgba(0,0,0,${P.fade})`; ox.fillRect(0, 0, ov.width, ov.height); }
@@ -758,8 +818,14 @@ function drawRig(P, drawn) {
   const pt = (i) => M.ap(M.mul(P.place, M.mul(P.K[i], bind[i].B)), 0, 0);
   const tip = (i) => M.ap(M.mul(P.place, M.mul(P.K[i], bind[i].B)), bind[i].len, 0);
   ox.lineWidth = 3 * dpr; ox.strokeStyle = 'rgba(255,165,30,0.95)';
-  bind.forEach((b, i) => { if (b.name === 'root') return; const a = pt(i), c = tip(i); ox.beginPath(); ox.moveTo(a[0], a[1]); ox.lineTo(c[0], c[1]); ox.stroke(); });
-  bind.forEach((b, i) => { const a = pt(i); ox.fillStyle = '#fff'; ox.beginPath(); ox.arc(a[0], a[1], 4.5 * dpr, 0, 7); ox.fill(); ox.stroke(); });
+  const hide = /^(upper|fore|hand)/;
+  bind.forEach((b, i) => { if (b.name === 'root' || hide.test(b.name)) return; const a = pt(i), c = tip(i); ox.beginPath(); ox.moveTo(a[0], a[1]); ox.lineTo(c[0], c[1]); ox.stroke(); });
+  bind.forEach((b, i) => { if (hide.test(b.name)) return; const a = pt(i); ox.fillStyle = '#fff'; ox.beginPath(); ox.arc(a[0], a[1], 4.5 * dpr, 0, 7); ox.fill(); ox.stroke(); });
+  for (const a of Object.values(P.armW)) {
+    const q = a.pts.map(([x, y]) => M.ap(P.place, x, y));
+    ox.strokeStyle = 'rgba(255,165,30,0.95)'; ox.beginPath(); q.forEach((p, i) => (i ? ox.lineTo(p[0], p[1]) : ox.moveTo(p[0], p[1]))); ox.stroke();
+    q.slice(0, 3).forEach((p) => { ox.fillStyle = '#fff'; ox.beginPath(); ox.arc(p[0], p[1], 4.5 * dpr, 0, 7); ox.fill(); ox.stroke(); });
+  }
   // planted feet
   ox.fillStyle = 'rgba(255,80,80,0.9)';
   for (const n of ['footN', 'footF']) { const a = pt(BI[n]); ox.beginPath(); ox.arc(a[0], a[1], 3 * dpr, 0, 7); ox.fill(); }
@@ -838,7 +904,7 @@ function buildUI() {
     if (e.key === 'b' || e.key === 'B') $('bones').click();
   });
   const sheets = $('sheets');
-  for (const [name, alt, wide] of [['parts', 'Body pieces sheet'], ['faces', 'Twelve heads sheet'], ['hands', 'Hands sheet'], ['plate', 'Empty park photograph', true]]) {
+  for (const [name, alt, wide] of [['parts', 'Body pieces sheet'], ['faces', 'Twelve heads sheet'], ['hands', 'Near arm poses'], ['hands2', 'Far arm poses'], ['plate', 'Empty park photograph', true]]) {
     const im = new Image(); im.src = SHEETS[name]; im.alt = alt; im.loading = 'lazy'; if (wide) im.className = 'wide'; sheets.append(im);
   }
 }
