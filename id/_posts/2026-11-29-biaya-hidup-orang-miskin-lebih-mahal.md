@@ -1,0 +1,129 @@
+---
+title: "Kenapa biaya hidup lebih mahal bagi orang miskin?"
+description: "Kopi kekinian Rp50.000 jelas lebih mahal daripada kopi sachet Rp5.000, tetapi siapa yang sebenarnya paling terbebani oleh biaya hidup sehari-hari?"
+date: 2026-11-29 09:00:00 +0800
+tags: [finance]
+image: /assets/img/og/biaya-hidup-orang-miskin-lebih-mahal.jpg
+image_alt: "Perempuan berhijab di konter kedai kopi memegang kopi es tinggi di satu tangan dan sachet kopi di tangan lain, tersenyum dengan bola lampu di balon ucapan"
+translation: poverty-premium
+keywords: [kenapa biaya hidup lebih mahal bagi orang miskin, poverty premium, pajak kemiskinan, harga sachet lebih mahal, bunga pinjol, PPN bahan pokok]
+bmc_message: "Kopi kekinian atau kopi sachet, dua-duanya membuat saya terus menulis. Traktir saya salah satunya!"
+---
+
+**Singkatnya:** orang miskin membayar lebih mahal untuk kebutuhan yang sama lewat empat jalur: kemasan kecil yang lebih mahal per satuan, barang murah yang cepat rusak, pinjaman berbunga tinggi, dan PPN yang memakan porsi penghasilan lebih besar bagi rumah tangga yang menghabiskan seluruh gajinya. Indonesia sudah punya awal yang baik lewat pembebasan PPN bahan pokok. Kemasan kecil, barang murah dan bunga pinjaman lahir dari cara pasar bekerja, sedangkan PPN lahir dari rancangan pajak, sehingga yang tersisa adalah pertanyaan seberapa jauh pemerintah perlu turun tangan.
+{: .tldr}
+
+* TOC
+{:toc}
+
+## Siapa yang paling terbebani biaya hidup sehari-hari?
+
+Kalau bicara soal hidup yang mahal, kebanyakan orang langsung teringat pada gaya hidup orang kaya. Segelas kopi kekinian Rp50.000 jelas jauh lebih mahal daripada kopi *sachet* Rp5.000, tetapi bagi orang kaya itu pilihan: kopi *sachet* selalu terjangkau, dan harga yang lebih tinggi itu membeli mutu serta kenyamanan. Bagi orang miskin, keadaannya terbalik. Masalahnya bukan hanya di kopi, melainkan juga di kebutuhan sehari-hari yang lain. Untuk banyak kebutuhan itu, pilihan yang paling hemat justru menuntut uang lebih banyak di awal, dan uang itulah yang tidak mereka punya. Kemasan besar yang lebih murah per satuan sering tidak sanggup mereka beli, barang murah kerap cepat rusak sehingga harus membeli lagi, dan pinjaman yang bisa mereka akses biasanya berbunga lebih tinggi.
+
+<figure>
+<img src="/assets/img/ppr-ill-kopi-pilihan-id.webp" alt="Perempuan muda berhijab di konter kedai kopi memegang kopi es tinggi di satu tangan dan sachet kopi di tangan lain, tersenyum, dengan bola lampu dalam balon ucapan" width="1456" height="1087" loading="lazy">
+</figure>
+
+Beban itu dikenal sebagai *poverty premium*, yaitu biaya tambahan yang harus dibayar orang miskin untuk kebutuhan yang sama, hanya karena uangnya sedikit. Kadang disebut juga pajak kemiskinan, meski bukan pajak yang dipungut pemerintah. Sebagian penyebabnya melekat pada cara sistem bekerja, sebagian lagi muncul tanpa disengaja siapa pun, tetapi yang paling berat menanggungnya tetap orang miskin. Tulisan ini membahas empat penyebabnya: kemasan kecil, barang murah yang cepat rusak, bunga pinjaman, dan PPN.
+
+## Kenapa kemasan kecil lebih mahal per gram?
+
+Kemasan kecil ada karena alasan yang masuk akal: praktis dibawa, murah untuk mencoba produk baru, dan pas bagi orang yang hanya butuh sedikit. Bagi orang miskin, kemasan kecil adalah satu-satunya pilihan, karena kemasan besar menghabiskan uang belanja minggu ini.
+
+Contohnya, di minimarket yang sama, satu *sachet* deterjen 40 g dijual Rp1.500, atau Rp37,5 per gram. Deterjen merek yang sama dalam kemasan 1,8 kg dijual Rp50.000, atau sekitar Rp27,8 per gram, sehingga *sachet* itu sekitar 35% lebih mahal per gram.
+
+<figure>
+<img src="/assets/img/ppr-ill-deterjen-rak-id.webp" alt="Di lorong minimarket, perempuan berhijab yang membawa keranjang menyobek satu sachet deterjen dari untaian gantung; label harganya Rp1.500 untuk sachet dan Rp50.000 untuk kemasan 1,8 kg di rak" width="1456" height="1087" loading="lazy">
+</figure>
+
+Pola yang sama muncul di Amerika Serikat. Orhun dan Palazzolo meneliti data penjualan Nielsen untuk tisu toilet dan menemukan bahwa pembeli berpenghasilan rendah membayar sekitar 5,5% lebih mahal per gulung daripada kalau mereka berbelanja seperti pembeli berpenghasilan tinggi, yaitu membeli kemasan besar dan menimbun saat diskon.[^orhun] Kebiasaan memilih merek yang lebih murah sebenarnya menghemat sekitar 11%, tetapi separuhnya habis oleh kemasan kecil dan diskon yang terlewat. Penyebabnya keterbatasan uang tunai, bukan salah hitung: ketika uang lebih longgar, misalnya setelah gajian, mereka juga membeli kemasan besar.
+
+## Kenapa barang murah bisa berujung lebih mahal?
+
+Harga mahal belum tentu berarti lebih baik: iPhone yang mahal itu pun tidak lebih unggul daripada Samsung Galaxy yang harganya setara 😛. Meski begitu, di bawah ambang harga tertentu, barang yang terlalu murah memang bermutu lebih rendah, cepat rusak dan harus dibeli lagi.
+
+Gagasan bahwa barang murah justru berujung lebih mahal dirumuskan dengan rapi oleh Terry Pratchett dalam novel *Men at Arms* (1993), lewat "teori sepatu bot" Kapten Sam Vimes. Sepatu bot kulit yang bagus harganya 50 dolar dan awet bertahun-tahun, sedangkan sepatu bot murah seharga 10 dolar hanya bertahan satu atau dua musim sebelum bocor. Dalam sepuluh tahun, orang yang selalu membeli sepatu bot murah menghabiskan uang dua kali lipat dan kakinya tetap basah.[^boots]
+
+Sekarang, mari kita hitung dengan harga sepatu di Indonesia. Contohnya, sepatu PU seharga Rp200.000 bertahan sekitar 18 bulan, sedangkan sepatu kulit asli *full-grain* dengan jahitan *Goodyear welt* (solnya bisa diganti) seharga Rp800.000 bertahan 15 tahun, dengan biaya resol Rp150.000 setiap 5 tahun.
+
+<figure>
+<img src="/assets/img/ppr-ill-sepatu-toko-id.webp" alt="Di toko sepatu sebuah mal, pemuda berkacamata duduk di bangku menimbang sepatu mengilap murah berlabel Rp200.000 dan sepatu kulit berjahit berlabel Rp800.000" width="1456" height="1087" loading="lazy">
+</figure>
+
+| Dalam 15 tahun | Sepatu PU | Sepatu kulit *full-grain* |
+| --- | --- | --- |
+| Pembelian | 10 pasang × Rp200.000 | 1 pasang × Rp800.000 |
+| Resol | tidak ada | 2 kali × Rp150.000 |
+| Total | Rp2 juta | Rp1,1 juta |
+| Per tahun | sekitar Rp133 ribu | sekitar Rp73 ribu |
+
+Selisihnya sekitar Rp60 ribu setahun, belum termasuk keuntungan lain. Kulit yang baik justru bertambah bagus seiring umur (*patina*), bisa dirawat dan diperbaiki, dan lebih nyaman dipakai.
+
+Kalau membeli barang, saya mengincar titik tengah (*sweet spot*): biasanya bukan yang termahal, tetapi jarang juga yang termurah. Ketika baru tiba di Australia, saya membeli panci murah seharga A$7. Baru tiga bulan, lapisan antilengketnya (*non-stick*) sudah terkelupas, dan mungkin malah kurang baik untuk kesehatan saya. Saya lalu beralih ke panci *stainless steel* seharga A$30, dan hampir setahun kemudian panci itu masih bagus.
+
+Yang menghalangi orang miskin membeli sepatu yang lebih awet adalah harga di muka. Dalam hitungan sepatu tadi, orang yang punya Rp800.000 menghemat sekitar Rp60 ribu setiap tahun, sedangkan orang yang minggu ini hanya punya Rp200.000 terpaksa membeli sepatu PU lagi dan lagi.
+
+## Kenapa meminjam uang pun lebih mahal bagi orang miskin?
+
+Utang ada dalam hidup semua orang, kaya maupun miskin. Bedanya, bagi orang kaya utang adalah pilihan, sedangkan bagi orang miskin utang adalah keharusan. Tulisan [Orang miskin punya utang, kelas menengah menabung, orang kaya punya utang?](/id/utang-baik-atau-buruk/) membahas kenapa orang kaya sengaja berutang. Di sini, mari kita bandingkan biaya utang untuk tiga kelompok.
+
+<figure>
+<img src="/assets/img/ppr-ill-darurat-bengkel-id.webp" alt="Di bengkel motor, bapak berbatik dan berkacamata menyodorkan kartu, sementara perempuan muda berhijab berjaket pengemudi yang cemas mengangkat ponsel bertuliskan CAIR!, dan seorang montir berlutut di dekat skuter" width="1456" height="1087" loading="lazy">
+</figure>
+
+Contohnya, motor mogok dan bengkel menagih Rp1,5 juta.
+
+**Orang kaya.** Tagihan itu dibayar dengan kartu kredit. Selama masa bebas bunga sekitar 50 hari, uangnya tetap di deposito. Kalau deposito berbunga 3,75% setahun (sama dengan tingkat bunga penjaminan LPS untuk simpanan rupiah di bank umum),[^lps] uang Rp1,5 juta itu menghasilkan sekitar Rp7.700 (Rp1,5 juta × 3,75% × 50/365), belum termasuk poin kartu. Biaya pinjamannya negatif, karena bunga kartu kredit tidak pernah ditagih selama tagihan lunas sebelum jatuh tempo.
+
+**Kelas menengah.** Tagihan itu dibayar dari dana darurat sendiri, sehingga biayanya hanya bunga yang batal didapat dari dana tersebut. Untuk kebutuhan yang lebih besar, kelas menengah bisa memakai kredit berjaminan yang bunganya jauh lebih rendah, seperti KPR dan kredit kendaraan.
+
+**Orang miskin.** Tanpa dana darurat, pilihannya pinjol. Sejak 1 Januari 2025, pinjol legal untuk keperluan konsumtif boleh memungut bunga dan biaya sampai 0,3% per hari untuk tenor sampai 6 bulan, dengan total termasuk denda maksimal 100% dari pokok.[^ojk] Pinjaman Rp1,5 juta selama 30 hari bisa berbiaya Rp135.000, sekitar 9% sebulan. Pinjol ilegal tidak punya batas sama sekali, dan penagihannya kasar. Tagihan bengkel yang sama menghasilkan Rp7.700 dalam 50 hari bagi orang kaya, tetapi menelan Rp135.000 dalam 30 hari dari orang miskin.
+
+Keadaan darurat membuat selisih ini makin lebar. Orang kaya dan kelas menengah punya penyangga, sedangkan orang miskin harus meminjam dengan bunga paling berat justru ketika mereka paling tidak sanggup membayarnya.
+
+## Kenapa PPN lebih berat bagi rumah tangga berpenghasilan rendah?
+
+Pajak Pertambahan Nilai (<span markdown="0">PPN</span>), juga disebut pajak barang dan jasa atau <span markdown="0">GST</span> di beberapa negara, dipungut dari banyak pembelian dan sudah termasuk dalam harga di rak. Pajak seperti ini bersifat regresif, artinya mengambil porsi penghasilan yang makin kecil ketika penghasilan naik.
+
+Penyebabnya ada di cara orang membelanjakan uang. Rumah tangga berpenghasilan rendah menghabiskan hampir seluruh penghasilannya untuk konsumsi, sehingga sebagian besar penghasilannya ikut terkena PPN. Rumah tangga berpenghasilan tinggi bisa mengikuti aturan 50/30/20 (50% kebutuhan, 30% keinginan, 20% tabungan),[^warren] dan tabungan itu tidak terkena PPN. Rumah tangga berpenghasilan rendah juga bisa membayar sedikit atau tidak sama sekali PPh 21, karena penghasilan di bawah PTKP tidak dipajaki, tetapi mereka tetap membayar PPN atas banyak barang dan jasa yang mereka beli.
+
+Contohnya, rumah tangga A berpenghasilan Rp4 juta sebulan, di bawah PTKP untuk orang yang belum kawin tanpa tanggungan (<span markdown="0">TK/0</span>) sebesar Rp4,5 juta sebulan, sehingga tidak membayar PPh 21 dan menghabiskan seluruh penghasilannya. Rumah tangga B berpenghasilan Rp30 juta dan membelanjakan 80%, sesuai aturan 50/30/20. Separuh belanja masing-masing rumah tangga jatuh pada barang dan jasa yang kena PPN. Tarif PPN resminya 12%, tetapi untuk barang nonmewah dasar pengenaan pajaknya (<span markdown="0">DPP</span>) memakai nilai lain sebesar 11/12 dari harga, sehingga tarif efektifnya 11% dan porsi PPN dalam harga di rak adalah 11/111 dari harga.[^ppn] Hasilnya, A membayar PPN Rp198 ribu, atau 5,0% dari penghasilannya, sedangkan B membayar Rp1,19 juta, atau 4,0%.
+
+{% include pi/ppr-pi-ppn-share-id.html %}
+
+Hitungan itu menunjukkan mekanismenya, dan Indonesia sudah punya awal yang baik untuk meredamnya. Peraturan Pemerintah Nomor 49 Tahun 2022 membebaskan bahan kebutuhan pokok dari PPN, antara lain beras, gabah, jagung, sagu, kedelai, garam, daging, telur, susu, buah-buahan dan sayur-sayuran.[^pp49] Dalam simulasi World Bank atas data rumah tangga 2017, dengan pembebasan PPN atas bahan pokok, 10% rumah tangga termiskin membayar PPN sekitar 3,4% dari penghasilan sebelum pajak dan bantuan pemerintah, hampir sama dengan beban 10% rumah tangga terkaya, sekitar 3,3 sampai 3,4%. Tanpa pembebasan itu, yang termiskin membayar 5,7% dan yang terkaya 4,0%.[^wb]
+
+Dua negara berkembang di Asia masih memajaki sebagian bahan pokok kemasan. Di Pakistan, susu kemasan dikenai pajak penjualan 18% sejak anggaran tahun fiskal 2024-25, padahal sebelumnya bebas pajak.[^pakistan] Di India, sejak 18 Juli 2022 beras, tepung *atta* dan kacang-kacangan yang dijual dalam kemasan berlabel dikenai GST 5%, dan tarif itu tetap berlaku setelah reformasi GST September 2025.[^india] Dibandingkan keduanya, pembebasan PPN atas bahan pokok di Indonesia adalah langkah yang patut dihargai. Barang sehari-hari yang lain, seperti deterjen dan makanan olahan berkemasan, tetap kena PPN.
+
+## Siapa yang sebenarnya patut disalahkan?
+
+Kemasan kecil, barang murah dan bunga pinjaman lahir dari cara pasar bekerja, sehingga tidak ada satu pihak pun yang bisa disalahkan sepenuhnya. Produsen tidak bisa disalahkan karena menjual kemasan kecil dengan harga per satuan yang lebih tinggi, sebab biaya produksi dan pengemasan per satuannya memang lebih tinggi. Penjual barang bermutu baik pun wajar memasang harga lebih mahal, karena bahan dan pengerjaannya memang lebih mahal. Pemberi pinjaman yang legal tidak bisa disalahkan karena memasang bunga lebih tinggi kepada peminjam berpenghasilan rendah, sebab risiko gagal bayarnya memang lebih besar, sementara bagi peminjam itu, pinjaman yang cepat cair sering kali satu-satunya pilihan. PPN memang kebijakan pemerintah, tetapi tarifnya berlaku sama untuk semua pembeli dan tidak sengaja dibuat untuk membebani orang miskin. Menurut saya, inilah kelemahan sistem kita yang tidak sepenuhnya bisa dibebankan pada siapa pun.
+
+Pemerintah bisa meredam beban ini dengan menindak pinjol ilegal, memberi subsidi yang tepat sasaran kepada orang miskin, dan tidak memungut PPN atas kebutuhan pokok.
+
+Meski begitu, ada satu sisi yang perlu ditimbang. Pembebasan PPN berlaku untuk semua pembeli, termasuk orang kaya: menurut World Bank, sekitar 40% manfaat pembebasan dan tarif preferensial PPN jatuh ke 20% rumah tangga terkaya.[^wb2] Karena sebagian manfaat yang dimaksudkan untuk orang miskin ikut dinikmati orang kaya, seberapa jauh pemerintah perlu turun tangan, dan lewat cara apa? Bagaimana menurutmu?
+
+## Referensi
+
+[^orhun]: Orhun, A. Y. dan Palazzolo, M. (2019), "Frugality Is Hard to Afford", *Journal of Marketing Research* 56(1): 1-17, [artikel jurnal](https://doi.org/10.1177/0022243718821660). Ringkasan: [American Marketing Association](https://www.ama.org/2020/03/20/frugality-is-hard-to-afford/).
+[^boots]: Terry Pratchett, *Men at Arms* (1993), diparafrasekan dari ulasan [Boots theory](https://en.wikipedia.org/wiki/Boots_theory) di Wikipedia.
+[^lps]: Lembaga Penjamin Simpanan (LPS): tingkat bunga penjaminan simpanan rupiah di bank umum 3,75%, berlaku 1 Oktober 2026 sampai 31 Januari 2027.
+[^ojk]: Otoritas Jasa Keuangan, [siaran pers nomor SP-214/GKPB/OJK/XII/2024](https://www.ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Default.aspx), 31 Desember 2024: batas manfaat ekonomi pinjaman *peer-to-peer lending* konsumtif 0,3% per hari untuk tenor sampai 6 bulan dan 0,2% per hari untuk tenor di atas 6 bulan, berlaku mulai 1 Januari 2025, dengan total termasuk denda tidak melebihi 100% dari pokok.
+[^warren]: Elizabeth Warren dan Amelia Warren Tyagi, *All Your Worth* (Free Press, 2005), yang mempopulerkan aturan 50/30/20.
+[^ppn]: Direktorat Jenderal Pajak, [Pemerintah terbitkan aturan DPP nilai lain dan besaran tertentu PPN](https://www.pajak.go.id/id/siaran-pers/pemerintah-terbitkan-aturan-dpp-nilai-lain-dan-besaran-tertentu-ppn), berdasarkan PMK 131/2024 dan PMK 11/2025. PTKP untuk wajib pajak orang pribadi tanpa tanggungan (TK/0) Rp54 juta setahun.
+[^pp49]: Peraturan Pemerintah Nomor 49 Tahun 2022 tentang pembebasan PPN atas barang kebutuhan pokok.
+[^wb]: World Bank, [Indonesia report](https://documents1.worldbank.org/curated/en/384621587010378649/pdf/Main-Report.pdf), simulasi atas data rumah tangga 2017, dikutip dari East Asia Forum, [Indonesia's tax concessions need a spending review](https://eastasiaforum.org/2026/10/22/indonesias-tax-concessions-need-a-spending-review/), 22 Oktober 2026.
+[^wb2]: World Bank, [Indonesia: Unlocking Businesses' Tax Potential for Growth](https://documents1.worldbank.org/curated/en/099071426214511765/pdf/P506982-d14dd876-29d3-4e20-a86d-bee57b75bd3d.pdf), Juli 2026: sekitar 40% manfaat pembebasan dan tarif preferensial PPN dinikmati dua desil terkaya.
+[^pakistan]: Dawn, [laporan anggaran Pakistan](https://www.dawn.com/news/1896881): pajak penjualan 18% atas susu kemasan sejak anggaran tahun fiskal 2024-25.
+[^india]: Press Information Bureau India, [FAQ GST atas barang kemasan berlabel](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1842250), dan [ClearTax](https://cleartax.in/s/gst-on-rice): GST 5% atas beras, tepung dan kacang-kacangan kemasan berlabel sejak 18 Juli 2022; ClearTax mencatat tarif 5% itu tidak berubah setelah reformasi GST 2.0 pada September 2025.
+
+<!-- abbr-ok: SP-214/GKPB/OJK/XII/2024 -->
+*[PPh]: Pajak Penghasilan
+*[PTKP]: Penghasilan Tidak Kena Pajak
+*[TK/0]: Tidak Kawin, tanpa tanggungan
+*[DPP]: Dasar Pengenaan Pajak
+*[PMK]: Peraturan Menteri Keuangan
+*[OJK]: Otoritas Jasa Keuangan
+*[LPS]: Lembaga Penjamin Simpanan
+*[PU]: Polyurethane, bahan kulit sintetis
+*[GST]: Goods and Services Tax, pajak barang dan jasa

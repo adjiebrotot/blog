@@ -232,7 +232,14 @@ want to see a revised plan first, say so ("show me the draft again").
 
 ### What goes in each part
 
-**Read this first.** The point of this section is to be useful, not polite: an
+**Read this first.** Never raise a "doesn't always" exception to a mechanism that is
+logical and often true, a "the maths is close" worry about a scenario that still makes its
+point, or a country's real data as a reason to drop a mechanism that an assumption-based
+simulation shows; these are disclaimers at plan level (`editorial-safeguards.md`, "Write
+with confidence", Adjie 29 November 2026). Flag them only where the post's claim would be
+false as stated, and propose the confident framing (mechanism first, then the country's
+reality as a second fact).
+The point of this section is to be useful, not polite: an
 unsupported premise, a one-sided argument, a number that may be stale, a topic an existing
 post already covers. Flag data and mechanics that change the argument, not clichés, sayings,
 figures of speech, rough guesses or Adjie's own experience: readers know those for what they

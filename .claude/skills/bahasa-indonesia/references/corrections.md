@@ -237,3 +237,16 @@ translation from English to Indonesian." Three examples, and the rule behind eac
 | lalu baca harga di tiap simpul. | lalu cek harga listrik di setiap *node*. | Wrong word: keep the technical term the field uses (*node*). A dictionary equivalent nobody in the field says (*simpul*, *diagram segaris*, *pohon* for a tree view) is wrong. |
 | Susun Business Model Canvas siap presentasi, satu catatan demi satu. | Tuangkan ide bisnismu ke dalam Business Model Canvas yang rapi dan siap dipresentasikan. | Bad Indonesian structure. "You can fully rewrite to a better sentence, doesn't need to translate from English. Objective is more important." |
 | Putar roda atau lempar dadu untuk memilih satu. | Putar roda untuk tentukan pilihan. | Too literal. Say it from the context, the way an Indonesian app would. |
+
+## Biaya hidup orang miskin, rencana (29 November 2026)
+
+Adjie on the opening of the planned poverty-premium post, which had passed `cek.py` and three
+evaluator rounds: "shows massive flaws in Indonesian writing". A clean evaluator verdict does
+not prove the sentence means something; read it as a reader who has not seen the English.
+
+| Before | After | Why |
+| --- | --- | --- |
+| Masalahnya bukan di kopi, ... | Masalahnya bukan hanya di kopi, ... | "We are discussing coffee anyway": denying the example the paragraph is built on is self-disclaiming. "A very big mistake." |
+| melainkan di kebutuhan sehari-hari lain, ... | melainkan juga di kebutuhan sehari-hari yang lain. | Wrong grammar: a modified noun takes *yang* before *lain*; *juga* pairs with *bukan hanya*. |
+| ..., tempat pilihan yang lebih hemat dalam jangka panjang justru di luar jangkauan mereka. | Complete rewrite, e.g. "Untuk banyak kebutuhan itu, pilihan yang paling hemat justru menuntut uang lebih banyak di awal, dan uang itulah yang tidak mereka punya." | "I don't even know what this means." A relative *tempat* after an abstract noun is a calque of ", where"; say the concrete thing with its doer. |
+
