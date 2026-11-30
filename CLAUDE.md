@@ -91,9 +91,12 @@ Write it natively from the case, never by translating the English post sentence 
 - **Before pushing,** Indonesian passes `python3 .claude/skills/bahasa-indonesia/scripts/cek.py
   <file>` (no ERROR) and the evaluator in `references/evaluator.md`, run by an agent that has
   not read the English.
-- **A post in both languages** is written by two writer agents from one language-neutral brief,
-  in parallel, never by one context writing both (`ai-assisted-blog-post`, Step 3). The two may
-  use different examples as long as the message and the verified numbers match.
+- **A post in both languages** is written by two writer agents from one shared skeleton of
+  sections, IDs, numbers and sources, in parallel, never by one context writing both
+  (`ai-assisted-blog-post`, Step 3). The Indonesian writer's brief and prompt are written in
+  Indonesian, never translated from English notes, and `scripts/check-brief.py` checks that
+  both briefs carry the same skeleton. The two may use different examples as long as the
+  message and the verified numbers match.
 
 ## Abbreviations
 

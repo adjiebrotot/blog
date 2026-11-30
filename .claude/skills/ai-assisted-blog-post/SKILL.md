@@ -73,6 +73,9 @@ concept / points  →  Draft plan (v1)  →  Adjie: revision + answers  →  con
   the context bloats. The posts share the message, the verdict and the verified data;
   they don't share sentences, and they may use different examples (the English compares
   Perth and Melbourne, the Indonesian Jakarta and Bali) if each carries the same point.
+  English notes carry English phrasing too, so the Indonesian writer's brief and prompt
+  are written in Indonesian, on the same skeleton of IDs as the English brief, and checked
+  against it with `scripts/check-brief.py` (Step 3c).
 - **Every section stands on its own.** A sentence points only at a figure, table, chart,
   screenshot or example in its own section (`adjie-writing-style`, "Point only at what is
   in the same section"). Plan each feature into the section that talks about it, and never
@@ -388,9 +391,18 @@ Accuracy and material conditions cannot be waived as a tone choice.
 
 ### 3c. Write the content brief
 
-Save it as a file in your scratchpad (`brief.md`). It is language-neutral: points, not
-sentences, so no writer inherits another language's phrasing. Write the points as short
-notes in the language you think in, never as draft prose.
+Save it as a file in your scratchpad (`brief.md`): the shared skeleton and the evidence
+ledger, as points, never as draft prose. Give every section, request and evidence row an
+ID (`## S1 ...`, `R1`, `D1`, `F1` for a feature) so the language views can be checked
+against each other.
+
+**No brief is language-neutral once it is written in a language.** An English note
+("the bigger pack wrecks this week's cash", "at the same price level", "shelf price") is
+an English collocation, and the Indonesian writer renders it word for word, even with the
+English post out of sight: that is how "uang belanja minggu ini", "yang harganya setara"
+and "harga di rak" reached the poverty-premium post (Adjie, 30 November 2026). So the
+shared skeleton carries IDs, numbers and sources, and each writer's view is written in its
+own language (see the end of this step).
 
 - **Primary intention and scope:** the explicitly approved reader outcome, secondary aims,
   scope boundary, excluded material and chosen ending type.
@@ -426,6 +438,27 @@ English and Indonesian prose together in the file either writer reads. The Indon
 evaluator receives only Indonesian passages and applicable preferences; never the English
 twin, English tone samples or English draft opening.
 
+**Write `brief-id.md` in Indonesian,** so the writer thinks in Indonesian from its first
+line (`bahasa-indonesia`, "English notes are English sentences too"):
+
+1. Write it **before** `brief-en.md`, from the skeleton and the ledger (facts, numbers,
+   sources, decisions), never by translating `brief-en.md` or the plan. Write each point as
+   the fact or the intent, the way an Indonesian editor briefs an Indonesian columnist:
+   "kemasan besar lebih murah per gram, tetapi uangnya harus ada di muka", not a rendering
+   of an English note.
+2. **An English line by Adjie** (a joke, a turn of phrase, his reply wording) goes in as its
+   idea and its effect, never as the English sentence: "lelucon singkat: barang mahal belum
+   tentu lebih bagus, contohnya iPhone dan Samsung Galaxy dengan harga yang sama". His own
+   Indonesian wording, when he gave some, is quoted as it is.
+3. English only where Adjie keeps the English term (*hedging*, *peer review*, *tool*), in
+   italics, and in names, titles, URLs and quotations from sources.
+4. **Same skeleton:** the same `## S<n>` sections in the same order, the same `R`, `D` and
+   `F` IDs, the same numbers and sources. Run
+   `python3 .claude/skills/ai-assisted-blog-post/scripts/check-brief.py brief-en.md brief-id.md`
+   (no ERROR: a missing or extra ID means one writer will cover a point the other skips),
+   then `python3 .claude/skills/bahasa-indonesia/scripts/cek.py brief-id.md` and fix every
+   calque it finds, since the writer will copy the brief's phrases.
+
 ### 3d. Two writers, in parallel
 
 Spawn one writer agent per language in the same turn (Agent tool, in the background,
@@ -436,7 +469,21 @@ skills:
 - **Indonesian writer:** loads `bahasa-indonesia` first, then `README.md` and
   `adjie-writing-style`; writes `id/_posts/<file>` natively, as an Indonesian columnist
   writing for Indonesian readers, and runs `scripts/cek.py` until it shows no ERROR. It is
-  told not to open the English file and not to translate from the brief's wording.
+  told not to open the English file and not to translate from the brief's wording. Its
+  prompt is written in Indonesian, like its brief, from this template (fill in the paths
+  and the task):
+
+  > Kamu adalah kolumnis keuangan yang menulis untuk pembaca Indonesia di
+  > blog.adjiebrotots.com, dengan suara Adjie: orang Jakarta berpendidikan yang menjelaskan
+  > sesuatu kepada teman yang ia hormati. Muat skill `bahasa-indonesia` lebih dulu, lalu baca
+  > `README.md` dan skill `adjie-writing-style`. Jangan membuka berkas apa pun di `en/` dan
+  > jangan mencari versi bahasa Inggris tulisan ini. Tugasmu: <tugas>, di
+  > `id/_posts/<berkas>.md`, dari brief di `<path>/brief-id.md`. Tulis dari gagasan dan
+  > fakta di brief, bukan dari susunan kata-katanya, dan pakai frasa yang memang dipakai
+  > orang Indonesia untuk hal yang sama (uji kolokasi di `SKILL.md`, "Phrases rebuilt from
+  > English words"). Sebelum melapor, jalankan `cek.py`, `check-abbr.py`,
+  > `check-references.py` dan `check-seo.py` sampai tidak ada ERROR, lalu laporkan apa saja
+  > yang kamu ubah dalam bahasa Indonesia.
 
 Each writer follows the "Search and answer engines" rules in Step 2 and runs
 `python3 .claude/skills/ai-assisted-blog-post/scripts/check-seo.py <file>` until it shows
@@ -514,8 +561,10 @@ through substantive review. Preserve the final report and any unresolved author 
    take IndexNow), and `node ../tool/_ref/indexnow.mjs <post URL>` for Bing.
 
 Changes he asks for after this are ordinary edits to the post, not a new round of the
-flow. An edit to the Indonesian still runs `scripts/cek.py` and the evaluator on the
-changed paragraphs before it is pushed, and any edit, in any language, runs
+flow. An Indonesian edit longer than a word or two is written by an Indonesian writer agent
+from a short change brief in Indonesian (the same rules as `brief-id.md`), not by the
+orchestrator with the English twin in context. An edit to the Indonesian still runs
+`scripts/cek.py` and the evaluator on the changed paragraphs before it is pushed, and any edit, in any language, runs
 `check-references.py` again: moving or deleting a figure can strand a "below" in another
 section. Any edit also runs `check-abbr.py` again: a new sentence may bring an abbreviation
 that has no `*[TERM]: meaning` line yet.
