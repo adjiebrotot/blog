@@ -13,7 +13,7 @@
   {%- include category-count.html key=page.category lang=lang -%}
 {%- endif -%}
 {%- assign seo_noindex = page.noindex -%}
-{%- if page.layout == "category" and cat_count == 0 -%}{%- assign seo_noindex = true -%}{%- endif -%}
+{%- if page.layout == "category" and cat_thin -%}{%- assign seo_noindex = true -%}{%- endif -%}
 {%- assign seo_desc = page.description | default: seo_desc | default: t.description | strip_html | normalize_whitespace | strip -%}
 {%- assign seo_image = page.image | default: site.default_image | absolute_url -%}
 <meta charset="utf-8">
