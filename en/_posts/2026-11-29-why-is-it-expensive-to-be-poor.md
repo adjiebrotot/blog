@@ -47,7 +47,7 @@ Expensive doesn't always mean better: an iPhone, although expensive, doesn't bea
 
 Terry Pratchett told this as a story. In his novel *Men at Arms* (1993), Sam Vimes is captain of the city watch of Ankh-Morpork, on thirty-eight dollars a month plus allowances. A really good pair of leather boots costs fifty dollars, more than a month's pay, and lasts for years. An affordable pair costs about ten dollars, is fine for a season or two, then leaks once the cardboard gives out. Vimes always buys the cheap ones. The sum, as he sees it: in ten years the man who could afford fifty dollars still has dry feet, while the man who could only afford cheap boots has spent a hundred dollars and still has wet feet. The rich stay rich, Vimes concludes, because they manage to spend less money.
 
-Vimes's musing turns out to be sound economics. What decides cheap or dear is the cost per year of use, not the price on the day, and shoes today show it well. Cheap synthetic shoes are made of PU, a plastic that imitates leather. Full-grain or top-grain leather shoes with a Goodyear welt can be conditioned, resoled and worn for years, and they look better as they age, because leather develops a patina.
+Vimes's musing turns out to be sound economics. What decides cheap or dear is the cost per year of use, not the price on the day, and shoes today show it well. Cheap synthetic shoes are made of <span markdown="0">PU</span>, a plastic that imitates leather. Full-grain or top-grain leather shoes with a Goodyear welt can be conditioned, resoled and worn for years, and they look better as they age, because leather develops a patina.
 
 Say cheap PU shoes cost $60 and last about 18 months, while Goodyear-welted full-grain leather shoes cost $250 and are resoled for $80 every 5 years, lasting 15 years. Over those 15 years:
 
@@ -66,6 +66,8 @@ The leather pair is cheaper per year, looks better as it ages and is comfortable
 </figure>
 
 I aim for the sweet spot in what I buy: usually not the most expensive, but most of the time not the cheapest. When I arrived in Australia I bought a very cheap saucepan for $7. It lasted only 3 months, the non-stick layer wore off, and perhaps it wasn't even good for my health. Then I switched to a stainless steel one for $30, which is still good after almost a year. At that pace, $7 pans would have cost $28 a year, and the $30 one is still going.
+
+Better goods often cost less over the years, but only for people who can pay more on the first day.
 
 ## Why does money itself cost the poor more?
 
@@ -86,9 +88,9 @@ An emergency is exactly when this gap opens. The rich and the middle class have 
 
 ## Why does GST take a bigger share of a low income?
 
-The goods and services tax (<span markdown="0">GST</span>) is 10% in Australia, and it is regressive: a tax that takes a smaller share of income as income rises. The reason is simple. Poorer households spend almost all their income, so almost all of it is taxed. Richer households can save a good part of theirs, and money that is saved is not taxed.
+The goods and services tax (<span markdown="0">GST</span>) is 10% in Australia, and it is regressive: a tax that takes a smaller share of income as income rises. The reason is simple. Poorer households spend almost all their income, so almost all of it is taxed. Richer households can save a good part of theirs, and money that is saved carries no GST.
 
-Take two households, each with one earner, a single resident with no dependants. A earns $4,000 a month and spends all of its take-home pay. B earns $16,000 and saves 20% of take-home pay, following the 50/30/20 rule (50% needs, 30% wants, 20% savings, a rule for after-tax income).[^warren] Both are taxed at 2026-27 rates, with the low income tax offset and the 2% Medicare levy.[^tft] Half of each household's spending carries GST, because basic food, most health and most education are GST-free.[^ato] GST is 1/11 of a GST-inclusive price. A month looks like this:
+Take two households, each with one earner, a single resident with no dependants. A earns $4,000 a month and spends all of its take-home pay. B earns $16,000 and saves 20% of take-home pay, following the 50/30/20 rule (50% needs, 30% wants, 20% savings, a rule for after-tax income).[^warren] Both are taxed at 2026-27 rates, with the low income tax offset and the 2% Medicare levy.[^tft] Assume half of each household's spending carries GST, since basic food,[^ato] most health and most education are GST-free. GST is 1/11 of a GST-inclusive price. A month looks like this:
 
 | | Household A | Household B |
 | --- | --- | --- |
