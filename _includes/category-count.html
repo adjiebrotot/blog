@@ -1,7 +1,10 @@
 {%- comment -%}
   Sets cat_count: how many posts in language include.lang the category page
-  include.key lists. A category with no posts yet is an empty page, so head.html
-  marks it noindex and sitemap.xml leaves it out until its first post lands.
+  include.key lists, and cat_thin: true while that is under
+  site.category_index_min. A thin category page (none or one post) only repeats
+  a card the language home already shows, which Search Console reports as
+  "Crawled, currently not indexed". So head.html marks it noindex, sitemap.xml
+  leaves it out and no hreflang points at it, until enough posts land.
   Usage: {% include category-count.html key=page.category lang=page.lang %}
 {%- endcomment -%}
 {%- assign cat_count = 0 -%}
@@ -11,3 +14,6 @@
     {%- if post_keys contains include.key -%}{%- assign cat_count = cat_count | plus: 1 -%}{%- endif -%}
   {%- endif -%}
 {%- endfor -%}
+{%- assign _min = site.category_index_min | default: 2 -%}
+{%- assign cat_thin = false -%}
+{%- if cat_count < _min -%}{%- assign cat_thin = true -%}{%- endif -%}

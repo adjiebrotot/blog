@@ -108,6 +108,11 @@ adsense:
   min_lead: 60
   max: 5
 
+# A category page is indexed (robots, sitemap, hreflang) only once it lists at
+# least this many posts in its language. Under that it is a near copy of a card
+# on the language home, and Google crawls it but leaves it out of the index.
+category_index_min: 2
+
 # Whitelisted by GitHub Pages. Lets a post keep an old URL alive:
 #   redirect_from: [/en/old-slug/]
 plugins:

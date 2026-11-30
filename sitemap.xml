@@ -9,7 +9,7 @@ sitemap: false
   {%- assign _skip = false -%}
   {%- if d.layout == "category" -%}
     {%- include category-count.html key=d.category lang=d.lang -%}
-    {%- if cat_count == 0 -%}{%- assign _skip = true -%}{%- endif -%}
+    {%- if cat_thin -%}{%- assign _skip = true -%}{%- endif -%}
   {%- endif -%}
   {%- if d.lang and d.sitemap != false and d.noindex != true and _skip == false %}
   <url>
