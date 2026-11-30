@@ -50,11 +50,21 @@ shape. So:
 
 - **Think in Indonesian from the start.** The writer is an Indonesian columnist explaining
   a case to Indonesian readers, not a translator of an English article.
-- **Never write Indonesian next to the English.** A bilingual post is written from a shared,
-  language-neutral brief (headings' intent, points, data, sources) by a separate Indonesian
-  writer who never reads the English draft. The flow lives in `ai-assisted-blog-post`,
-  Step 3. If you must work alone, write the Indonesian first, from the brief, before any
-  English prose for the post exists in your context.
+- **Never write Indonesian next to the English.** A bilingual post is written from a shared
+  skeleton (sections, points, data, sources, with the same IDs in both languages) by a
+  separate Indonesian writer who never reads the English draft. The flow lives in
+  `ai-assisted-blog-post`, Step 3. If you must work alone, write the Indonesian first, from
+  the brief, before any English prose for the post exists in your context.
+- **English notes are English sentences too.** Keeping the writers apart was not enough:
+  on the poverty-premium post the Indonesian writer never saw the English post, yet "uang
+  belanja minggu ini", "yang harganya setara" and "harga di rak" are word-for-word renderings
+  of "this week's cash", "at the same price level" and "shelf price", which sat in an English
+  brief and in Adjie's English concept. A note in English carries its collocations into
+  the Indonesian. So the Indonesian writer's brief, its prompt and the evaluator's prompt are
+  written **in Indonesian**, directly from the facts, never translated from the English
+  brief, and an English line by Adjie (a joke, a turn of phrase) reaches the Indonesian
+  writer as its idea and its effect, not as the English sentence (`ai-assisted-blog-post`,
+  Step 3c).
 - **The English is facts, not sentences.** When you only have an English source (an old
   post, a paper), read a paragraph, look away, and say its point in one Indonesian
   sentence the way you would say it to a friend in Jakarta. Write from that point, keeping
@@ -204,6 +214,31 @@ market stall item without a price tag, not like something worth more than number
 the Indonesian fixed phrase: *tidak ternilai harganya*, *nilainya melampaui angka di atas
 kertas*, *tidak bisa diukur dengan materi*. When no Indonesian idiom fits, say the meaning
 plainly. A joke that doesn't travel gets a different joke.
+
+### Phrases rebuilt from English words
+
+The calque that survives every round is not a wrong word but a right word in an English
+arrangement: each word is correct Indonesian, the phrase as a whole is English. Adjie's
+three corrections on the poverty-premium post (30 November 2026), all of which had passed
+`cek.py` and the evaluator, show four habits. Look for all four in every paragraph.
+
+| Habit | Before (calque) | After (Adjie) | Rule |
+| --- | --- | --- | --- |
+| English deixis for a general case | karena kemasan besar menghabiskan uang belanja **minggu ini** | karena kemasan besar bisa menghabiskan uang belanja **seminggu** | A statement about anyone, any week, measures time as a duration (*seminggu*, *sebulan*, *setahun*, *sehari-hari*). *Minggu ini*, *bulan ini*, *hari ini* point at the writer's actual week, so they belong only to a real, dated moment. English "this week's cash" is vivid; Indonesian *minggu ini* is a calendar. |
+| A typical consequence as a fact | kemasan besar **menghabiskan** uang belanja | kemasan besar **bisa menghabiskan** uang belanja | What tends to happen, can happen or happens to many people takes *bisa* (or *dapat*, *sering*, *kerap*). The bare verb says it always happens. Same rule as a model result ("bisa menabung"), widened to every general mechanism. |
+| An English article or concessive turned into *itu* | iPhone yang mahal **itu pun** tidak lebih unggul | iPhone yang mahal **pun** tidak lebih unggul | *itu* points back at a thing the text has already named. A generic thing or a first mention takes no *itu*. "An iPhone, although expensive, ..." and "even the expensive iPhone" both become "X yang mahal pun ...". |
+| An English collocation rebuilt from dictionary words | Samsung Galaxy **yang harganya setara**; sudah termasuk dalam **harga di rak** | Samsung Galaxy **dengan harga yang sama**; sudah termasuk dalam **harga barang** | Use the phrase Indonesians use for that thing, not the English phrase's words. "At the same price level" is *dengan harga yang sama* (or *sekelas*, *di kelas harga yang sama*), not *setara* (a formal word for "equivalent"). "Shelf price", "sticker price", "at the till", "out of pocket" are English retail metonymies: *harga jual*, *harga barang*, *harga yang dibayar pembeli*, *bayar di kasir*, *uang dari kantong sendiri*. |
+
+**The collocation test.** For every noun phrase and every verb with its object, ask: have I
+heard or read this exact phrase in Indonesian, about this thing (in a shop, a kitchen, a
+bank, a news report, an advertisement)? If the only reason it comes to mind is that its words
+are the English phrase's words, it is a calque, even when each word is correct. Say what an
+Indonesian says about the same situation, and rebuild the sentence around it.
+
+Spelling: *pun* meaning "even" or "also" is written apart from the word before it (*yang
+mahal pun*, *saya pun*), per EYD. It is joined only in the fixed conjunctions *meskipun*,
+*walaupun*, *sekalipun* (although), *adapun*, *bagaimanapun*, *kalaupun*, *sungguhpun* and
+the like.
 
 ### Places don't talk
 

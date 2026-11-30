@@ -260,3 +260,19 @@ Adjie, after delivery: "miskin is rude in Indonesian". Formal terms may keep it.
 | bagi orang miskin, ..., orang miskin membayar ... | bagi orang kurang mampu, ... orang berpenghasilan rendah ..., keluarga kurang mampu | Choose by context: *kurang mampu* for people and families, *berpenghasilan rendah* where income is the point. |
 | 10% rumah tangga termiskin; pajak kemiskinan | (kept) | Formal statistical and named terms. |
 
+
+## Biaya hidup orang kurang mampu, putaran kedua (30 November 2026)
+
+Adjie, after delivery: "Still find too much literal English translation", with three
+corrections, and a request to turn them into a general rule. All three had passed `cek.py`
+and the evaluator, and the Indonesian writer had never seen the English post: the phrases
+came from English notes (the brief and the concept), which is why the Indonesian brief and
+prompts are now written in Indonesian (`SKILL.md`, "English notes are English sentences
+too"; `ai-assisted-blog-post`, Step 3c). The rule is `SKILL.md`, "Phrases rebuilt from
+English words", and `cek.py` checks each pattern.
+
+| Before | After | Why |
+| --- | --- | --- |
+| karena kemasan besar menghabiskan uang belanja minggu ini. | karena kemasan besar bisa menghabiskan uang belanja seminggu. | A general case measures time as a duration (*seminggu*), not the writer's calendar week (*minggu ini*, from "this week's cash"); a typical consequence takes *bisa*. |
+| iPhone yang mahal itu pun tidak lebih unggul daripada Samsung Galaxy yang harganya setara | iPhone yang mahalpun tidak lebih unggul daripada Samsung Galaxy dengan harga yang sama | "This is not natural." *itu* copies the English article; "at the same price level" is *dengan harga yang sama*, not *yang harganya setara*. Adjie wrote *mahalpun*; the post spells it *mahal pun* (EYD: the particle *pun* is written apart). |
+| sudah termasuk dalam harga di rak | (the price the buyer pays: *harga barang*, *harga jual*) | "Shelf price is not a common Indonesian term." An English retail metonymy rebuilt from dictionary words. |

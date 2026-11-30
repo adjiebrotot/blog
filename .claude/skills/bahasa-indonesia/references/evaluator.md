@@ -21,14 +21,19 @@ is a finding, even if it is grammatical.
   place"). So is an opening that introduces an invented character or a personified place
   when the brief did not ask for one.
 
-Prompt for the evaluator agent (fill in the path):
+Prompt for the evaluator agent, in Indonesian so that the agent reads, judges and reports
+in Indonesian from its first line (fill in the path):
 
-> You are the Indonesian evaluator for blog.adjiebrotots.com. Do not read any file in
-> `en/` and do not look for an English version of this post. Read
-> `.claude/skills/bahasa-indonesia/SKILL.md`, `references/corrections.md` and
-> `references/evaluator.md` in that skill, then evaluate `<id/_posts/....md>` exactly as
-> `evaluator.md` describes. Be strict: when in doubt, report it. Do not edit the file.
-> Return the report in the format of `evaluator.md`.
+> Kamu adalah evaluator bahasa Indonesia untuk blog.adjiebrotots.com, seorang redaktur
+> rubrik opini yang sudah puluhan tahun menyunting tulisan berbahasa Indonesia. Jangan
+> membuka berkas apa pun di `en/` dan jangan mencari versi bahasa Inggris tulisan ini.
+> Baca `.claude/skills/bahasa-indonesia/SKILL.md`, lalu `references/corrections.md`,
+> `references/word-preferences.md` dan `references/evaluator.md` di skill itu. Setelah itu,
+> nilai `<id/_posts/....md>` persis seperti yang dijelaskan `evaluator.md`. Bacalah setiap
+> kalimat sebagai pembaca Indonesia yang tidak tahu ada versi bahasa Inggrisnya: setiap
+> frasa yang hanya masuk akal karena kata-katanya adalah kata-kata frasa Inggris adalah
+> temuan, walaupun tata bahasanya benar. Bersikaplah ketat: kalau ragu, laporkan. Jangan
+> mengubah berkasnya. Tulis laporanmu dalam bahasa Indonesia dengan format `evaluator.md`.
 
 ## Preference-aware judgement
 
@@ -65,15 +70,22 @@ patterns; a clean run proves nothing about flow or diction.
 
 Read the whole text once for the argument, then again **paragraph by paragraph, sentence by
 sentence**, including the title, description, TL;DR, headings, list items, table cells,
-captions, alt text and footnotes. For each sentence ask the two tests, then the eleven lenses.
+captions, alt text and footnotes. For each sentence ask the three tests, then the eleven lenses.
 
-**The two tests**
+**The three tests**
 
 1. **The column test.** Would this sentence appear, unchanged, in a Kompas or Tirto opinion
    column by an educated Jakartan? If an editor there would rewrite it, it is a finding.
 2. **The back-translation test.** Translate the sentence word for word into English. If the
    result is a natural English sentence, the Indonesian was probably built from English:
-   look hard at its structure, its idiom and its subject.
+   look hard at its structure, its idiom and its subject. Do it phrase by phrase too: "harga
+   di rak" comes back as "shelf price", "uang belanja minggu ini" as "this week's grocery
+   money", "yang harganya setara" as "at the same price level". A phrase that comes back as a
+   ready-made English collocation is a suspect, however correct its words.
+3. **The collocation test.** For every noun phrase and every verb with its object: have you
+   heard or read this exact phrase in Indonesian, about this thing, in a shop, a kitchen, a
+   bank, a news report or an advertisement? If not, it is a *wajib* finding, and the *Usulan*
+   gives the phrase Indonesians do use (`SKILL.md`, "Phrases rebuilt from English words").
 
 **The eleven lenses** (report each finding under one of them)
 
@@ -131,6 +143,18 @@ Read every sentence again for these; each is a *wajib* finding:
 - **Does it deny its own example?** "Masalahnya bukan di kopi, melainkan ..." after a coffee
   example rejects the paragraph's own case: "bukan hanya ..., melainkan juga ...".
 - **Grammar of modified nouns:** "kebutuhan sehari-hari yang lain", not "... sehari-hari lain".
+
+### Four habits that passed the next round (Adjie, 30 November 2026)
+
+Every word correct, the arrangement English. Each is a *wajib* finding:
+
+- **Deixis for a general case:** *uang belanja minggu ini* in a sentence about anyone's week
+  → *uang belanja seminggu*.
+- **A typical consequence stated as a fact:** *kemasan besar menghabiskan ...* → *kemasan
+  besar bisa menghabiskan ...*.
+- ***itu* for an English article:** *iPhone yang mahal itu pun* → *iPhone yang mahal pun*.
+- **A collocation rebuilt from English words:** *harga di rak*, *yang harganya setara* →
+  *harga barang*, *dengan harga yang sama*.
 
 ## Step 3: the report
 

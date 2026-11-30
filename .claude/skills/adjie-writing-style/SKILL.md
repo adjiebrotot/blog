@@ -70,6 +70,13 @@ Functional, never decorative. Every figure makes an idea graspable or memorable.
 
 Avoid scenery for its own sake, mixed metaphors and metaphors that need explaining.
 
+- **A story is told, not cited.** A novel, a film, a fable or a saying is narrated: who,
+  where, what happened, with the numbers the story itself gives, and then the turn that
+  shows its logic holds in real life ("Pratchett wrote it as a joke about a city watchman's
+  boots, and the arithmetic is sound economics"). It never sits in a footnote as a source
+  of evidence: fiction proves nothing, it makes the mechanism memorable (Adjie, 30
+  November 2026, on Terry Pratchett's *Men at Arms*).
+
 ## Rhetorical devices
 
 Keep these moves in the repertoire, but use them selectively. They are not a checklist
@@ -113,6 +120,17 @@ Do not replace them all with another repeated announcement.
 - Available paragraph sequence: claim, evidence, example, takeaway. Use only the steps
   needed; do not repeat this cycle mechanically or explain an already clear takeaway.
 - Short paragraphs. Lists and tables break up any run of numbers.
+- **Forward, not back.** Once a personal story has widened a section's point (the saucepan
+  after the shoes), the closing lines speak of the general case (better goods, cheap goods),
+  not of the earlier worked example again.
+- **Examples are not the whole set.** When the post explains a few cases of something
+  broader, say they are some of the most visible ("four of the most visible", "empat yang
+  paling kelihatan"), never "it shows up in four places" or "this post covers its four
+  causes", unless the list really is complete. A list stated as complete is an overclaim,
+  just as a disclaimer is an underclaim.
+- **A worked money example is a table of its steps** when the point lives in the steps:
+  salary, income tax, take-home pay, saved, spent, taxed spending, tax paid, tax as a share.
+  A chart of only the end result hides the mechanism.
 
 ## Shapes
 
