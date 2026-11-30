@@ -229,6 +229,17 @@ three corrections on the poverty-premium post (30 November 2026), all of which h
 | An English article or concessive turned into *itu* | iPhone yang mahal **itu pun** tidak lebih unggul | iPhone yang mahal **pun** tidak lebih unggul | *itu* points back at a thing the text has already named. A generic thing or a first mention takes no *itu*. "An iPhone, although expensive, ..." and "even the expensive iPhone" both become "X yang mahal pun ...". |
 | An English collocation rebuilt from dictionary words | Samsung Galaxy **yang harganya setara**; sudah termasuk dalam **harga di rak** | Samsung Galaxy **dengan harga yang sama**; sudah termasuk dalam **harga barang** | Use the phrase Indonesians use for that thing, not the English phrase's words. "At the same price level" is *dengan harga yang sama* (or *sekelas*, *di kelas harga yang sama*), not *setara* (a formal word for "equivalent"). "Shelf price", "sticker price", "at the till", "out of pocket" are English retail metonymies: *harga jual*, *harga barang*, *harga yang dibayar pembeli*, *bayar di kasir*, *uang dari kantong sendiri*. |
 
+The evaluator then found more of the same kind in the same post (30 November 2026; these are
+evaluator findings applied by the writer, not Adjie's own corrections): *lahir dari cara
+pasar bekerja* (how markets work) → *muncul dari mekanisme pasar*; *biaya per tahun
+pemakaian* (cost per year of use) → *biaya pemakaian per tahun*; *belanja jatuh pada barang*
+(spending falls on) → *belanja berupa barang*; *manfaat jatuh ke* (falls to) → *dinikmati*;
+*anggaran tahun fiskal* (fiscal-year budget) → *tahun anggaran*; *punya penyangga* (a
+buffer) → *punya bantalan keuangan*; *kredit berjaminan* (secured credit) → *kredit
+beragunan*; *menimbun saat diskon* (stock up) → *menyetok* or *memborong saat ada diskon*;
+*biaya pinjamannya negatif* (a negative cost of borrowing) → say what it means. `cek.py`
+lists them as REVIEW.
+
 **The collocation test.** For every noun phrase and every verb with its object, ask: have I
 heard or read this exact phrase in Indonesian, about this thing (in a shop, a kitchen, a
 bank, a news report, an advertisement)? If the only reason it comes to mind is that its words

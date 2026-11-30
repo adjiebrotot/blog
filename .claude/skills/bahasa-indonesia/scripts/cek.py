@@ -68,6 +68,14 @@ REBUILT = [
      "English deixis ('this week's cash') for a general case: a duration, 'uang belanja seminggu' (Adjie, 30 Nov 2026)"),
     (r"\byang \w+ itu pun\b",
      "'itu' copying an English article or concessive: 'X yang mahal pun' unless X was named before (Adjie, 30 Nov 2026)"),
+    # Found by the evaluator on the same post (30 Nov 2026), not Adjie's own corrections.
+    (r"\bcara (pasar|sistem|ekonomi) bekerja\b", "'how markets work' calque: 'mekanisme pasar', or name the rule or practice meant"),
+    (r"\bbiaya per tahun pemakaian\b", "'cost per year of use' calque: 'biaya pemakaian per tahun'"),
+    (r"\bjatuh (pada|ke) (\d+%|barang|jasa|rumah tangga|kelompok|orang|desil|keluarga)", "'falls on / falls to' calque: 'berupa', 'dinikmati', 'ditanggung'"),
+    (r"\banggaran tahun fiskal\b", "'fiscal-year budget' calque: 'tahun anggaran'"),
+    (r"\bpunya penyangga\b|\bpenyangga keuangan\b", "'buffer' calque: 'bantalan keuangan', 'dana cadangan'"),
+    (r"\bkredit berjaminan\b", "'secured credit': banks say 'kredit beragunan', 'kredit dengan agunan'"),
+    (r"\bbiaya pinjaman\w* negatif\b", "'negative cost of borrowing' calque: say what it means for the borrower"),
     (r"\b(?!\w*(?:himpun|rumpun|ampun)\b)(?!(?:ada|andai|atau|bagaimana|biar|kalau|kendati|mau|meski|sekali|sungguh|walau)pun\b)\w{2,}pun\b",
      "particle 'pun' (even, also) is written apart: 'yang mahal pun', 'apa pun', 'saya pun' (EYD); joined only in adapun, ataupun, bagaimanapun, biarpun, kalaupun, maupun, meskipun, sekalipun, walaupun ..."),
 ]
