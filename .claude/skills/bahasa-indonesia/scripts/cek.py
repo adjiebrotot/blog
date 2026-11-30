@@ -55,6 +55,7 @@ CALQUES = [
     (r"\bkedalaman pasar\b", "'*market depth*'"),
     (r"\bmata uang cadangan\b", "'*reserve currency*'"),
     (r"\bcontoh hipotetis\b", "'Contohnya, ...' is enough"),
+    (r"\bsehari-hari lain\b", "a modified noun takes yang: 'kebutuhan sehari-hari yang lain' (Adjie, 29 Nov 2026)"),
 ]
 
 # Over-disclaiming (Adjie, Nov 2026): a sentence that apologises for the post's own
@@ -93,7 +94,11 @@ FALSE_FRIENDS = [
     (r"\b(Garis )?(biru|oranye|hijau|merah muda) adalah\b", "a colour is not the scenario: 'garis biru menunjukkan ...'"),
     (r"\bsimpul\b|\bdiagram segaris\b|\btampilan pohon\b|\bsebagai pohon\b", "technical term practitioners say in English: *node*, *single line diagram*, *tree view*"),
     (r"\bsatu (catatan|langkah|baris|kartu) demi satu\b|\btahun demi tahun\b", "English rhythm ('one X at a time', 'year by year'): say the objective, or 'per tahun', 'setiap tahun'"),
+    (r"\b([Oo]rang|[Ss]i|[Kk]aum|[Yy]ang|[Kk]eluarga) miskin\b", "miskin said of people is rude: 'orang kurang mampu', 'berpenghasilan rendah'; formal terms (kemiskinan, penduduk miskin, termiskin) are fine (Adjie, 30 Nov 2026)"),
     (r"\bberdampingan\b", "'side by side' calque: 'sekaligus', or 'bandingkan ...'"),
+    (r"\b(pokok|bulanan|harian|rumah tangga|primer|sekunder|kecil|besar|murah|mahal|impor) lain\b", "a modified noun usually takes yang before lain: 'barang pokok yang lain'"),
+    (r",\s+tempat\s+(?!(tinggal|kerja|makan|ibadah|parkir|wisata|belanja|lahir)\b)\w+", "relative 'tempat' after an abstract noun is a calque of ', where': split the sentence and name the doer (Adjie, 29 Nov 2026)"),
+    (r"\b[Bb]ukan (?!hanya\b|cuma\b|sekadar\b|saja\b)[^.;:]{1,60}?,? melainkan (?!juga\b)", "if X is the example the passage discusses, 'bukan X, melainkan Y' denies it: 'bukan hanya X, melainkan juga Y' (Adjie, 29 Nov 2026)"),
     (r"\bmenganggap\b.*\b(tool|kalkulator|sistem)\b|\b(Tool|tool|sistem)\*? ini menganggap\b", "a tool calculates, it does not think"),
 ]
 

@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /en/why-is-it-expensive-to-be-poor/index.md
+md_of: /en/why-is-it-expensive-to-be-poor/
+sitemap: false
+---
+{% include post-markdown.txt url=page.md_of %}

@@ -28,3 +28,11 @@ psg-ill-jalan-jalan.webp:         { box: [40, 12, 93, 90], size: [1200, 896] }  
 psg-ill-lapor-spt.webp:           { box: [12, 16, 86, 95], size: [1200, 896] }       # the couple at the laptop
 rvo-ill-buyer-renter.webp:        { box: [12, 26, 40, 90], size: [1200, 896] }       # the buyer painting his wall
 rvo-ill-count-wealth.webp:        { box: [35, 10, 83, 88], size: [1200, 896] }       # the woman, coins, house and piggy bank
+ppr-ill-darurat-bengkel-en.webp:  { box: [18, 25, 93, 100], size: [1456, 1087] }   # the card-tapper and the worried borrower with the loan app
+ppr-ill-darurat-bengkel-id.webp:  { box: [17, 20, 92, 100], size: [1456, 1087] }   # the man with the card and the worried rider with the pinjol app
+ppr-ill-detergent-shelf-en.webp:  { box: [16, 18, 90, 100], size: [1456, 1087] }   # the mother, the two boxes and their price tags
+ppr-ill-deterjen-rak-id.webp:     { box: [15, 18, 90, 100], size: [1456, 1087] }   # the woman with the sachet, the big bag and their price tags
+ppr-ill-dinner-choice-en.webp:    { box: [15, 18, 82, 100], size: [1456, 1087] }   # the diner, his plate and the saucepan
+ppr-ill-kopi-pilihan-id.webp:     { box: [42, 15, 93, 100], size: [1456, 1087] }   # the woman holding the iced coffee and the sachet
+ppr-ill-shoes-store-en.webp:      { box: [15, 12, 90, 100], size: [1456, 1087] }   # the man weighing the two priced shoes
+ppr-ill-sepatu-toko-id.webp:      { box: [14, 12, 89, 100], size: [1456, 1087] }   # the man weighing the two priced shoes

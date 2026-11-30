@@ -61,6 +61,20 @@ about the writer's own evidence or scope, and it is cut:
 - that an opinion is only an opinion ("this is my reading, not the study's finding");
 - a scope note that lists everything the post does not do ("does not forecast, does not
   advise trading, only looks at ..."): say in one clause what the post is about.
+- denying the example the passage is built on: "the problem is not the coffee, but ..."
+  right after the coffee example ("Masalahnya bukan di kopi, melainkan di ..."). The
+  sentence rejects what it just said. Widen instead of deny: "not only the coffee, but
+  also ..." ("bukan hanya di kopi, melainkan juga di ..."). Adjie, 29 November 2026:
+  "a very big mistake".
+- hedging a mechanism that is logical and often true: "sachets don't always cost more per
+  gram". Often is enough; the post states the mechanism and shows a like-for-like case
+  (the same shop, the same brand), without a "not always" sentence. The same holds in a
+  plan's "Read this first" (Adjie, 29 November 2026).
+- treating a mechanism shown by an assumption-based simulation as weak because real data
+  differs by country. The simulation shows how the mechanism works, says its assumptions
+  once as its inputs, and needs no apology; where a country's real policy changes the
+  outcome (Indonesia's PPN exemption on staples), say so confidently as a second fact,
+  not as a retraction of the mechanism.
 - the body rejecting its own claim: a claim followed by "But X does not explain every ...",
   "X is not the only factor ...", "this is not a guarantee ...", "does not automatically
   ...", or a heading that disclaims itself ("..., not a guarantee the currency keeps

@@ -121,6 +121,17 @@ that reaches into another section is *wajib*, and its *Usulan* states the fact w
 pointer. A suggestion of yours must not add such a pointer either. And the meaning: a rewrite must not change a number,
 a claim, a source or the post's verdict.
 
+### Three faults that passed three rounds (Adjie, 29 November 2026)
+
+Read every sentence again for these; each is a *wajib* finding:
+
+- **Does the sentence mean something?** Paraphrase it in plain words. If the paraphrase
+  needs guessing ("tempat pilihan yang lebih hemat dalam jangka panjang justru di luar
+  jangkauan mereka"), it is a finding even when every word is correct.
+- **Does it deny its own example?** "Masalahnya bukan di kopi, melainkan ..." after a coffee
+  example rejects the paragraph's own case: "bukan hanya ..., melainkan juga ...".
+- **Grammar of modified nouns:** "kebutuhan sehari-hari yang lain", not "... sehari-hari lain".
+
 ## Step 3: the report
 
 Write it in Indonesian, in this format.

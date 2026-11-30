@@ -298,6 +298,27 @@ Each line is a pattern Adjie corrected (examples in `references/corrections.md`)
 
 Also from the general rules for Indonesian:
 
+- **Never "orang miskin" for people.** *Miskin* said of people is rude in Indonesian (Adjie,
+  30 November 2026). Write *orang kurang mampu*, *keluarga kurang mampu* or *orang/rumah
+  tangga berpenghasilan rendah*, whichever fits the sentence, in titles and slugs too.
+  Formal and statistical terms keep the word: *kemiskinan*, *garis kemiskinan*, *penduduk
+  miskin* (BPS), *desil termiskin*, *pajak kemiskinan*. `cek.py` flags "orang/si/kaum/yang
+  miskin".
+- *tempat* is a relative only for a real place ("negara tempat kita tinggal"). After an
+  abstract noun it is a calque of English ", where" and the sentence stops meaning
+  anything: "kebutuhan sehari-hari lain, tempat pilihan yang lebih hemat dalam jangka
+  panjang justru di luar jangkauan mereka" (Adjie: "I don't even know what this means").
+  Split the sentence and say the concrete thing with its doer: "Untuk banyak kebutuhan
+  lain, pilihan yang paling hemat justru menuntut uang lebih banyak di awal, dan uang
+  itulah yang tidak mereka punya." `cek.py` flags ", tempat" as REVIEW.
+- A noun that already carries a modifier takes *yang* before *lain*: "kebutuhan
+  sehari-hari yang lain", "barang pokok yang lain", not "kebutuhan sehari-hari lain"
+  (Adjie, 29 November 2026: wrong grammar). `cek.py` flags it.
+- *bukan X, melainkan Y* denies X. When X is the example the passage is discussing, the
+  sentence rejects its own case: write *bukan hanya X, melainkan juga Y* ("Masalahnya
+  bukan hanya di kopi, melainkan juga di kebutuhan sehari-hari yang lain"). Adjie: "a very
+  big mistake" (`No over-disclaiming`). `cek.py` flags *bukan ..., melainkan* without
+  *hanya*/*juga* as REVIEW.
 - No *yang mana* or *di mana* as a relative pronoun (from *which*, *where*). Split the
   sentence, or use *yang*, *tempat*, *ketika*. ("negara tempat kita tinggal", not "negara
   di mana kita tinggal".)
@@ -430,6 +451,10 @@ does ("Tulisan ini membahas dampak kurs yang baru terasa setelah beberapa waktu,
 meramal ke mana kurs akan bergerak"), not a list of what it doesn't. Test and examples:
 `adjie-writing-style/references/editorial-safeguards.md`, "Write with confidence".
 
+Don't deny the example you are discussing either. "Masalahnya bukan di kopi, melainkan di
+..." right after a coffee example tells the reader the paragraph was beside the point; it
+is the same fault as a disclaimer. Widen it: "bukan hanya di kopi, melainkan juga di ...".
+
 ### Relate it to Indonesia
 
 An Indonesian post explains a foreign case to Indonesian readers. Drop a detail that only
@@ -438,6 +463,11 @@ and bring the point home with an Indonesian case the reader knows: coal and palm
 exporters for a strong rupiah, TKDN for why cheaper imports barely lower prices, KPR
 borrowers for a rate rise. The Indonesian link is stated with confidence, not with
 "riset itu tidak mengukurnya".
+
+Where Indonesia already does well, say so and appreciate it, with peer countries for
+comparison: the post on the poverty premium credits the PPN exemption on *bahan pokok* as a
+good start and names countries at a similar income level that still tax staples (Adjie, 29
+November 2026).
 
 ## No bragging
 
