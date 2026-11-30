@@ -1,16 +1,16 @@
 ---
-title: "Kenapa biaya hidup lebih mahal bagi orang miskin?"
+title: "Kenapa biaya hidup lebih mahal bagi orang kurang mampu?"
 description: "Kopi kekinian Rp50.000 jelas lebih mahal daripada kopi sachet Rp5.000, tetapi siapa yang sebenarnya paling terbebani oleh biaya hidup sehari-hari?"
 date: 2026-11-29 09:00:00 +0800
 tags: [finance]
-image: /assets/img/og/biaya-hidup-orang-miskin-lebih-mahal.jpg
+image: /assets/img/og/biaya-hidup-orang-kurang-mampu.jpg
 image_alt: "Perempuan berhijab di konter kedai kopi memegang kopi es tinggi di satu tangan dan sachet kopi di tangan lain, tersenyum dengan bola lampu di balon ucapan"
 translation: poverty-premium
-keywords: [kenapa biaya hidup lebih mahal bagi orang miskin, poverty premium, pajak kemiskinan, harga sachet lebih mahal, bunga pinjol, PPN bahan pokok]
+keywords: [kenapa biaya hidup lebih mahal bagi orang kurang mampu, keluarga berpenghasilan rendah, poverty premium, pajak kemiskinan, harga sachet lebih mahal, bunga pinjol, PPN bahan pokok]
 bmc_message: "Kopi kekinian atau kopi sachet, dua-duanya membuat saya terus menulis. Traktir saya salah satunya!"
 ---
 
-**Singkatnya:** orang miskin membayar lebih mahal untuk kebutuhan yang sama lewat empat jalur: kemasan kecil yang lebih mahal per satuan, barang murah yang cepat rusak, pinjaman berbunga tinggi, dan PPN yang memakan porsi penghasilan lebih besar bagi rumah tangga yang menghabiskan seluruh gajinya. Indonesia sudah punya awal yang baik lewat pembebasan PPN bahan pokok. Kemasan kecil, barang murah dan bunga pinjaman lahir dari cara pasar bekerja, sedangkan PPN lahir dari rancangan pajak, sehingga yang tersisa adalah pertanyaan seberapa jauh pemerintah perlu turun tangan.
+**Singkatnya:** orang kurang mampu membayar lebih mahal untuk kebutuhan yang sama lewat empat jalur: kemasan kecil yang lebih mahal per satuan, barang murah yang cepat rusak, pinjaman berbunga tinggi, dan PPN yang memakan porsi penghasilan lebih besar bagi rumah tangga yang menghabiskan seluruh gajinya. Indonesia sudah punya awal yang baik lewat pembebasan PPN bahan pokok. Kemasan kecil, barang murah dan bunga pinjaman lahir dari cara pasar bekerja, sedangkan PPN lahir dari rancangan pajak, sehingga yang tersisa adalah pertanyaan seberapa jauh pemerintah perlu turun tangan.
 {: .tldr}
 
 * TOC
@@ -18,17 +18,17 @@ bmc_message: "Kopi kekinian atau kopi sachet, dua-duanya membuat saya terus menu
 
 ## Siapa yang paling terbebani biaya hidup sehari-hari?
 
-Kalau bicara soal hidup yang mahal, kebanyakan orang langsung teringat pada gaya hidup orang kaya. Segelas kopi kekinian Rp50.000 jelas jauh lebih mahal daripada kopi *sachet* Rp5.000, tetapi bagi orang kaya itu pilihan: kopi *sachet* selalu terjangkau, dan harga yang lebih tinggi itu membeli mutu serta kenyamanan. Bagi orang miskin, keadaannya terbalik. Masalahnya bukan hanya di kopi, melainkan juga di kebutuhan sehari-hari yang lain. Untuk banyak kebutuhan itu, pilihan yang paling hemat justru menuntut uang lebih banyak di awal, dan uang itulah yang tidak mereka punya. Kemasan besar yang lebih murah per satuan sering tidak sanggup mereka beli, barang murah kerap cepat rusak sehingga harus membeli lagi, dan pinjaman yang bisa mereka akses biasanya berbunga lebih tinggi.
+Kalau bicara soal hidup yang mahal, kebanyakan orang langsung teringat pada gaya hidup orang kaya. Segelas kopi kekinian Rp50.000 jelas jauh lebih mahal daripada kopi *sachet* Rp5.000, tetapi bagi orang kaya itu pilihan: kopi *sachet* selalu terjangkau, dan harga yang lebih tinggi itu membeli mutu serta kenyamanan. Bagi orang kurang mampu, keadaannya terbalik. Masalahnya bukan hanya di kopi, melainkan juga di kebutuhan sehari-hari yang lain. Untuk banyak kebutuhan itu, pilihan yang paling hemat justru menuntut uang lebih banyak di awal, dan uang itulah yang tidak mereka punya. Kemasan besar yang lebih murah per satuan sering tidak sanggup mereka beli, barang murah kerap cepat rusak sehingga harus membeli lagi, dan pinjaman yang bisa mereka akses biasanya berbunga lebih tinggi.
 
 <figure>
 <img src="/assets/img/ppr-ill-kopi-pilihan-id.webp" alt="Perempuan muda berhijab di konter kedai kopi memegang kopi es tinggi di satu tangan dan sachet kopi di tangan lain, tersenyum, dengan bola lampu dalam balon ucapan" width="1456" height="1087" loading="lazy">
 </figure>
 
-Beban itu dikenal sebagai *poverty premium*, yaitu biaya tambahan yang harus dibayar orang miskin untuk kebutuhan yang sama, hanya karena uangnya sedikit. Kadang disebut juga pajak kemiskinan, meski bukan pajak yang dipungut pemerintah. Sebagian penyebabnya melekat pada cara sistem bekerja, sebagian lagi muncul tanpa disengaja siapa pun, tetapi yang paling berat menanggungnya tetap orang miskin. Tulisan ini membahas empat penyebabnya: kemasan kecil, barang murah yang cepat rusak, bunga pinjaman, dan PPN.
+Beban itu dikenal sebagai *poverty premium*, yaitu biaya tambahan yang harus dibayar orang kurang mampu untuk kebutuhan yang sama, hanya karena uangnya sedikit. Kadang disebut juga pajak kemiskinan, meski bukan pajak yang dipungut pemerintah. Sebagian penyebabnya melekat pada cara sistem bekerja, sebagian lagi muncul tanpa disengaja siapa pun, tetapi yang paling berat menanggungnya tetap orang kurang mampu. Tulisan ini membahas empat penyebabnya: kemasan kecil, barang murah yang cepat rusak, bunga pinjaman, dan PPN.
 
 ## Kenapa kemasan kecil lebih mahal per gram?
 
-Kemasan kecil ada karena alasan yang masuk akal: praktis dibawa, murah untuk mencoba produk baru, dan pas bagi orang yang hanya butuh sedikit. Bagi orang miskin, kemasan kecil adalah satu-satunya pilihan, karena kemasan besar menghabiskan uang belanja minggu ini.
+Kemasan kecil ada karena alasan yang masuk akal: praktis dibawa, murah untuk mencoba produk baru, dan pas bagi orang yang hanya butuh sedikit. Bagi orang kurang mampu, kemasan kecil adalah satu-satunya pilihan, karena kemasan besar menghabiskan uang belanja minggu ini.
 
 Contohnya, di minimarket yang sama, satu *sachet* deterjen 40 g dijual Rp1.500, atau Rp37,5 per gram. Deterjen merek yang sama dalam kemasan 1,8 kg dijual Rp50.000, atau sekitar Rp27,8 per gram, sehingga *sachet* itu sekitar 35% lebih mahal per gram.
 
@@ -61,11 +61,11 @@ Selisihnya sekitar Rp60 ribu setahun, belum termasuk keuntungan lain. Kulit yang
 
 Kalau membeli barang, saya mengincar titik tengah (*sweet spot*): biasanya bukan yang termahal, tetapi jarang juga yang termurah. Ketika baru tiba di Australia, saya membeli panci murah seharga A$7. Baru tiga bulan, lapisan antilengketnya (*non-stick*) sudah terkelupas, dan mungkin malah kurang baik untuk kesehatan saya. Saya lalu beralih ke panci *stainless steel* seharga A$30, dan hampir setahun kemudian panci itu masih bagus.
 
-Yang menghalangi orang miskin membeli sepatu yang lebih awet adalah harga di muka. Dalam hitungan sepatu tadi, orang yang punya Rp800.000 menghemat sekitar Rp60 ribu setiap tahun, sedangkan orang yang minggu ini hanya punya Rp200.000 terpaksa membeli sepatu PU lagi dan lagi.
+Yang menghalangi orang kurang mampu membeli sepatu yang lebih awet adalah harga di muka. Dalam hitungan sepatu tadi, orang yang punya Rp800.000 menghemat sekitar Rp60 ribu setiap tahun, sedangkan orang yang minggu ini hanya punya Rp200.000 terpaksa membeli sepatu PU lagi dan lagi.
 
-## Kenapa meminjam uang pun lebih mahal bagi orang miskin?
+## Kenapa meminjam uang pun lebih mahal bagi orang berpenghasilan rendah?
 
-Utang ada dalam hidup semua orang, kaya maupun miskin. Bedanya, bagi orang kaya utang adalah pilihan, sedangkan bagi orang miskin utang adalah keharusan. Tulisan [Orang miskin punya utang, kelas menengah menabung, orang kaya punya utang?](/id/utang-baik-atau-buruk/) membahas kenapa orang kaya sengaja berutang. Di sini, mari kita bandingkan biaya utang untuk tiga kelompok.
+Utang ada dalam hidup semua orang, dari yang kaya sampai yang kurang mampu. Bedanya, bagi orang kaya utang adalah pilihan, sedangkan bagi orang kurang mampu utang adalah keharusan. Tulisan saya tentang [utang baik atau buruk](/id/utang-baik-atau-buruk/) membahas kenapa orang kaya sengaja berutang. Di sini, mari kita bandingkan biaya utang untuk tiga kelompok.
 
 <figure>
 <img src="/assets/img/ppr-ill-darurat-bengkel-id.webp" alt="Di bengkel motor, bapak berbatik dan berkacamata menyodorkan kartu, sementara perempuan muda berhijab berjaket pengemudi yang cemas mengangkat ponsel bertuliskan CAIR!, dan seorang montir berlutut di dekat skuter" width="1456" height="1087" loading="lazy">
@@ -77,9 +77,9 @@ Contohnya, motor mogok dan bengkel menagih Rp1,5 juta.
 
 **Kelas menengah.** Tagihan itu dibayar dari dana darurat sendiri, sehingga biayanya hanya bunga yang batal didapat dari dana tersebut. Untuk kebutuhan yang lebih besar, kelas menengah bisa memakai kredit berjaminan yang bunganya jauh lebih rendah, seperti KPR dan kredit kendaraan.
 
-**Orang miskin.** Tanpa dana darurat, pilihannya pinjol. Sejak 1 Januari 2025, pinjol legal untuk keperluan konsumtif boleh memungut bunga dan biaya sampai 0,3% per hari untuk tenor sampai 6 bulan, dengan total termasuk denda maksimal 100% dari pokok.[^ojk] Pinjaman Rp1,5 juta selama 30 hari bisa berbiaya Rp135.000, sekitar 9% sebulan. Pinjol ilegal tidak punya batas sama sekali, dan penagihannya kasar. Tagihan bengkel yang sama menghasilkan Rp7.700 dalam 50 hari bagi orang kaya, tetapi menelan Rp135.000 dalam 30 hari dari orang miskin.
+**Orang kurang mampu.** Tanpa dana darurat, pilihannya pinjol. Sejak 1 Januari 2025, pinjol legal untuk keperluan konsumtif boleh memungut bunga dan biaya sampai 0,3% per hari untuk tenor sampai 6 bulan, dengan total termasuk denda maksimal 100% dari pokok.[^ojk] Pinjaman Rp1,5 juta selama 30 hari bisa berbiaya Rp135.000, sekitar 9% sebulan. Pinjol ilegal tidak punya batas sama sekali, dan penagihannya kasar. Tagihan bengkel yang sama menghasilkan Rp7.700 dalam 50 hari bagi orang kaya, tetapi menelan Rp135.000 dalam 30 hari dari orang kurang mampu.
 
-Keadaan darurat membuat selisih ini makin lebar. Orang kaya dan kelas menengah punya penyangga, sedangkan orang miskin harus meminjam dengan bunga paling berat justru ketika mereka paling tidak sanggup membayarnya.
+Keadaan darurat membuat selisih ini makin lebar. Orang kaya dan kelas menengah punya penyangga, sedangkan orang kurang mampu harus meminjam dengan bunga paling berat justru ketika mereka paling tidak sanggup membayarnya.
 
 ## Kenapa PPN lebih berat bagi rumah tangga berpenghasilan rendah?
 
@@ -97,11 +97,11 @@ Dua negara berkembang di Asia masih memajaki sebagian bahan pokok kemasan. Di Pa
 
 ## Siapa yang sebenarnya patut disalahkan?
 
-Kemasan kecil, barang murah dan bunga pinjaman lahir dari cara pasar bekerja, sehingga tidak ada satu pihak pun yang bisa disalahkan sepenuhnya. Produsen tidak bisa disalahkan karena menjual kemasan kecil dengan harga per satuan yang lebih tinggi, sebab biaya produksi dan pengemasan per satuannya memang lebih tinggi. Penjual barang bermutu baik pun wajar memasang harga lebih mahal, karena bahan dan pengerjaannya memang lebih mahal. Pemberi pinjaman yang legal tidak bisa disalahkan karena memasang bunga lebih tinggi kepada peminjam berpenghasilan rendah, sebab risiko gagal bayarnya memang lebih besar, sementara bagi peminjam itu, pinjaman yang cepat cair sering kali satu-satunya pilihan. PPN memang kebijakan pemerintah, tetapi tarifnya berlaku sama untuk semua pembeli dan tidak sengaja dibuat untuk membebani orang miskin. Menurut saya, inilah kelemahan sistem kita yang tidak sepenuhnya bisa dibebankan pada siapa pun.
+Kemasan kecil, barang murah dan bunga pinjaman lahir dari cara pasar bekerja, sehingga tidak ada satu pihak pun yang bisa disalahkan sepenuhnya. Produsen tidak bisa disalahkan karena menjual kemasan kecil dengan harga per satuan yang lebih tinggi, sebab biaya produksi dan pengemasan per satuannya memang lebih tinggi. Penjual barang bermutu baik pun wajar memasang harga lebih mahal, karena bahan dan pengerjaannya memang lebih mahal. Pemberi pinjaman yang legal tidak bisa disalahkan karena memasang bunga lebih tinggi kepada peminjam berpenghasilan rendah, sebab risiko gagal bayarnya memang lebih besar, sementara bagi peminjam itu, pinjaman yang cepat cair sering kali satu-satunya pilihan. PPN memang kebijakan pemerintah, tetapi tarifnya berlaku sama untuk semua pembeli dan tidak sengaja dibuat untuk membebani orang berpenghasilan rendah. Menurut saya, inilah kelemahan sistem kita yang tidak sepenuhnya bisa dibebankan pada siapa pun.
 
-Pemerintah bisa meredam beban ini dengan menindak pinjol ilegal, memberi subsidi yang tepat sasaran kepada orang miskin, dan tidak memungut PPN atas kebutuhan pokok.
+Pemerintah bisa meredam beban ini dengan menindak pinjol ilegal, memberi subsidi yang tepat sasaran kepada keluarga kurang mampu, dan tidak memungut PPN atas kebutuhan pokok.
 
-Meski begitu, ada satu sisi yang perlu ditimbang. Pembebasan PPN berlaku untuk semua pembeli, termasuk orang kaya: menurut World Bank, sekitar 40% manfaat pembebasan dan tarif preferensial PPN jatuh ke 20% rumah tangga terkaya.[^wb2] Karena sebagian manfaat yang dimaksudkan untuk orang miskin ikut dinikmati orang kaya, seberapa jauh pemerintah perlu turun tangan, dan lewat cara apa? Bagaimana menurutmu?
+Meski begitu, ada satu sisi yang perlu ditimbang. Pembebasan PPN berlaku untuk semua pembeli, termasuk orang kaya: menurut World Bank, sekitar 40% manfaat pembebasan dan tarif preferensial PPN jatuh ke 20% rumah tangga terkaya.[^wb2] Karena sebagian manfaat yang dimaksudkan untuk keluarga kurang mampu ikut dinikmati orang kaya, seberapa jauh pemerintah perlu turun tangan, dan lewat cara apa? Bagaimana menurutmu?
 
 ## Referensi
 

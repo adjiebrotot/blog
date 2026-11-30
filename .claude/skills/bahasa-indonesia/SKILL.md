@@ -298,6 +298,12 @@ Each line is a pattern Adjie corrected (examples in `references/corrections.md`)
 
 Also from the general rules for Indonesian:
 
+- **Never "orang miskin" for people.** *Miskin* said of people is rude in Indonesian (Adjie,
+  30 November 2026). Write *orang kurang mampu*, *keluarga kurang mampu* or *orang/rumah
+  tangga berpenghasilan rendah*, whichever fits the sentence, in titles and slugs too.
+  Formal and statistical terms keep the word: *kemiskinan*, *garis kemiskinan*, *penduduk
+  miskin* (BPS), *desil termiskin*, *pajak kemiskinan*. `cek.py` flags "orang/si/kaum/yang
+  miskin".
 - *tempat* is a relative only for a real place ("negara tempat kita tinggal"). After an
   abstract noun it is a calque of English ", where" and the sentence stops meaning
   anything: "kebutuhan sehari-hari lain, tempat pilihan yang lebih hemat dalam jangka

@@ -250,3 +250,13 @@ not prove the sentence means something; read it as a reader who has not seen the
 | melainkan di kebutuhan sehari-hari lain, ... | melainkan juga di kebutuhan sehari-hari yang lain. | Wrong grammar: a modified noun takes *yang* before *lain*; *juga* pairs with *bukan hanya*. |
 | ..., tempat pilihan yang lebih hemat dalam jangka panjang justru di luar jangkauan mereka. | Complete rewrite, e.g. "Untuk banyak kebutuhan itu, pilihan yang paling hemat justru menuntut uang lebih banyak di awal, dan uang itulah yang tidak mereka punya." | "I don't even know what this means." A relative *tempat* after an abstract noun is a calque of ", where"; say the concrete thing with its doer. |
 
+## Biaya hidup orang kurang mampu (30 November 2026)
+
+Adjie, after delivery: "miskin is rude in Indonesian". Formal terms may keep it.
+
+| Before | After | Why |
+| --- | --- | --- |
+| Kenapa biaya hidup lebih mahal bagi orang miskin? | Kenapa biaya hidup lebih mahal bagi orang kurang mampu? | *Miskin* said of people is rude; title and slug changed too. |
+| bagi orang miskin, ..., orang miskin membayar ... | bagi orang kurang mampu, ... orang berpenghasilan rendah ..., keluarga kurang mampu | Choose by context: *kurang mampu* for people and families, *berpenghasilan rendah* where income is the point. |
+| 10% rumah tangga termiskin; pajak kemiskinan | (kept) | Formal statistical and named terms. |
+
