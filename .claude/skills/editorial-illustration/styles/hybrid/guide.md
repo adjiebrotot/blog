@@ -18,9 +18,9 @@ The design system's own four principles:
 - **Human and simple illustration.** People are hand-drawn, sketchy and friendly: rounded,
   approachable shapes, simple faces (small dot or oval eyes, short brows, a line for the nose,
   a small curved mouth), expressive but never detailed. Slightly large heads and hands.
-- **Clear contrast.** The drawing stays visibly drawn: colour photo, grayscale drawing. The
-  things the people hold or use (a laptop, a coffee cup, a backpack, a phone, a hard hat)
-  are drawn too, in the same ink.
+- **Clear contrast.** The drawing stays visibly drawn: colour photo, grayscale drawing. Only
+  the story's main person and the main object are drawn; everything around them stays
+  photographed (see "What is drawn and what is photographed", below).
 - **Narrative and everyday moments.** People doing things together: talking on a ledge,
   leaning over one laptop, walking to the train, planting a seedling, a high five, two
   friends seen from behind looking at the city.
@@ -38,6 +38,41 @@ The drawing's rules:
   words, a few motion lines.
 - **Grounded:** the drawn people stand on the photo's real ground, sit on its real ledge or
   bench, and are the right size for the place, with a faint soft contact shadow.
+- **Hands:** simple and relaxed, drawn in the same line as the body: a thumb and four
+  rounded fingers, no knuckles, nails or creases, holding things with an ordinary grip (a
+  phone in one hand at chest height, a card between thumb and fingers). Worry and surprise
+  go in the brows, the mouth and the doodle marks, never in a hand at the mouth.
+
+## What is drawn and what is photographed
+
+Adjie's rule (30 November 2026), the same in every hybrid picture:
+
+| Drawn (grey line art) | Photographed (real colour) |
+|---|---|
+| the **primary person** of the story: one per scene, two only when the picture is a pair compared in one place | the place itself: walls, floor, buildings, the street, the sky |
+| the **main object** of interest, the one the point is about (the card terminal, the phone with the loan app, the box of detergent, the two shoes) | furniture and fittings: tables, counters, chairs, benches, shelves, racks, tools |
+| what the primary person wears and carries | the vehicles, machines and goods around them that the point is not about |
+| doodle marks and a speech bubble | **secondary people**: a mechanic, a cashier, passers-by, seen from behind, turned away, at the edge or softly out of focus, never a clear face |
+
+The two halves must touch, not sit on top of each other. Name the contact in the scene:
+
+- A drawn object stands **on** a real surface and casts a soft shadow on it: a drawn card
+  terminal on a real counter, drawn groceries on a real supermarket shelf, a drawn plate on a
+  real table.
+- A drawn person **uses** the real place: sits in a real chair (the seat dips, the body
+  bends at the real seat height), leans on a real counter, stands on the real floor with a
+  contact shadow under the feet.
+- A real thing in front **overlaps** the drawing: the edge of a real counter hides the drawn
+  person's waist, a real shelf edge runs in front of a drawn box.
+- The drawn grey shading falls on the side away from the photo's light, and the drawing is
+  sized to the real things next to it (a drawn phone as big as a real phone would be).
+
+A **split screen** shows two places side by side: two photographs with a clean vertical
+divide, each with its own drawn primary person and main object, and its own photographed
+surroundings and secondary people. Use it when the two people would never be in the same
+place (a rich man's car at an authorised service centre, a delivery rider's scooter at a
+roadside workshop). Describe the left half, then the right half, each in the order of the
+scene below.
 - **Composition:** the people in the foreground or midground, one clear subject, natural
   light and a real setting, and a calm area of the photo (sky, water, a wall) left free for
   a title, top left or top right.
@@ -87,10 +122,12 @@ light and colours) and draw people into it in the style of the other attached pi
 ```
 
 The scene, in this order: **the photograph** (the place, the time of day and the light,
-what is sharp and what is blurred; skip it with Adjie's photo), then `Drawn into it:`
-**who** (age, hair, glasses, hijab, beard, clothes named in greys), **what they do and with
-what**, **where they are in the photo** (sitting on the ledge in the foreground, walking along
-the platform on the left), **the expression and the doodle marks**, then **the framing**,
+what is sharp and what is blurred, the real furniture and any secondary people, named as
+photographed; skip it with Adjie's photo), then `Drawn into it:` **who** (age, hair,
+glasses, hijab, beard, clothes named in greys), **what they do and with what**, **where they
+are in the photo and what real thing they touch** (sitting on the real ledge in the
+foreground, a drawn card terminal on the real counter), **the expression and the doodle
+marks**, then **the framing**,
 **where the empty space is**, and the aspect. The example that made
 `examples/hybrid-street.webp`:
 
@@ -113,17 +150,25 @@ The style block, word for word, at the end:
 ```text
 Style: a live-action and 2D illustration hybrid (mixed media), matching the attached
 reference pictures. The setting is a real photograph with natural light, true colours and
-real depth of field. The people, and everything they hold or use, are hand-drawn 2D
-characters in a sketchy, friendly style placed into that photograph: bold, slightly rough black
+real depth of field. Only the primary person of each scene and the main object they hold or
+use are hand-drawn 2D characters in a sketchy, friendly style placed into that photograph;
+everything else stays photographed: walls, floor, buildings, furniture, counters, tables,
+chairs, shelves, tools, vehicles, and any secondary people (seen from behind, turned away or
+softly out of focus, never a clear face). The drawing has bold, slightly rough black
 brush-pen outlines with a dry textured edge, thick on the outer contour and thinner inside;
 flat grayscale fills only, food and drink included (near black hair, mid grey and light grey
-clothes, skin left paper white) with an optional light pencil texture; no colour, no gradients and no 3D shading on anything drawn; rounded,
-approachable shapes; simple friendly faces with small dot eyes, short eyebrows and a small
-curved mouth, expressive but not detailed. Small doodle marks near the heads (short dashes for
-surprise or excitement, a round speech bubble with an icon). The drawn people sit and stand
-convincingly in the photo, at the right scale, with a faint soft contact shadow. People in the
-foreground or midground, one clear subject, and a calm area of the photo left free for a
-title. Only the style comes from the attached pictures: never reuse their people, places or
+clothes, skin left paper white) with an optional light pencil texture; no colour, no
+gradients and no 3D shading on anything drawn; rounded, approachable shapes; simple friendly
+faces with small dot eyes, short eyebrows and a small curved mouth, expressive but not
+detailed; simple relaxed hands drawn in the same line, a thumb and four rounded fingers with
+no knuckles, nails or creases, holding things with an ordinary grip. Small doodle marks near
+the heads (short dashes for surprise or excitement, a round speech bubble with an icon). The
+drawing belongs in the photograph: drawn people stand on the real floor, sit in real chairs
+and lean on real counters; drawn objects rest on real tables and shelves; real things in
+front overlap the drawing; the grey shade side faces away from the photo's light; everything
+drawn is at the right scale, with a soft contact shadow on the real surface it touches. People
+in the foreground or midground, one clear subject, and a calm area of the photo left free for
+a title. Only the style comes from the attached pictures: never reuse their people, places or
 layout. No logo, no watermark, no signature.
 ```
 
@@ -159,6 +204,23 @@ the Perth buyer and renter) through `generate.sh hybrid` with the examples alone
   Market and shop signs came back blurred.
 - **A named city gives a believable, generic version of it** (a Perth skyline across the
   river, Sudirman's towers). Good for mood; not a record of the place.
+- **The drawn/photographed rule works on the first try** (30 November 2026, the poverty post's
+  workshop pictures, two tries each): a real timber counter across the foreground with a drawn
+  card terminal on it, its shadow on the wood; drawn hands resting flat on the real counter; a
+  photographed mechanic seen from behind. The old version, with a drawn counter and a drawn
+  mechanic, read as stickers on a photo.
+- **Hands at the mouth come out generated.** A worried person biting a finger got a
+  half-photographed hand and odd teeth twice. Worry in the brows, a wavy mouth and doodle
+  dashes, with the hands holding the phone and resting on a real surface, came out clean.
+- **A phone with words must be big.** "A drawn smartphone at chest height" gave a small
+  screen and a garbled word ("APPRMED"). "A big drawn smartphone held up at shoulder height,
+  the screen turned to face the viewer and large enough to read", with the word spelled out
+  letter by letter, came out right.
+- **A split screen** (two photographs, a thin white line between) worked; say the two drawn
+  people are the same size with their heads at the same level, or the second comes out
+  smaller and further back.
+- **Paper on a real table reads.** An invoice tray came back with "INVOICE" printed on it:
+  name the table bare ("a pen and a small closed notebook, no paper with writing").
 - **Back views, golden hour, seated people at a real table and a 16:9 card with the people on
   one side** all worked on the first try.
 
@@ -167,6 +229,12 @@ the Perth buyer and renter) through `generate.sh hybrid` with the examples alone
 - Colour on the drawn people or their things, or soft 3D shading: the contrast is the style.
 - Drawn people that float, slide off the ledge or are the wrong size for the place.
 - A drawn background, or a photo so busy the people get lost in it.
+- A drawn table, counter, shelf, chair or building, or a drawn secondary person: only the
+  primary person and the main object are drawn.
+- A drawing that floats on the photo: no contact shadow, no overlap, a hand hovering over a
+  surface instead of resting on it.
+- Hands that look generated: extra or fused fingers, knuckle and nail detail, a hand at the
+  mouth, a half-photographed hand on a drawn arm.
 - Photographed people in the foreground, or a clear face of a stranger anywhere.
 - A recognisable landmark the post did not ask for, a logo on a laptop, a shop sign that
   reads, a watermark or a signature.

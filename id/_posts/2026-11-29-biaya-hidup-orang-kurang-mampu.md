@@ -70,7 +70,7 @@ Yang menghalangi orang kurang mampu membeli barang yang lebih bagus dan lebih aw
 Hampir semua orang pernah berutang, dari yang kaya sampai yang kurang mampu. Bedanya, bagi orang kaya utang adalah pilihan, sedangkan bagi orang kurang mampu utang adalah keharusan. Tulisan saya tentang [utang baik atau buruk](/id/utang-baik-atau-buruk/) membahas kenapa orang kaya sengaja berutang. Di sini, mari kita bandingkan biaya utang untuk tiga kelompok.
 
 <figure>
-<img src="/assets/img/ppr-ill-darurat-bengkel-id.webp" alt="Di bengkel motor, bapak berbatik dan berkacamata menyodorkan kartu, sementara perempuan muda berhijab berjaket pengemudi yang cemas mengangkat ponsel bertuliskan CAIR!, dan seorang montir berlutut di dekat skuter" width="1456" height="1087" loading="lazy">
+<img src="/assets/img/ppr-ill-darurat-bengkel-id.webp" alt="Gambar terbagi dua: di kiri, bapak berkacamata dan berbatik membayar dengan kartu kredit di bengkel resmi mobil yang bersih; di kanan, di bengkel motor pinggir jalan, perempuan muda berhijab berjaket pengemudi tampak cemas sambil mengangkat ponsel bertuliskan CAIR!, sementara seorang montir berjongkok memperbaiki motor" width="1456" height="1087" loading="lazy">
 </figure>
 
 Misalkan motor mogok dan bengkel menagih Rp1,5 juta.
