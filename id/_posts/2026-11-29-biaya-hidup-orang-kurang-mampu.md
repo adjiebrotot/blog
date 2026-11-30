@@ -10,7 +10,7 @@ keywords: [kenapa biaya hidup lebih mahal bagi orang kurang mampu, keluarga berp
 bmc_message: "Kopi kekinian atau kopi sachet, dua-duanya membuat saya terus menulis. Traktir saya salah satunya!"
 ---
 
-**Singkatnya:** orang kurang mampu sering membayar lebih mahal untuk kebutuhan yang sama, dan penyebabnya banyak. Empat yang paling kelihatan adalah kemasan kecil yang lebih mahal per satuan, barang murah yang cepat rusak, pinjaman berbunga tinggi, dan PPN yang memakan porsi penghasilan lebih besar bagi rumah tangga yang menghabiskan seluruh gajinya. Indonesia sudah punya awal yang baik lewat pembebasan PPN bahan pokok. Kemasan kecil, barang murah dan bunga pinjaman muncul dari mekanisme pasar, sedangkan PPN muncul dari rancangan pajak, dan karena itu pertanyaannya adalah seberapa jauh pemerintah perlu turun tangan.
+**Singkatnya:** orang kurang mampu sering membayar lebih mahal untuk kebutuhan yang sama, dan penyebabnya banyak. Empat yang paling kelihatan adalah kemasan kecil yang lebih mahal per satuan, barang murah yang cepat rusak, pinjaman berbunga tinggi, dan PPN yang memakan porsi penghasilan lebih besar bagi rumah tangga yang menghabiskan seluruh gajinya. Indonesia sudah punya awal yang baik lewat pembebasan PPN bahan pokok. Kemasan kecil, barang murah dan bunga pinjaman muncul dari mekanisme pasar, sedangkan PPN muncul dari rancangan pajak, dan pertanyaannya adalah seberapa jauh pemerintah perlu turun tangan.
 {: .tldr}
 
 * TOC
@@ -89,7 +89,7 @@ Pajak Pertambahan Nilai (<span markdown="0">PPN</span>), juga disebut pajak bara
 
 Penyebabnya ada di cara orang membelanjakan uang. Rumah tangga berpenghasilan rendah menghabiskan hampir seluruh penghasilannya untuk konsumsi, sehingga sebagian besar penghasilannya ikut terkena PPN. Rumah tangga berpenghasilan tinggi bisa mengikuti aturan 50/30/20 (50% kebutuhan, 30% keinginan, 20% tabungan),[^warren] dan tabungan itu tidak terkena PPN. Rumah tangga berpenghasilan rendah juga bisa membayar sedikit atau tidak sama sekali PPh 21, karena penghasilan di bawah PTKP tidak dipajaki, tetapi mereka tetap membayar PPN atas banyak barang dan jasa yang mereka beli.
 
-Ambil contoh dua karyawan tetap, A dan B, yang sama-sama belum kawin dan tanpa tanggungan (<span markdown="0">TK/0</span>), dengan iuran BPJS tidak dihitung. A bergaji Rp4 juta sebulan, di bawah PTKP sebesar Rp4,5 juta sebulan, sehingga tidak membayar PPh 21 dan menghabiskan seluruh gaji bersihnya. B bergaji Rp30 juta dan menabung 20% dari gaji bersihnya, sesuai aturan 50/30/20 (aturan ini berlaku untuk penghasilan setelah pajak). Separuh belanja masing-masing berupa barang dan jasa yang kena PPN. Tarif PPN resminya 12%, tetapi untuk barang nonmewah dasar pengenaan pajaknya (<span markdown="0">DPP</span>) memakai nilai lain sebesar 11/12 dari harga, sehingga tarif efektifnya 11% dan PPN yang dibayar pembeli adalah 11/111 dari harga barang.[^ppn] Tabel berikut merinci uang keduanya sebulan, dari gaji sampai PPN yang benar-benar dibayar.
+Ambil contoh dua karyawan tetap, A dan B, yang sama-sama belum kawin dan tanpa tanggungan (<span markdown="0">TK/0</span>), tanpa menghitung iuran BPJS. A bergaji Rp4 juta sebulan, di bawah PTKP sebesar Rp4,5 juta sebulan, sehingga tidak membayar PPh 21 dan menghabiskan seluruh gaji bersihnya. B bergaji Rp30 juta dan menabung 20% dari gaji bersihnya, sesuai aturan 50/30/20 (aturan ini berlaku untuk penghasilan setelah pajak). Separuh belanja masing-masing berupa barang dan jasa yang kena PPN. Tarif PPN resminya 12%, tetapi untuk barang nonmewah dasar pengenaan pajaknya (<span markdown="0">DPP</span>) memakai nilai lain sebesar 11/12 dari harga, sehingga tarif efektifnya 11% dan PPN yang dibayar pembeli adalah 11/111 dari harga barang.[^ppn] Tabel berikut merinci uang keduanya sebulan, dari gaji sampai PPN yang benar-benar dibayar.
 
 | Per bulan | A | B |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ Dari empat penyebab yang dibahas di sini, kemasan kecil, barang murah dan bunga 
 
 Pemerintah bisa meredam beban ini dengan menindak pinjol ilegal, memberi subsidi yang tepat sasaran kepada keluarga kurang mampu, dan tidak memungut PPN atas kebutuhan pokok.
 
-Meski begitu, ada satu sisi yang perlu ditimbang. Pembebasan PPN berlaku untuk semua pembeli, termasuk orang kaya: menurut World Bank, sekitar 40% manfaat pembebasan dan tarif preferensial PPN dinikmati 20% rumah tangga terkaya.[^wb2] Artinya, sebagian manfaat yang ditujukan bagi keluarga kurang mampu juga sampai ke orang kaya. Seberapa jauh pemerintah perlu turun tangan, dan lewat cara apa? Bagaimana menurutmu?
+Meski begitu, ada satu sisi yang perlu ditimbang. Pembebasan PPN berlaku untuk semua pembeli: menurut World Bank, sekitar 40% manfaat pembebasan dan tarif preferensial PPN dinikmati 20% rumah tangga terkaya,[^wb2] padahal sebagian manfaat itu ditujukan bagi keluarga kurang mampu. Seberapa jauh pemerintah perlu turun tangan, dan lewat cara apa? Bagaimana menurutmu?
 
 ## Referensi
 
