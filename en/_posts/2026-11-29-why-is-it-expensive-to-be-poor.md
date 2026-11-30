@@ -10,7 +10,7 @@ keywords: [why is it expensive to be poor, poverty premium, poverty tax, boots t
 bmc_message: "Buy me a coffee: yes, the small pack costs more per cup, but it's the one I can drink today!"
 ---
 
-**In short:** being poor costs more in four places. Small packs cost more per kilo, cheap things wear out and get bought again, credit costs far more (a $1,000 payday loan for three months can carry up to $320 in fees), and in a worked example GST takes 4.5% of the income of a household that spends everything, against 3.6% for one that saves a fifth. This poverty premium is mostly built into the system, not a personal failing. All $ are Australian dollars.
+**In short:** being poor costs more in many ways. Four of the most visible: small packs cost more per kilo, cheap things wear out and get bought again, credit costs far more (a $1,000 payday loan over three months can carry up to $320 in fees), and in a worked example GST takes 4.5% of the take-home pay of a household that spends everything, against 3.6% for one that saves a fifth. This poverty premium is mostly built into the system, not a personal failing. All $ are Australian dollars.
 {: .tldr}
 
 * TOC
@@ -26,7 +26,7 @@ A $50 dinner at a restaurant instead of a $5 pasta at home: that's what an expen
 
 The people who really pay more are the ones with no choice at all. On a low income, the cheaper option is often out of reach: the big box of detergent, the shoes that last, the loan with a sane interest rate. Researchers call the difference the poverty premium, a.k.a. the poverty tax, although no government collects it. Some of it is built into the system, some of it nobody intended, and it lands hardest on the people who can least afford it.
 
-It shows up in four places: the shelf, the shoe shop, the lender and the till.
+It shows up in many places. This post looks at four of the most visible ones in everyday spending: small packs, cheap things that wear out, the cost of borrowing and GST.
 
 ## Why does a smaller pack cost more per kilo?
 
@@ -45,7 +45,9 @@ Researchers have measured this on a large scale. Orhun and Palazzolo studied toi
 
 Expensive doesn't always mean better: an iPhone, although expensive, doesn't beat a Samsung Galaxy at the same price level 😛. Below a certain price, though, too cheap does mean lower quality, and the thing wears out and has to be bought again.
 
-Shoes show it well. Cheap synthetic shoes are made of PU, a plastic that imitates leather. Full-grain or top-grain leather shoes with a Goodyear welt can be conditioned, resoled and worn for years, and they look better as they age, because leather develops a patina. In Terry Pratchett's *Men at Arms*, Captain Vimes explains the same thing as his boots theory: good leather boots cost $50 and last for years, while cheap boots cost $10 and leak after a season or two, so over ten years the man who buys cheap spends twice as much and still has wet feet.[^pratchett]
+Terry Pratchett told this as a story. In his novel *Men at Arms* (1993), Sam Vimes is captain of the city watch of Ankh-Morpork, on thirty-eight dollars a month plus allowances. A really good pair of leather boots costs fifty dollars, more than a month's pay, and lasts for years. An affordable pair costs about ten dollars, is fine for a season or two, then leaks once the cardboard gives out. Vimes always buys the cheap ones. The sum, as he sees it: in ten years the man who could afford fifty dollars still has dry feet, while the man who could only afford cheap boots has spent a hundred dollars and still has wet feet. The rich stay rich, Vimes concludes, because they manage to spend less money.
+
+Vimes's musing turns out to be sound economics. What decides cheap or dear is the cost per year of use, not the price on the day, and shoes today show it well. Cheap synthetic shoes are made of PU, a plastic that imitates leather. Full-grain or top-grain leather shoes with a Goodyear welt can be conditioned, resoled and worn for years, and they look better as they age, because leather develops a patina.
 
 Say cheap PU shoes cost $60 and last about 18 months, while Goodyear-welted full-grain leather shoes cost $250 and are resoled for $80 every 5 years, lasting 15 years. Over those 15 years:
 
@@ -86,19 +88,26 @@ An emergency is exactly when this gap opens. The rich and the middle class have 
 
 The goods and services tax (<span markdown="0">GST</span>) is 10% in Australia, and it is regressive: a tax that takes a smaller share of income as income rises. The reason is simple. Poorer households spend almost all their income, so almost all of it is taxed. Richer households can save a good part of theirs, and money that is saved is not taxed.
 
-Say household A earns $4,000 a month and spends all of it. Household B earns $16,000 and follows the 50:30:20 rule (50% needs, 30% wants, 20% savings),[^warren] so it spends 80%. Half of each household's spending carries GST, because basic food, most health and most education are GST-free.[^ato] GST is 1/11 of a GST-inclusive price.
+Take two households, each with one earner, a single resident with no dependants. A earns $4,000 a month and spends all of its take-home pay. B earns $16,000 and saves 20% of take-home pay, following the 50/30/20 rule (50% needs, 30% wants, 20% savings, a rule for after-tax income).[^warren] Both are taxed at 2026-27 rates, with the low income tax offset and the 2% Medicare levy.[^tft] Half of each household's spending carries GST, because basic food, most health and most education are GST-free.[^ato] GST is 1/11 of a GST-inclusive price. A month looks like this:
 
-{% include pi/ppr-pi-gst-share-en.html %}
+| | Household A | Household B |
+| --- | --- | --- |
+| Salary | $4,000 | $16,000 |
+| Income tax and Medicare levy | $467 | $4,676 |
+| Take-home pay | $3,533 | $11,324 |
+| Saved | $0 | $2,265 (20%) |
+| Spent | $3,533 (100%) | $9,059 (80%) |
+| Spending that carries GST (half) | $1,767 | $4,530 |
+| GST paid (1/11 of that spending) | $161 | $412 |
+| GST as a share of take-home pay | 4.5% | 3.6% |
 
-A spends $4,000 and pays GST on $2,000 of it: $182, which is 4.5% of its income. B spends $12,800 and pays GST on $6,400: $582, which is more dollars but only 3.6% of its income.
-
-The poor may pay little or no income tax: a resident earns the first $18,200 a year tax-free in 2026-27.[^tft] But they pay GST on most of what they spend.
+A pays about 12% of its salary in income tax and Medicare levy, and B about 29%, so income tax takes a bigger share as income rises. GST does the opposite. B pays more GST in dollars, $412 against $161, but a smaller share of its take-home pay, because it saves 20% and savings carry no GST. Income tax also spares the poor in a way GST does not: the first $18,200 a year is tax-free.
 
 Australia's GST-free basics soften this, and the gap is still there. The Productivity Commission's 2015 incidence study found GST at about 7% of disposable income for families with no private income, against about 5% for families with private income above $150,000.[^pc]
 
 ## Who is to blame?
 
-Take the four in turn: small packs, cheap shoes, payday loans and GST. A maker who sells small packs dearer per kilo pays more per kilo to make and ship them. A maker who builds shoes that last pays more for each pair. A lender who charges more to a poorer borrower takes on more risk, and often that loan is the only one on offer. The GST rate is the same for everyone. Nobody in the chain is doing anything unreasonable, and the poor still pay the premium.
+Take the four we looked at in turn: small packs, cheap goods, payday loans and GST. A maker who sells small packs dearer per kilo pays more per kilo to make and ship them. A maker who builds goods that last pays more for each one. A lender who charges more to a poorer borrower takes on more risk, and often that loan is the only one on offer. The GST rate is the same for everyone. Nobody in the chain is doing anything unreasonable, and the poor still pay the premium.
 
 In my view this is a drawback of the free market and of a flat-rate tax, and nobody can fully be blamed for it. Government measures can keep the system from failing the people at the bottom: cracking down on loan sharks, subsidies aimed at the households that need them, and no GST on essentials.
 
@@ -107,13 +116,12 @@ That last measure has a price of its own. The OECD found that reduced consumptio
 ## References
 
 [^orhun]: Orhun, A. Y. and Palazzolo, M. (2019), ["Frugality Is Hard to Afford"](https://www.ama.org/2020/03/20/frugality-is-hard-to-afford/), *Journal of Marketing Research* 56(1): 1-17, doi.org/10.1177/0022243718821660. US Nielsen data on toilet paper; the link is the American Marketing Association summary.
-[^pratchett]: Terry Pratchett, *Men at Arms* (1993), Captain Sam Vimes's "boots theory" of socioeconomic unfairness, described in [Boots theory](https://en.wikipedia.org/wiki/Boots_theory) (paraphrased here).
 [^moneysmart]: ASIC Moneysmart, [Credit cards](https://moneysmart.gov.au/credit-cards): the interest-free period applies only when the balance is paid in full; up to 55 days is a common card term.
 [^rba]: Reserve Bank of Australia, [Cash rate target](https://www.rba.gov.au/statistics/cash-rate/): 4.85% after the 3 November 2026 decision. The 5% savings rate is the level of the best big-bank savings accounts with conditions, November 2026.
 [^scc]: [National Credit Code](https://www.legislation.gov.au/C2009A00134/latest/text), s 31A (compilation in force 1 July 2026): for small amount credit contracts, the establishment fee is capped at 20% of the amount and the monthly fee at 4%.
 [^warren]: Elizabeth Warren and Amelia Warren Tyagi, *All Your Worth* (Free Press, 2005), which popularised the 50/30/20 rule.
 [^ato]: Australian Taxation Office, [GST and food](https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/food/gst-and-food): GST is 10%, and basic food is GST-free.
-[^tft]: Australian Taxation Office, [Tax rates for Australian residents](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents): the tax-free threshold is $18,200 in 2026-27.
+[^tft]: Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (No. 28, 2025), [Schedule 1](https://www.legislation.gov.au/C2025A00028/asmade/text): 2026-27 resident rates of nil to $18,200, 15% to $45,000, 30% to $135,000, 37% to $190,000 and 45% above. Australian Taxation Office, [Tax rates for Australian residents](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents): the rates exclude the 2% Medicare levy. Low income tax offset: up to $700, reducing to nil at $66,667. Own calculation: A pays $5,600 a year ($4,640 after the offset, plus $960 levy), B $56,110 ($52,270 plus $3,840 levy).
 [^pc]: Productivity Commission, [Tax and transfer incidence in Australia](https://www.pc.gov.au/research/supporting/tax-transfer-incidence), working paper, October 2015, p. 67.
 [^oecd]: OECD (2014), [The Distributional Effects of Consumption Taxes in OECD Countries](https://www.oecd.org/en/publications/the-distributional-effects-of-consumption-taxes-in-oecd-countries_9789264224520-en.html), OECD Publishing.
 
