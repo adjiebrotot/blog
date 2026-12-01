@@ -57,7 +57,7 @@ EVERYDAY = {
         "KTP", "SIM", "NIK", "BUMN", "PT", "CV", "Tbk", "RI", "TNI", "Polri", "KRL", "MRT",
         "LRT", "BBM", "PHK", "UMKM", "DKI", "BPJS", "PLN", "LSM", "DP", "KPR", "PBB", "WNI",
         "WNA", "PDB", "HI", "BI", "Pemda", "pemda", "Plt", "Plt.", "Presiden", "BPS", "APBN",
-        "Jabodetabek", "IKN", "KAI", "NPWP", "PPN",
+        "Jabodetabek", "IKN", "KAI", "NPWP", "PPN", "KPK",
     },
     "en": EVERYDAY_ANY | {"PM", "MP", "MPs", "NGO", "NGOs", "GDP"},
 }
