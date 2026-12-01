@@ -20,13 +20,14 @@ bmc_message: "Buy me a coffee: it's a gift, not a bribe, and I promise to report
 
 ## Can we count on honest officials?
 
-When corruption comes up, we almost always pin our hopes on a person: an honest president, a clean minister, a village head who turns down the envelope. I don't think that path is worth relying on, because greed is human nature, and I can feel it in myself.
+When corruption comes up, we almost always pin our hopes on a person: an honest president, a clean minister, a village head who turns down the envelope. I don't think that hope is worth relying on, for two reasons I can feel in myself: greed is human nature, and honesty wobbles the moment an opportunity shows up.
 
-When I graduated in Indonesia, my salary goal was "double digits": more than Rp10 million a month, which is about A$820 at today's exchange rate.[^fx] Now I'm in Australia on a six-figure salary, and thanks to lifestyle inflation it still doesn't feel like enough. The urge to cut corners hasn't gone away either. On a visit to Melbourne, a friend told me nobody pays for the tram there, and I was tempted 😅. So I can't call myself a 100% honest person. If honesty can't be relied on, what actually keeps people's hands clean?
+Take greed first. When I graduated in Indonesia, my salary goal was "double digits": more than Rp10 million a month, which is about A$820 at today's exchange rate.[^fx] Now I'm in Australia on a six-figure salary, and thanks to lifestyle inflation it still doesn't feel like enough.
+
+Honesty gets tested too, even over small things. On a visit to Melbourne, a friend told me nobody pays for the tram there. There are no gates, only a card reader you are trusted to tap, and by my friend's account everyone skips it, so I was tempted 😅. If a tram fare is enough to make me less than 100% honest, imagine an official who handles far bigger sums every day. If honesty can't be relied on, what actually keeps people's hands clean?
 
 <figure>
 <img src="/assets/img/crp-ill-tram-whistle.webp" alt="A man in a navy hoodie with a backpack stands on a tram holding a yellow pole, eyes rolled up to the ceiling and whistling, with small musical notes floating from his mouth, while a grey card reader with a glowing green pad right beside him goes ignored, against a plain teal background" width="1456" height="1087" loading="lazy">
-<figcaption>Nothing to see here: just a man, a pole and a perfectly invisible card reader.</figcaption>
 </figure>
 
 ## Why do people cheat when the odds are good?
@@ -60,7 +61,7 @@ So corruption falls when monopoly and discretion shrink or accountability grows.
 
 In Indonesia, corruption was everyday news, from village heads and civil servants to ministers. From 2004 to 2024, the KPK counted 167 regents, mayors and their deputies caught for corruption.[^regents]
 
-In the Corruption Perceptions Index of Transparency International, which scores countries from 0 to 100 (higher is cleaner), Indonesia got 34 in 2025: 109th of 182 countries and down from 37 in 2024. Australia got 76 and Singapore 84, as the chart below shows.[^cpi]
+In the Corruption Perceptions Index of Transparency International, which scores countries from 0 to 100 (higher is cleaner), Indonesia got 34 in 2025: 109th of 182 countries and down from 37 in 2024. That is far below the three cleanest countries, Denmark (89), Finland (88) and Singapore (84), and below Indonesia's neighbours Malaysia (52) and Vietnam (41), only just ahead of Thailand (33) and the Philippines (32). Australia got 76 and the United States 64, as the chart below shows.[^cpi]
 
 {% include pi/crp-pi-cpi-2025-en.html %}
 
@@ -76,7 +77,7 @@ Singapore went the other way and pays its officials among the highest salaries i
 
 For comparison, Indonesia's president earns Rp62.74 million a month (a base of Rp30.24 million plus a Rp32.5 million allowance), about Rp753 million or A$62,000 a year.[^president] An entry-level Singaporean minister earns more than 20 times that.
 
-A Singaporean official doesn't need "extra income" to support a family, so a bribe is a big risk for a small gain: it could cost a S$1.2 million salary. Indonesia's elected politicians are a different story, with pay and perks far above what ordinary workers earn; I compared them with Australia's in [Indonesian politicians' pay is so f*cked up](/en/indonesian-politicians-pay/).
+A Singaporean official doesn't need "extra income" to support a family, so a bribe is a big risk for a small gain: it could cost a S$1.2 million salary.
 
 ### Who can catch them?
 
@@ -92,39 +93,31 @@ Those who investigate, expose or stand up to it carry the risk too:
 
 For someone who knows about corruption, staying quiet is far safer than reporting it. It is the same gain-against-risk sum, this time for the witness.
 
-Australia, a full democracy, stacks many layers of checks: a free press and a protected civil society; the Australian National Audit Office and state auditors-general; an anti-corruption commission in every state and territory (New South Wales's ICAC dates from a 1988 act) and, since 1 July 2023, the federal NACC; Commonwealth and state ombudsmen; parliamentary committees; and the Public Interest Disclosure Act 2013, which protects public-sector whistleblowers.[^layers]
+Australia, a full democracy, stacks many layers of checks: a free press and a protected civil society; the Australian National Audit Office and state auditors-general; an anti-corruption commission in every state and territory (Western Australia's Corruption and Crime Commission has worked since 2004) and, since 1 July 2023, the federal NACC; Commonwealth and state ombudsmen; parliamentary committees; and the Public Interest Disclosure Act 2013, which protects public-sector whistleblowers.[^layers][^ccc]
 
-One sign the layers work: in June 2023 the NSW ICAC found that the former NSW Premier Gladys Berejiklian engaged in serious corrupt conduct, because she did not disclose her personal relationship with the MP Daryl Maguire while making grant decisions. The NSW Court of Appeal upheld the finding on 26 July 2024.[^berejiklian] Australians aren't saints either: the system caught a state premier.
+One sign an outside check works: in Western Australia, the CCC caught Paul Whyte, an assistant director general at the Department of Communities whose job included overseeing the department's integrity. Over more than a decade he stole more than A$22 million from the state by approving payment of false invoices to shell companies he controlled with another person. The CCC began looking at him in 2018 on information about his lifestyle, not about any fraud, and he was arrested in October 2019. The CCC calls it Australia's biggest corruption by a public servant, and in November 2021 he was jailed for 12 years.[^whyte] Australians aren't saints either, and Whyte went unnoticed for more than a decade, but an outside check caught a senior official nobody suspected.
 
 The bureaucracy is simpler too. Licences, tax and procurement mostly follow rules, run online and leave an audit trail. Federal agencies must publish every contract of A$10,000 or more on AusTender within 42 days.[^austender] A bribe needs a gatekeeper, and there are fewer of them.
 
 Indonesia has online systems too, such as OSS for licences and e-Katalog for procurement, but some services are still manual, and a digital system can be gamed without independent audit. In April 2026 the KPK flagged an alleged mark-up in a National Nutrition Agency tablet purchase on e-Katalog.[^bgn] An audit trail only helps if someone outside reads it.
 
-The table below sets the two systems side by side.
+On paper, Indonesia has a counterpart for almost every layer. The catch is what weakens each one, as the table below shows.
 
 | Who can catch a corrupt official | Australia | Indonesia |
 | --- | --- | --- |
-| Anti-corruption body | NACC since 1 July 2023, plus a commission in every state and territory | KPK, weakened by the 2019 law: a supervisory board, staff made civil servants, a power to drop cases |
-| Auditor | Australian National Audit Office and state auditors-general | BPK, the Supreme Audit Agency |
-| Ombudsman and parliament | Commonwealth and state ombudsmen, parliamentary committees | Ombudsman RI and the DPR |
-| Whistleblower protection | Public Interest Disclosure Act 2013 | LPSK, the Witness and Victim Protection Agency; Nurhayati was named a suspect after exposing her village head |
-| Licences and procurement | Rules-based online systems; federal contracts of A$10,000 or more published on AusTender within 42 days | OSS for licences and e-Katalog for procurement, some services still manual, an alleged tablet mark-up on e-Katalog in April 2026 |
+| Anti-corruption body | NACC since 1 July 2023, plus a commission in every state and territory, such as Western Australia's CCC | KPK, weakened by the 2019 law: a supervisory board, staff made civil servants, a power to drop cases |
+| Auditor | Australian National Audit Office and state auditors-general | BPK, the Supreme Audit Agency, yet one of its own members, Achsanul Qosasi, got 2.5 years in June 2024 for taking Rp40 billion in the BTS 4G tower case[^bpk] |
+| Ombudsman and parliament | Commonwealth and state ombudsmen, parliamentary committees | Ombudsman RI, whose findings can be ignored: the KPK and BKN did not act on its 2021 report of maladministration in the civic-knowledge test.[^ombudsman] The DPR passed the very revision that weakened the KPK, on 17 September 2019[^dpr] |
+| Whistleblower protection | Public Interest Disclosure Act 2013 | LPSK, the Witness and Victim Protection Agency, but a whistleblower can still be prosecuted: Nurhayati was named a suspect after exposing her village head |
+| Licences and procurement | Rules-based online systems; federal contracts of A$10,000 or more published on AusTender within 42 days | OSS for licences and e-Katalog for procurement, but some services are still manual, and an alleged tablet mark-up on e-Katalog was flagged in April 2026 |
 
 ### Big gain, small risk
 
 Now run the same gain-against-risk sum for a corrupt official: the gain is billions of rupiah, and the risk is a few years in prison that can be shortened. ICW's sentencing trend for 2024 puts the average corruption sentence at just 3 years 3 months, and only 4.78% of the state's losses came back.[^icw2024]
 
-The table below walks three court cases through the sum, setting the money against the years in prison and against the president's annual pay of Rp753 million.[^rounding]
+Take Juliari Batubara, the former social affairs minister, whom the court found took about Rp32.48 billion (A$2.7 million) in bribes from pandemic food aid, and who was sentenced to 12 years in August 2021.[^juliari] Rp32.48 billion / 12 years = about Rp2.7 billion for every year of the sentence, 3.6 times what Indonesia's president earns in a year (about Rp753 million).
 
-| Case | Money received | Sentence | Time actually served | Money received per year in prison | Multiple of the president's pay |
-| --- | --- | --- | --- | --- | --- |
-| Juliari Batubara, former social affairs minister, pandemic food-aid bribes[^juliari] | Rp32.48 billion (A$2.7 million) | 12 years (August 2021) | - | Rp2.7 billion (A$222,000) per year of sentence | 3.6 times |
-| Setya Novanto, former Speaker of the DPR, electronic ID card project[^novanto] | US$7.3 million, which the court found he received and ordered him to repay: about Rp134 billion (A$11 million) | 15 years (April 2018), cut to 12.5 on judicial review | About 7 years 9 months: detained November 2017, paroled 16 August 2025 | About Rp17 billion (A$1.4 million) per year served | About 23 times |
-| Pinangki Sirna Malasari, former prosecutor, bribe from Djoko Tjandra[^pinangki] | US$500,000, about Rp9.2 billion (A$756,000) | 10 years (February 2021), cut to 4 on appeal | About 2 years: detained August 2020, paroled 6 September 2022 | About Rp4.4 billion (A$362,000) per year served | Almost 6 times |
-
-Take Juliari: Rp32.48 billion / 12 years = about Rp2.7 billion per year of sentence, 3.6 times what the president earns in a year. Setya Novanto and Pinangki are measured on the years they actually served, far fewer than their sentences.
-
-Parole can shrink the years further. On 6 September 2022, 23 corruption convicts, Pinangki among them, walked out on parole on the same day, after the Supreme Court's judicial review 28 P/HUM/2021 (28 October 2021) struck down extra remission conditions for corruption convicts in Government Regulation 99/2012.[^parole] Even inside prison, the risk can be bought down. In a KPK sting at Sukamiskin prison on 21 July 2018, the prison's head, Wahid Husein, was arrested over bribes, a car among them, from the corruption convict Fahmi Darmawansyah, whose cell had air conditioning, a kitchen set and its own bathroom.[^sukamiskin]
+Parole can shrink the years further. On 6 September 2022, 23 corruption convicts walked out on parole on the same day, among them Pinangki Sirna Malasari, a former prosecutor whose 10-year sentence for a US$500,000 bribe had been cut to 4 on appeal,[^pinangki] after the Supreme Court's judicial review 28 P/HUM/2021 (28 October 2021) struck down extra remission conditions for corruption convicts in Government Regulation 99/2012.[^parole] Even inside prison, the risk can be bought down. In a KPK sting at Sukamiskin prison on 21 July 2018, the prison's head, Wahid Husein, was arrested over bribes, a car among them, from the corruption convict Fahmi Darmawansyah, whose cell had air conditioning, a kitchen set and its own bathroom.[^sukamiskin]
 
 China pushes the punishment side to the limit. Since an April 2016 judicial interpretation by China's Supreme People's Court and Supreme People's Procuratorate, bribery or embezzlement of 3 million yuan or more counts as "especially huge" and can carry the death penalty.[^china] That is only about Rp8.3 billion or A$682,000,[^fx] a small sum by Indonesian case standards: Juliari took almost four times as much. Lai Xiaomin, former chairman of the state-owned financial firm China Huarong, was executed on 29 January 2021 for taking 1.79 billion yuan in bribes.[^lai]
 
@@ -152,7 +145,7 @@ In my view, a country is as clean as its checks, not as its people. So which ter
 [^becker]: Gary Becker, ["Crime and Punishment: An Economic Approach"](https://econpapers.repec.org/RePEc:ucp:jpolec:v:76:y:1968:p:169), *Journal of Political Economy* 76(2), 1968.
 [^klit]: Robert Klitgaard, *Controlling Corruption* (University of California Press, 1988), summarised in Klitgaard, ["International Cooperation Against Corruption"](https://www.imf.org/external/pubs/ft/fandd/1998/03/pdf/klitgaar.pdf), *Finance & Development*, IMF, March 1998.
 [^regents]: Antara, [KPK RI: 167 kepala daerah terjerat korupsi sepanjang 2004-2024](https://babel.antaranews.com/berita/425503/kpk-ri-167-kepala-daerah-terjerat-korupsi-sepanjang-2004-2024): 167 regents, mayors and their deputies, 2004 to 2024.
-[^cpi]: Transparency International, [Corruption Perceptions Index 2025](https://www.transparency.org/en/press/corruption-perceptions-index-2025-stalling-anti-corruption-progress-asia-pacific-public-anger-surges): Singapore 84, Australia 76, China 43, Indonesia 34 (109th of 182; 37 in 2024).
+[^cpi]: Transparency International, [Corruption Perceptions Index 2025](https://www.transparency.org/en/press/corruption-perceptions-index-2025-stalling-anti-corruption-progress-asia-pacific-public-anger-surges): Singapore 84, Australia 76, China 43, Indonesia 34 (109th of 182; 37 in 2024). Transparency International, [Corruption Perceptions Index 2025 results](https://www.transparency.org/en/cpi/2025): Denmark 89, Finland 88, United States 64, Malaysia 52, Vietnam 41, Thailand 33, Philippines 32.
 [^pns]: Katadata, [Civil servants salary list 2024](https://katadata.co.id/berita/nasional/daftar-gaji-pns-2024-berdasar-pp-nomor-5-ini-besaran-tiap-golongan/65b9b8cfa279e): base pay Rp1,685,700 to Rp6,373,200 a month under Government Regulation 5/2024.
 [^ump]: Bisnis.com, [Average minimum wage rise for 2026](https://ekonomi.bisnis.com/read/20260121/12/1946028/kenaikan-rata-rata-ump-2026-di-bawah-khl-menaker-bilang-begini), 21 January 2026, citing the Ministry of Manpower: average provincial minimum wage for 2026 across 38 provinces Rp3,508,714 a month.
 [^adbi]: [Asian Development Bank Institute Working Paper 601](https://www.adb.org/sites/default/files/publication/201116/adbi-wp601.pdf): under Laws 22/1999 and 25/1999, in force 2001, districts and cities issue business and building permits.
@@ -165,15 +158,17 @@ In my view, a country is as clean as its checks, not as its people. So which ter
 [^novel]: The Jakarta Post, [Novel Baswedan's attackers found guilty, sentenced to two years, 18 months in prison](https://www.thejakartapost.com/news/2020/07/16/novel-baswedans-attackers-found-guilty-sentenced-to-two-years-18-months-in-prison), 16 July 2020; The Jakarta Post, [Accusation of Novel faking his eye injury](https://www.thejakartapost.com/news/2019/11/06/accusation-of-novel-faking-his-eye-injury-perpetuated-by-social-media-users-an-analysts), 6 November 2019: the attack on 11 April 2017, left eye permanently blind.
 [^nurhayati]: detikJabar, [Nurhayati: beban di pundak akhirnya lepas](https://www.detik.com/jabar/hukum-dan-kriminal/d-5965387/terima-skp2-nurhayati-beban-di-pundak-akhirnya-lepas): suspect status dropped 1 March 2022; about Rp818 million.
 [^kancil]: Republika, [Pembunuh sadis Salim Kancil divonis 20 tahun penjara](https://news.republika.co.id/berita/o983l3377/pembunuh-sadis-salim-kancil-divonis-20-tahun-penjara), 23 June 2016.
-[^layers]: Attorney-General's Department, [National Anti-Corruption Commission](https://www.ag.gov.au/integrity/national-anti-corruption-commission); Senate committee report on a National Integrity Commission, [chapter 3](https://aph.gov.au/Parliamentary_Business/Committees/Senate/National_Integrity_Commission/IntegrityCommissionSen/Report/c03): the NACC from 1 July 2023, a commission in every state and territory, the NSW ICAC Act 1988 and the Public Interest Disclosure Act 2013.
-[^berejiklian]: SBS News, [Corruption findings upheld against Gladys Berejiklian](https://www.sbs.com.au/news/article/corruption-findings-upheld-against-gladys-berejiklian/j3yqeczld): the ICAC finding of June 2023, upheld by the NSW Court of Appeal on 26 July 2024.
+[^ccc]: Corruption and Crime Commission, [Our history](https://www.ccc.wa.gov.au/about-us/our-history): established in 2004 under the Corruption and Crime Commission Act 2003.
+[^whyte]: Corruption and Crime Commission, [Exposing corruption in Department of Communities](https://www.ccc.wa.gov.au/sites/default/files/documents/Exposing%20Corruption%20in%20Department%20of%20Communities.pdf), 2021: more than A$22 million over more than a decade, his role included overseeing the department's governance and integrity, payment of false invoices to shell companies, first information in August 2018, arrest in October 2019, "Australia's biggest corruption by a public servant"; Business News, [Whyte jailed for 12 years](https://businessnews.com.au/article/Whyte-jailed-for-12-years-over-27m-theft), 19 November 2021.
+[^layers]: Attorney-General's Department, [National Anti-Corruption Commission](https://www.ag.gov.au/integrity/national-anti-corruption-commission); Senate committee report on a National Integrity Commission, [chapter 3](https://aph.gov.au/Parliamentary_Business/Committees/Senate/National_Integrity_Commission/IntegrityCommissionSen/Report/c03): the NACC from 1 July 2023, a commission in every state and territory and the Public Interest Disclosure Act 2013.
 [^austender]: Department of Finance, [Accountability and transparency](https://www.finance.gov.au/government/procurement/commonwealth-procurement-rules/accountability-and-transparency): contracts of A$10,000 or more published on AusTender within 42 days.
+[^bpk]: Kumparan, [Achsanul Qosasi sentenced to 2.5 years for taking a Rp40 billion bribe](https://kumparan.com/kumparannews/achsanul-qosasi-divonis-2-5-tahun-penjara-terbukti-terima-suap-rp-40-miliar-22yQYpjFQQi), June 2024: BPK member Achsanul Qosasi sentenced to 2.5 years for taking Rp40 billion in the BTS 4G case.
+[^ombudsman]: Ombudsman RI, [KPK and BKN did not carry out the Ombudsman's findings](https://ombudsman.go.id/pers/r/kpk-dan-bkn-tak-jalankan-lahp-ombudsman-siapkan-langkah-penyelesaian): the Ombudsman's report of 16 July 2021 on maladministration in the KPK staff transfer was not acted on by the KPK and BKN.
+[^dpr]: CNN Indonesia, [DPR passes the revised KPK law](https://www.cnnindonesia.com/nasional/20190917121442-32-431182/dpr-resmi-sahkan-revisi-uu-kpk), 17 September 2019.
 [^bgn]: RMOL, [KPK atensi dugaan markup tablet, ingatkan celah korupsi](https://rmol.id/hukum/read/2026/04/14/703831/kpk-atensi-dugaan-markup-tablet-bgn-ingatkan-celah-korupsi), 14 April 2026.
 [^icw2024]: Jawa Pos, [ICW: average corruption sentence just 3 years 3 months](https://www.jawapos.com/kasuistika/2512250081/icw-rata-rata-hukuman-koruptor-cuma-3-tahun-3-bulan-kerugian-negara-hanya-kembali-478-persen), 25 December 2025: the 2024 trend; 4.78% of state losses recovered.
-[^rounding]: Dollar amounts are converted at the rates in the first reference above; the president's pay is Rp752.88 million a year.
-[^juliari]: Hukumonline, [Former social affairs minister Juliari Batubara sentenced to 12 years](https://www.hukumonline.com/berita/a/mantan-mensos-juliari-batubara-divonis-12-tahun-penjara-lt61239c1aac00b): about Rp32.48 billion received, 12 years, 23 August 2021. Rp32.48 billion / 12 = Rp2.7 billion; Rp2.7 billion / Rp752.88 million = 3.6.
-[^novanto]: Katadata, [Bebas bersyarat usai 7 tahun di bui, begini perjalanan kasus Setya Novanto](https://katadata.co.id/amp/berita/nasional/68a2be4ee65b0/bebas-bersyarat-usai-7-tahun-di-bui-begini-perjalanan-kasus-setya-novanto/): 15 years and US$7.3 million restitution on 24 April 2018, 12.5 years on review in June 2025, parole on 16 August 2025, detained November 2017. US$7.3 million x Rp18,390 = about Rp134 billion; Rp134 billion / 7.75 years = about Rp17 billion; Rp17 billion / Rp752.88 million = about 23.
-[^pinangki]: The Jakarta Post, [Govt too lenient in granting 23 graft convicts parole, activists say](https://www.thejakartapost.com/indonesia/2022/09/09/govt-too-lenient-in-granting-23-graft-convicts-parole-activists-say), 9 September 2022: a US$500,000 bribe, 10 years cut to 4, parole on 6 September 2022. US$500,000 x Rp18,390 = about Rp9.2 billion; Rp9.2 billion / about 2.1 years = about Rp4.4 billion; Rp4.4 billion / Rp752.88 million = about 5.9.
+[^juliari]: Hukumonline, [Former social affairs minister Juliari Batubara sentenced to 12 years](https://www.hukumonline.com/berita/a/mantan-mensos-juliari-batubara-divonis-12-tahun-penjara-lt61239c1aac00b): about Rp32.48 billion received, 12 years, 23 August 2021. Rp32.48 billion / 12 = Rp2.7 billion; the president's pay is Rp752.88 million a year, and Rp2.7 billion / Rp752.88 million = 3.6.
+[^pinangki]: The Jakarta Post, [Govt too lenient in granting 23 graft convicts parole, activists say](https://www.thejakartapost.com/indonesia/2022/09/09/govt-too-lenient-in-granting-23-graft-convicts-parole-activists-say), 9 September 2022: a US$500,000 bribe, 10 years cut to 4, parole on 6 September 2022.
 [^parole]: Medcom, [Total 23 narapidana korupsi bebas bersyarat kemarin](https://www.medcom.id/nasional/hukum/VNnOXJ2b-total-23-narapidana-korupsi-bebas-bersyarat-kemarin); Hukumonline, [Supreme Court grants judicial review of the remission regulation](https://www.hukumonline.com/berita/a/ma-kabulkan-uji-materi-pp-remisi--ini-respons-kpk-lt617f789013db4).
 [^sukamiskin]: iNews, [KPK sting at Sukamiskin prison seizes two cars and Rp279 million](https://www.inews.id/news/nasional/ott-kalapas-sukamiskin-kpk-sita-2-mobil-dan-uang-rp279-juta), July 2018.
 [^china]: Caixin Global, [New legal guidelines set clearer criteria for punishments in graft cases](https://www.caixinglobal.com/2016-05-04/new-legal-guidelines-set-clearer-criteria-for-punishments-in-graft-cases-101011699.html), 4 May 2016.
@@ -182,8 +177,9 @@ In my view, a country is as clean as its checks, not as its people. So which ter
 *[KPK]: Komisi Pemberantasan Korupsi, Indonesia's Corruption Eradication Commission
 *[ICW]: Indonesia Corruption Watch, a civil-society watchdog
 *[NACC]: National Anti-Corruption Commission, Australia's federal anti-corruption body
-*[ICAC]: Independent Commission Against Corruption, New South Wales's anti-corruption commission
-*[NSW]: New South Wales
+*[CCC]: Corruption and Crime Commission, Western Australia's anti-corruption commission
+*[BTS]: Base Transceiver Station, a mobile-phone tower
+*[BKN]: Badan Kepegawaian Negara, Indonesia's National Civil Service Agency
 *[MR4]: the entry-level minister grade in Singapore's ministerial pay scale
 *[BPK]: Badan Pemeriksa Keuangan, Indonesia's Supreme Audit Agency
 *[LPSK]: Lembaga Perlindungan Saksi dan Korban, Indonesia's Witness and Victim Protection Agency
@@ -191,6 +187,5 @@ In my view, a country is as clean as its checks, not as its people. So which ter
 *[RI]: Republik Indonesia
 *[DPR]: Dewan Perwakilan Rakyat, Indonesia's House of Representatives
 *[IMF]: International Monetary Fund
-*[SBS]: Special Broadcasting Service, an Australian public broadcaster
 
 <!-- abbr-ok: RMOL -->

@@ -131,6 +131,31 @@ Do not replace them all with another repeated announcement.
 - **A worked money example is a table of its steps** when the point lives in the steps:
   salary, income tax, take-home pay, saved, spent, taxed spending, tax paid, tax as a share.
   A chart of only the end result hides the mechanism.
+- **One topic per paragraph.** When a passage carries two ideas (greed is human nature;
+  honesty is a dilemma), say both in a framing sentence, then give each its own paragraph
+  with its own story (the salary, then the tram) and a real transition between them. Never
+  run two topics into one paragraph, and never break them into a list: it stays a story.
+- **Cases are told, not tabulated.** A court case, a scandal or a person's story is told in
+  a paragraph: choose the one case that makes the point best, tell it with its numbers, and
+  mention others only where the story needs them. A table is for a comparison the reader
+  scans (institutions side by side, a worked sum), not a row per case.
+- **Links serve the story.** Link another post on the blog only where the reader needs it at
+  that point of the argument. Never add a sentence, an aside or a "see also" just to carry a
+  link because the topic is similar: it breaks the flow, and the flow matters more than the
+  link. A post with no link to another post is fine.
+- **A self-explanatory picture gets no caption.** A caption earns its place only when it
+  says something the picture can't (a date, a source, what to notice). A joke caption under
+  a picture that already makes the joke is repetition.
+- **Ground examples in Adjie's own place.** Adjie lives in Western Australia. When the post
+  needs an Australian state's institution or case, use Western Australia's (the Corruption
+  and Crime Commission, Perth, Transperth) unless the point needs another state.
+- **His own income is a band, never a figure** ("double digits", "six figures"). The point
+  of such a story is the wanting, not the amount; an exact figure reads as a boast,
+  especially in Indonesian.
+- **Name the catch, not just the institution.** When a post compares two countries'
+  institutions, each side names the body and what weakens it in practice ("KPK, weakened by
+  the 2019 law: ..."), with a source. A bare name ("BPK", "Ombudsman RI and the DPR") implies
+  it works.
 
 ## Shapes
 

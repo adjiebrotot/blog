@@ -59,6 +59,9 @@ CALQUES = [
     # Adjie, 30 Nov 2026 (poverty post, round two): right words in an English arrangement.
     (r"\bharga (di|dari) rak\b", "'shelf price' is not an Indonesian term: 'harga jual', 'harga barang', 'harga yang dibayar pembeli'"),
     (r"\byang harganya setara\b", "'at the same price level' calque: 'dengan harga yang sama', 'sekelas'"),
+    # Adjie, 1 Dec 2026 (corruption post).
+    (r"\b(untung|keuntungan) lawan (risiko|rugi)\b", "awkward 'gain against risk' calque: 'hitungan untung-risiko', 'untung-rugi'"),
+    (r"\btrem\b", "Indonesians say 'tram' (roman, no italics), alt text included"),
 ]
 
 # Right words in an English arrangement (SKILL.md, "Phrases rebuilt from English words").
@@ -76,6 +79,13 @@ REBUILT = [
     (r"\bpunya penyangga\b|\bpenyangga keuangan\b", "'buffer' calque: 'bantalan keuangan', 'dana cadangan'"),
     (r"\bkredit berjaminan\b", "'secured credit': banks say 'kredit beragunan', 'kredit dengan agunan'"),
     (r"\bbiaya pinjaman\w* negatif\b", "'negative cost of borrowing' calque: say what it means for the borrower"),
+    # Adjie, 1 Dec 2026 (corruption post).
+    (r"\b(untung|rugi|biaya|manfaat|risiko|harga|gaji|pajak|hasil)\s+lawan\s+\w+",
+     "'X against Y' calque: a pair naming one calculation is a hyphenated compound ('untung-risiko', 'biaya-manfaat')"),
+    (r"\bkali ini (untuk|bagi) \w+\s*[.,;]",
+     "English ellipsis ('this time for the witness'): say the outcome in full, who gains and from what (Adjie, 1 Dec 2026)"),
+    (r"\b(gaji|penghasilan|pendapatan) saya\b[^.]*?(Rp|A\$|S\$|US\$)\s?\d",
+     "Adjie's own income as an exact amount reads as bragging: a band term ('dua digit', '*six figures*') carries the story (Adjie, 1 Dec 2026)"),
     (r"\b(?!\w*(?:himpun|rumpun|ampun)\b)(?!(?:ada|andai|atau|bagaimana|biar|kalau|kendati|mau|meski|sekali|sungguh|walau)pun\b)\w{2,}pun\b",
      "particle 'pun' (even, also) is written apart: 'yang mahal pun', 'apa pun', 'saya pun' (EYD); joined only in adapun, ataupun, bagaimanapun, biarpun, kalaupun, maupun, meskipun, sekalipun, walaupun ..."),
 ]

@@ -10,7 +10,7 @@ work with what the post gives them, so this checks the post itself:
 - front matter: title, description, tags, image, image_alt, keywords, date
 - slug: lowercase ASCII words with hyphens, short, in the post's language
 - the answer up front: an "In short" / "Singkatnya" block with `{: .tldr}`
-- clear headings, footnoted sources, a link to a related post
+- clear headings, footnoted sources
 - images with alt text, width and height
 - the Markdown copy for AI readers (`md/<lang>-<slug>.txt`) and the social card
 - the `translation:` partner, when the key is set
@@ -179,8 +179,8 @@ def check(path):
     if re.search(r"\d", body) and "[^" not in body:
         W("numbers but no footnoted sources: cite each figure with a footnote to its publisher")
 
-    if not re.search(r"\]\((/(en|id)/|https://blog\.adjiebrotots\.com/)", body):
-        W("no link to another post on this blog: link the most related one in the text")
+    # No related-post link is required: a link to another post belongs only where the story
+    # needs it (adjie-writing-style, "Links serve the story"; Adjie, 1 Dec 2026).
 
     for img_tag in re.findall(r"<img\b[^>]*>", body):
         if not re.search(r'\balt="[^"]+"', img_tag):

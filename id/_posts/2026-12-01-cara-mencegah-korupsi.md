@@ -5,14 +5,14 @@ description: "Kita berharap korupsi berhenti kalau pejabat jujur, padahal ada ru
 date: 2026-12-01 09:00:00 +0800
 tags: [politics]
 image: /assets/img/og/cara-mencegah-korupsi.jpg
-image_alt: "Seorang pria berjaket hoodie biru tua dan bertas punggung berdiri di dalam trem sambil memegang tiang kuning, matanya melirik ke langit-langit dan bibirnya bersiul dengan not balok kecil melayang dari mulutnya, pura-pura tidak melihat mesin tap kartu abu-abu berlampu hijau tepat di sebelahnya, dengan latar hijau toska polos"
+image_alt: "Seorang pria berjaket hoodie biru tua dan bertas punggung berdiri di dalam tram sambil memegang tiang kuning, matanya melirik ke langit-langit dan bibirnya bersiul dengan not balok kecil melayang dari mulutnya, pura-pura tidak melihat mesin tap kartu abu-abu berlampu hijau tepat di sebelahnya, dengan latar hijau toska polos"
 share_image: /assets/img/crp-ill-tram-whistle.webp
 translation: corruption-risk
 keywords: [cara mencegah korupsi, korupsi di Indonesia, gaji ASN, revisi UU KPK 2019, perlindungan saksi dan pelapor, perlindungan whistleblower, vonis koruptor, pemberantasan korupsi Singapura]
 bmc_message: "Traktir kopi dari pembaca bukan gratifikasi, jadi silakan traktir saya supaya saya bisa terus menulis!"
 ---
 
-**Singkatnya:** korupsi adalah soal hitungan untung lawan risiko dalam rancangan sistem, bukan soal watak. Rumus Robert Klitgaard (korupsi = monopoli + diskresi - akuntabilitas) menjelaskan kenapa skor Indonesia 34 dari 100 dalam Indeks Persepsi Korupsi 2025, sedangkan Singapura 84 dan Australia 76: kewenangan yang tersebar tanpa pengawasan dan KPK yang dilemahkan. Hitungan untung lawan risiko juga timpang karena gaji pegawai yang tidak layak dan vonis rata-rata hanya 3 tahun 3 bulan. Kita tidak perlu menunggu pejabat jujur, karena yang dibutuhkan adalah sistem yang membuat kecurangan tidak menguntungkan.
+**Singkatnya:** korupsi adalah soal hitungan untung-risiko dalam rancangan sistem, bukan soal watak. Rumus Robert Klitgaard (korupsi = monopoli + diskresi - akuntabilitas) menjelaskan kenapa skor Indonesia 34 dari 100 dalam Indeks Persepsi Korupsi 2025, sedangkan Singapura 84 dan Australia 76: kewenangan yang tersebar tanpa pengawasan dan KPK yang dilemahkan. Hitungan untung-risiko juga timpang karena gaji pegawai yang tidak layak dan vonis rata-rata hanya 3 tahun 3 bulan. Kita tidak perlu menunggu pejabat jujur, karena yang dibutuhkan adalah sistem yang membuat kecurangan tidak menguntungkan.
 {: .tldr}
 
 * TOC
@@ -20,20 +20,21 @@ bmc_message: "Traktir kopi dari pembaca bukan gratifikasi, jadi silakan traktir 
 
 ## Bisakah kita mengandalkan pejabat yang jujur?
 
-Setiap kali korupsi dibahas, kita hampir selalu berharap pada kejujuran orang, terutama pejabat yang memegang mandat rakyat. Menurut saya, kejujuran tidak bisa diandalkan, karena keserakahan adalah sifat dasar manusia, dan saya sendiri contohnya. Waktu lulus kuliah, target gaji saya cuma dua digit (lebih dari Rp10 juta sebulan). Sekarang gaji saya di Australia lebih dari A$100.000 setahun, atau lebih dari Rp100 juta sebulan,[^kurs] tetapi rasanya tetap belum cukup karena gaya hidup ikut naik setiap kali penghasilan naik (*lifestyle inflation*).
+Setiap kali korupsi dibahas, kita hampir selalu berharap pada kejujuran orang, terutama pejabat yang memegang mandat rakyat. Menurut saya, harapan itu rapuh karena dua hal yang saya rasakan sendiri: keserakahan adalah sifat dasar manusia, dan kejujuran mudah goyah begitu ada kesempatan.
 
-Godaan berbuat curang masih saja muncul, bahkan untuk hal yang sepele. Waktu berkunjung ke Melbourne, teman saya bilang tidak ada yang bayar tiket trem di sana. Trem di Melbourne tidak punya gerbang tiket (cukup tempel kartu di mesin), jadi naik tanpa bayar mudah sekali, dan saya pun tergoda ikut-ikutan 😅. Cuma gara-gara ongkos trem, saya sudah tidak bisa mengaku seratus persen jujur, apalagi pejabat yang setiap hari mengurus hal yang jauh lebih besar. Kalau kejujuran tidak bisa diandalkan, apa yang sebenarnya membuat orang serakah tetap menahan diri dari korupsi?
+Soal keserakahan, saya tidak perlu mencari contoh jauh-jauh. Waktu lulus kuliah, target gaji saya cuma dua digit. Sekarang *six figures* di Australia (istilah untuk gaji di atas A$100.000 setahun), tetapi rasanya masih ingin lebih karena gaya hidup ikut naik setiap kali penghasilan naik (*lifestyle inflation*).
+
+Kejujuran pun diuji, bahkan untuk hal yang sepele. Waktu berkunjung ke Melbourne, teman saya bilang tidak ada yang bayar tiket tram di sana. Saya tahu seharusnya membayar, tetapi tram di sana tidak punya gerbang tiket (cukup tempel kartu di mesin) dan, kata teman saya, semua orang juga begitu, jadi saya pun tergoda ikut-ikutan 😅. Cuma gara-gara ongkos tram, saya sudah tidak bisa mengaku seratus persen jujur, apalagi pejabat yang setiap hari mengurus hal yang jauh lebih besar. Kalau kejujuran tidak bisa diandalkan, apa yang sebenarnya membuat orang serakah tetap menahan diri dari korupsi?
 
 <figure>
-<img src="/assets/img/crp-ill-tram-whistle.webp" alt="Seorang pria berjaket hoodie biru tua dan bertas punggung berdiri di dalam trem sambil memegang tiang kuning, matanya melirik ke langit-langit dan bibirnya bersiul dengan not balok kecil melayang dari mulutnya, pura-pura tidak melihat mesin tap kartu abu-abu berlampu hijau tepat di sebelahnya, dengan latar hijau toska polos" width="1456" height="1087" loading="lazy">
-<figcaption>Bersiul sambil menatap langit-langit tidak menggugurkan kewajiban menempelkan kartu di mesin sebelahnya.</figcaption>
+<img src="/assets/img/crp-ill-tram-whistle.webp" alt="Seorang pria berjaket hoodie biru tua dan bertas punggung berdiri di dalam tram sambil memegang tiang kuning, matanya melirik ke langit-langit dan bibirnya bersiul dengan not balok kecil melayang dari mulutnya, pura-pura tidak melihat mesin tap kartu abu-abu berlampu hijau tepat di sebelahnya, dengan latar hijau toska polos" width="1456" height="1087" loading="lazy">
 </figure>
 
 ## Kenapa orang berani curang kalau peluangnya bagus?
 
 Selain serakah, manusia juga takut risiko. Orang cenderung berbuat curang kalau untungnya lebih besar daripada risikonya, dan ia mundur kalau risikonya terlalu tinggi karena takut dihukum, bukan karena ia jujur atau kurang serakah.
 
-Hitungan trem di Melbourne menunjukkan cara kerjanya. Tiket dua jam di sana A$5,70,[^tiket] mahal bahkan untuk ukuran kota di Australia (di Perth, tiket tiga jam cuma A$2,80 😛).[^perth] Trem tidak punya gerbang tiket seperti stasiun kereta, sehingga naik tanpa membayar sangat mudah. Dendanya A$314 kalau ketahuan tidak punya tiket yang sah,[^denda] tetapi menurut teman-teman saya di Melbourne, pemeriksaan jarang dilakukan, dan penumpang yang kedapatan tanpa tiket hampir selalu bisa mencari-cari alasan.
+Hitungan tram di Melbourne menunjukkan cara kerjanya. Tiket dua jam di sana A$5,70,[^tiket] mahal bahkan untuk ukuran kota di Australia (di Perth, tiket tiga jam cuma A$2,80 😛).[^perth] Tram tidak punya gerbang tiket seperti stasiun kereta, sehingga naik tanpa membayar sangat mudah. Dendanya A$314 kalau ketahuan tidak punya tiket yang sah,[^denda] tetapi menurut teman-teman saya di Melbourne, pemeriksaan jarang dilakukan, dan penumpang yang kedapatan tanpa tiket hampir selalu bisa mencari-cari alasan.
 
 Titik impasnya mudah dihitung: A$314 / A$5,70 = 55. Selama kamu ketahuan kurang dari sekali dalam 55 perjalanan, tidak bayar justru lebih untung, dan pemeriksaan yang jarang membuat hitungan itu jelas memihak penumpang yang tidak bayar. Kalau tiap halte dipasangi gerbang tiket, hitungannya berbalik tanpa ada satu penumpang pun yang mendadak menjadi lebih jujur.
 
@@ -60,11 +61,11 @@ Artinya, korupsi turun kalau monopoli dan diskresi dikurangi, atau akuntabilitas
 
 ## Kenapa korupsi begitu lazim di Indonesia?
 
-Di Indonesia, korupsi adalah berita sehari-hari, dari kepala desa dan pegawai negeri sampai menteri. KPK mencatat 167 bupati, wali kota, dan wakilnya terjerat korupsi sepanjang 2004 sampai 2024.[^bupati] Grafik di bawah ini menunjukkan skor Indeks Persepsi Korupsi (<span markdown="0">IPK</span>) 2025 dari Transparency International, dengan skala 0 sampai 100 (makin tinggi makin bersih): Singapura 84, Australia 76, dan Indonesia hanya 34, peringkat 109 dari 182 negara, dengan skor yang turun dari 37 pada 2024.[^ipk]
+Di Indonesia, korupsi adalah berita sehari-hari, dari kepala desa dan pegawai negeri sampai menteri. KPK mencatat 167 bupati, wali kota, dan wakilnya terjerat korupsi sepanjang 2004 sampai 2024.[^bupati] Grafik di bawah ini menunjukkan skor Indeks Persepsi Korupsi (<span markdown="0">IPK</span>) 2025 dari Transparency International, dengan skala 0 sampai 100 (makin tinggi makin bersih). Skor Indonesia hanya 34, turun dari 37 pada 2024, di peringkat 109 dari 182 negara. Skor itu bukan hanya jauh di bawah tiga negara terbersih, yaitu Denmark (89), Finlandia (88), dan Singapura (84), tetapi juga di bawah tetangga kita Malaysia (52) dan Vietnam (41), dan hanya sedikit di atas Thailand (33) dan Filipina (32). Adapun Australia mendapat skor 76.[^ipk]
 
 {% include pi/crp-pi-cpi-2025-id.html %}
 
-Menurut saya, orang Indonesia tidak lebih serakah daripada orang Australia atau Singapura. Selisih skornya berasal dari struktur: monopoli dan diskresi pejabat sangat besar, akuntabilitasnya lemah, dan hitungan untung lawan risiko condong ke arah korupsi karena gaji pegawai tidak layak dan hukuman ringan.
+Menurut saya, orang Indonesia tidak lebih serakah daripada orang Australia atau Singapura. Selisih skornya berasal dari struktur: monopoli dan diskresi pejabat sangat besar, akuntabilitasnya lemah, dan hitungan untung-risiko condong ke arah korupsi karena gaji pegawai tidak layak dan hukuman ringan.
 
 ### Gaji tidak layak, kewenangan besar
 
@@ -74,7 +75,7 @@ Kewenangan mereka justru besar: lewat UU 22/1999 dan UU 25/1999, yang berlaku se
 
 Singapura mengambil jalan sebaliknya: gaji pejabatnya termasuk yang tertinggi di dunia. Patokan gaji menteri di tingkat terbawah dihitung dari median penghasilan 1.000 warga Singapura berpenghasilan tertinggi, lalu dipotong 40% sebagai "diskon pengabdian" (*public service discount*, potongan karena pejabat dianggap mengabdi). Sejak 15 Oktober 2026, gaji menteri di tingkat itu sekitar S$1,2 juta setahun, atau sekitar Rp17 miliar.[^sgpay] Sebagai pembanding, gaji presiden Indonesia Rp62,74 juta sebulan (gaji pokok Rp30,24 juta ditambah tunjangan jabatan Rp32,5 juta), atau sekitar Rp753 juta setahun,[^presiden] sehingga menteri paling bawah di Singapura bergaji lebih dari 20 kali gaji presiden kita.
 
-Pejabat dengan gaji sebesar itu tidak perlu penghasilan tambahan untuk menghidupi keluarganya. Bagi pejabat seperti itu, suap adalah risiko besar demi untung kecil, karena ia bisa kehilangan gaji Rp17 miliar setahun. Gaji pegawai biasa yang memegang izin memang rendah, tetapi politisi terpilih lain ceritanya: penghasilan dan fasilitas mereka jauh di atas upah pekerja biasa. Perbandingannya ada di tulisan [Kebobrokan gaji pejabat Indonesia](/id/gaji-pejabat-indonesia/).
+Pejabat dengan gaji sebesar itu tidak perlu penghasilan tambahan untuk menghidupi keluarganya. Bagi pejabat seperti itu, suap adalah risiko besar demi untung kecil, karena ia bisa kehilangan gaji Rp17 miliar setahun.
 
 ### Siapa yang bisa menangkap mereka?
 
@@ -88,29 +89,29 @@ Sementara itu, risiko justru ditanggung oleh orang yang menyelidiki, membongkar,
 - **Nurhayati, kepala urusan keuangan Desa Citemu di Cirebon.** Ia malah ditetapkan sebagai tersangka setelah ikut membongkar dugaan korupsi dana desa oleh kepala desanya (kerugian sekitar Rp818 juta). Status tersangkanya baru dicabut pada 1 Maret 2022.[^nurhayati]
 - **Salim Kancil, petani di Lumajang.** Ia dibunuh pada 26 September 2015 setelah memprotes tambang pasir ilegal yang dijalankan kepala desanya. Kepala desa itu divonis 20 tahun atas pembunuhan itu.[^kancil]
 
-Bagi orang yang tahu ada korupsi, diam jauh lebih aman daripada melapor. Itu hitungan untung lawan risiko yang sama, kali ini untuk saksinya.
+Bagi orang yang tahu ada korupsi, diam jauh lebih aman daripada melapor. Itu hitungan untung-risiko yang sama, kali ini lebih menguntungkan untuk diam bagi saksi.
 
-Australia punya lapisan pengawasan yang jauh lebih tebal. Persnya bebas dan masyarakat sipilnya terlindungi. Di tingkat federal, Australian National Audit Office (<span markdown="0">ANAO</span>) menjadi auditor negara, sedangkan setiap negara bagian punya *auditor-general* sendiri. Komisi antikorupsi juga ada di setiap negara bagian dan teritori, termasuk Independent Commission Against Corruption (<span markdown="0">ICAC</span>) di New South Wales, yang dibentuk berdasarkan undang-undang tahun 1988. Sejak 1 Juli 2023, National Anti-Corruption Commission (<span markdown="0">NACC</span>), padanan KPK, mulai bekerja di tingkat federal. Masih ada Commonwealth Ombudsman dan ombudsman di tiap negara bagian, komite parlemen, serta Public Interest Disclosure Act 2013, undang-undang yang melindungi pelapor di sektor publik.[^aus]
+Sebaliknya, Australia punya lapisan pengawasan yang jauh lebih tebal. Persnya bebas dan masyarakat sipilnya terlindungi. Di tingkat federal, Australian National Audit Office (<span markdown="0">ANAO</span>) menjadi auditor negara, sedangkan setiap negara bagian punya *auditor-general* sendiri. Komisi antikorupsi juga ada di setiap negara bagian dan teritori, termasuk Corruption and Crime Commission (<span markdown="0">CCC</span>) di Western Australia, yang mulai bekerja pada 2004.[^ccc] Sejak 1 Juli 2023, National Anti-Corruption Commission (<span markdown="0">NACC</span>), padanan KPK, mulai bekerja di tingkat federal. Masih ada Commonwealth Ombudsman dan ombudsman di tiap negara bagian, komite parlemen, serta Public Interest Disclosure Act 2013, undang-undang yang melindungi pelapor di sektor publik.[^aus]
 
-Salah satu buktinya adalah kasus Gladys Berejiklian, mantan *Premier* New South Wales (kepala pemerintahan negara bagian, setara gubernur). Pada Juni 2023, ICAC menyatakan ia melakukan *serious corrupt conduct* (tindakan korup yang serius) karena tidak mengungkap hubungan pribadinya dengan anggota parlemen Daryl Maguire saat mengambil keputusan soal dana hibah, dan pada 26 Juli 2024 Pengadilan Banding New South Wales menguatkan temuan itu.[^berejiklian] Orang Australia juga bukan malaikat, tetapi sistemnya sanggup membongkar pelanggaran seorang kepala pemerintahan negara bagian.
+Salah satu bukti bahwa pengawasan dari luar instansi benar-benar bekerja adalah kasus Paul Whyte, pejabat senior (*Assistant Director General*) di Department of Communities, instansi Western Australia yang antara lain mengurus perumahan rakyat. Selama lebih dari sepuluh tahun, ia mencuri lebih dari A$22 juta (sekitar Rp268 miliar) uang negara bagian dengan menyetujui pembayaran tagihan palsu ke perusahaan cangkang yang rekeningnya ia kendalikan bersama orang lain, padahal tugasnya termasuk mengawasi integritas di instansinya sendiri. CCC mulai menelusurinya pada 2018 dari informasi soal gaya hidupnya, bukan dari laporan tentang kecurangannya, dan Whyte ditangkap pada Oktober 2019. Menurut CCC, ini kasus korupsi terbesar yang pernah dilakukan seorang pegawai negeri di Australia, dan pada November 2021 Whyte divonis 12 tahun penjara.[^whyte] Orang Australia juga bukan malaikat, dan kecurangan Whyte sempat lolos lebih dari sepuluh tahun, tetapi pengawasan dari luar akhirnya sanggup membongkar kecurangan pejabat senior yang sama sekali tidak dicurigai.
 
-Birokrasi di Australia pun lebih sederhana: izin, pajak, dan pengadaan sebagian besar berjalan menurut aturan yang baku, dilakukan *online*, dan meninggalkan jejak audit. Contohnya, instansi federal wajib mengumumkan setiap kontrak senilai A$10.000 ke atas di AusTender (situs pengadaan pemerintah federal) dalam 42 hari.[^austender] Makin sedikit meja tempat satu petugas bisa menahan berkas, makin sedikit pula celah untuk suap.
+Birokrasi di Australia pun lebih sederhana: izin, pajak, dan pengadaan sebagian besar berjalan menurut aturan yang baku, dilakukan *online*, dan meninggalkan jejak audit. Contohnya, instansi federal wajib mengumumkan setiap kontrak senilai A$10.000 ke atas di AusTender (situs pengadaan pemerintah federal) dalam 42 hari setelah kontrak diteken.[^austender] Makin sedikit meja tempat satu petugas bisa menahan berkas, makin sedikit pula celah untuk suap.
 
 Indonesia sebenarnya sudah punya sistem *online*, seperti OSS untuk perizinan dan e-Katalog untuk pengadaan. Namun sebagian layanan masih manual, dan sistem digital bisa diakali kalau tidak ada akuntabilitas dan audit independen. Pada April 2026, misalnya, KPK menyoroti dugaan *mark-up* pengadaan tablet Badan Gizi Nasional (<span markdown="0">BGN</span>) di e-Katalog.[^tablet] Jejak audit hanya berguna kalau ada yang membacanya dari luar, sehingga yang dibutuhkan adalah audit berlapis yang independen, bukan sekadar aplikasi.
 
-Tabel di bawah ini merangkum siapa yang bisa menangkap pejabat korup di kedua negara.
+Di atas kertas, Indonesia punya padanan untuk hampir setiap lapisan pengawasan di Australia, tetapi setiap padanan itu punya kelemahan, seperti yang dirangkum tabel di bawah ini.
 
-| | Australia | Indonesia |
+| Siapa yang bisa menangkap pejabat korup | Australia | Indonesia |
 | --- | --- | --- |
-| Lembaga antikorupsi | NACC di tingkat federal sejak 1 Juli 2023, ditambah komisi antikorupsi di setiap negara bagian dan teritori | KPK, yang sejak UU 19/2019 punya Dewan Pengawas di atas pimpinannya, berpegawai ASN, dan boleh menerbitkan SP3 |
-| Auditor | ANAO di tingkat federal dan *auditor-general* di setiap negara bagian | BPK |
-| Ombudsman dan parlemen | Commonwealth Ombudsman, ombudsman di tiap negara bagian, dan komite parlemen | Ombudsman RI dan DPR |
-| Perlindungan pelapor | Public Interest Disclosure Act 2013 untuk sektor publik | LPSK, tetapi Nurhayati sempat jadi tersangka setelah membongkar dugaan korupsi |
-| Pengadaan | AusTender (situs pengadaan federal): setiap kontrak federal A$10.000 ke atas wajib diumumkan dalam 42 hari | e-Katalog, yang pengadaan tabletnya disorot KPK pada April 2026 |
+| Lembaga antikorupsi | NACC di tingkat federal sejak 1 Juli 2023, ditambah komisi antikorupsi di setiap negara bagian dan teritori, seperti CCC di Western Australia | KPK, tetapi sejak UU 19/2019 ada Dewan Pengawas di atas pimpinannya, pegawainya berstatus ASN, dan penyidikannya bisa dihentikan lewat SP3 |
+| Auditor | ANAO di tingkat federal dan *auditor-general* di setiap negara bagian | BPK, tetapi anggotanya pun bisa disuap: Achsanul Qosasi divonis 2,5 tahun penjara pada Juni 2024 karena menerima Rp40 miliar dalam kasus proyek BTS 4G[^bpk] |
+| Ombudsman dan parlemen | Commonwealth Ombudsman, ombudsman di tiap negara bagian, dan komite parlemen | Ombudsman RI, tetapi hasil pemeriksaannya bisa diabaikan: KPK dan BKN tidak menjalankan LAHP Ombudsman yang menemukan maladministrasi dalam TWK pegawai KPK pada 2021.[^ombudsman] DPR justru mengesahkan revisi UU KPK yang dianggap melemahkan lembaga itu pada 17 September 2019.[^dpr] |
+| Perlindungan pelapor | Public Interest Disclosure Act 2013 untuk sektor publik | LPSK, tetapi pelapor tetap bisa dijerat: Nurhayati sempat ditetapkan sebagai tersangka setelah membongkar dugaan korupsi kepala desanya |
+| Perizinan dan pengadaan | AusTender (situs pengadaan federal): setiap kontrak federal A$10.000 ke atas wajib diumumkan dalam 42 hari setelah kontrak diteken | OSS untuk perizinan dan e-Katalog untuk pengadaan, tetapi sebagian layanan masih manual, dan pengadaan tablet BGN di e-Katalog disorot KPK pada April 2026 karena dugaan *mark-up* |
 
 ### Untung besar, risiko kecil
 
-Hitungan untung lawan risiko yang sama berlaku bagi koruptor: untungnya miliaran rupiah, sedangkan risikonya beberapa tahun penjara yang masih bisa dipersingkat. Menurut tren vonis ICW untuk 2024, rata-rata hukuman koruptor hanya 3 tahun 3 bulan penjara, dan hanya 4,78% kerugian negara yang kembali.[^vonis]
+Hitungan untung-risiko yang sama berlaku bagi koruptor: untungnya miliaran rupiah, sedangkan risikonya beberapa tahun penjara yang masih bisa dipersingkat. Menurut tren vonis ICW untuk 2024, rata-rata hukuman koruptor hanya 3 tahun 3 bulan penjara, dan hanya 4,78% kerugian negara yang kembali.[^vonis]
 
 Ambil Juliari Batubara, mantan Menteri Sosial, yang menurut pengadilan menerima sekitar Rp32,48 miliar dalam kasus suap bantuan sosial (<span markdown="0">bansos</span>) COVID-19 dan divonis 12 tahun pada 23 Agustus 2021.[^juliari] Rp32,48 miliar / 12 tahun = sekitar Rp2,7 miliar untuk setiap tahun vonis, atau 3,6 kali gaji presiden setahun (sekitar Rp753 juta). Tabel di bawah ini menghitung hal yang sama untuk tiga kasus, dengan angka dibulatkan dan uang dalam dolar dikonversi dengan kurs terbaru.[^kurs] Angka Juliari dihitung per tahun vonis, sedangkan angka dua terpidana lainnya dihitung per tahun yang benar-benar dijalani.
 
@@ -145,7 +146,10 @@ Indonesia pernah punya KPK yang ditakuti, dan justru akuntabilitaslah yang dilem
 *[ICW]: Indonesia Corruption Watch, lembaga pemantau korupsi
 *[OTT]: Operasi Tangkap Tangan
 *[ANAO]: Australian National Audit Office, auditor negara Australia di tingkat federal
-*[ICAC]: Independent Commission Against Corruption, komisi antikorupsi negara bagian New South Wales di Australia
+*[CCC]: Corruption and Crime Commission, komisi antikorupsi negara bagian Western Australia
+*[BTS]: Base Transceiver Station, menara pemancar sinyal seluler
+*[BKN]: Badan Kepegawaian Negara
+*[LAHP]: Laporan Akhir Hasil Pemeriksaan Ombudsman
 *[NACC]: National Anti-Corruption Commission, komisi antikorupsi federal Australia
 *[OSS]: Online Single Submission, sistem perizinan usaha terintegrasi
 *[BGN]: Badan Gizi Nasional
@@ -155,7 +159,7 @@ Indonesia pernah punya KPK yang ditakuti, dan justru akuntabilitaslah yang dilem
 
 ## Referensi
 
-[^kurs]: Frankfurter (data European Central Bank), [kurs referensi](https://api.frankfurter.dev/v1/latest?base=AUD), 30 November 2026: A$1 = Rp12.160, 1 yuan = Rp2.765, S$1 sekitar Rp14.240, dan US$1 sekitar Rp18.390. Semua konversi dalam tulisan ini memakai kurs itu dan dibulatkan. Hitungan saya: A$100.000 / 12 × Rp12.160 ≈ Rp101 juta sebulan.
+[^kurs]: Frankfurter (data European Central Bank), [kurs referensi](https://api.frankfurter.dev/v1/latest?base=AUD), 30 November 2026: A$1 = Rp12.160, 1 yuan = Rp2.765, S$1 sekitar Rp14.240, dan US$1 sekitar Rp18.390. Semua konversi dalam tulisan ini memakai kurs itu dan dibulatkan.
 [^tiket]: V/Line, [Free public transport across Victoria](https://www.vline.com.au/News-Alerts/News-Articles/2026/March/Free-public-transport-across-Victoria), 2026: tarif penuh tiket dua jam A$5,70 sejak 1 Januari 2026.
 [^perth]: Transperth, [Go Anywhere Fare](https://www.transperth.wa.gov.au/Tickets-Fares/Go-Anywhere-Fare): A$2,80 untuk tiga jam dengan SmartRider.
 [^denda]: Victorian Government, [Paying a public transport fine](https://www.vic.gov.au/paying-a-public-transport-fine): denda tidak punya tiket yang sah A$314 untuk orang dewasa. Hitungan saya: A$314 / A$5,70 ≈ 55.
@@ -163,7 +167,7 @@ Indonesia pernah punya KPK yang ditakuti, dan justru akuntabilitaslah yang dilem
 [^becker]: Gary S. Becker, [Crime and Punishment: An Economic Approach](https://econpapers.repec.org/RePEc:ucp:jpolec:v:76:y:1968:p:169), *Journal of Political Economy* 76(2), 1968.
 [^klitgaard]: Robert Klitgaard, *Controlling Corruption* (University of California Press, 1988), dikutip dari Klitgaard, [International Cooperation Against Corruption](https://www.imf.org/external/pubs/ft/fandd/1998/03/pdf/klitgaar.pdf), *Finance & Development*, International Monetary Fund, Maret 1998.
 [^bupati]: Antara, [KPK RI: 167 kepala daerah terjerat korupsi sepanjang 2004-2024](https://babel.antaranews.com/berita/425503/kpk-ri-167-kepala-daerah-terjerat-korupsi-sepanjang-2004-2024): 167 bupati, wali kota, dan wakilnya.
-[^ipk]: Transparency International, [Corruption Perceptions Index 2025](https://www.transparency.org/en/press/corruption-perceptions-index-2025-stalling-anti-corruption-progress-asia-pacific-public-anger-surges): Singapura 84, Australia 76, China 43, dan Indonesia 34 (peringkat 109 dari 182 negara; skor Indonesia pada 2024 adalah 37).
+[^ipk]: Transparency International, [Corruption Perceptions Index 2025](https://www.transparency.org/en/press/corruption-perceptions-index-2025-stalling-anti-corruption-progress-asia-pacific-public-anger-surges): Singapura 84, Australia 76, China 43, dan Indonesia 34 (peringkat 109 dari 182 negara; skor Indonesia pada 2024 adalah 37). Transparency International, [Indeks Persepsi Korupsi 2025](https://www.transparency.org/en/cpi/2025): Denmark 89, Finlandia 88, Amerika Serikat 64, Malaysia 52, Vietnam 41, Thailand 33, dan Filipina 32.
 [^pns]: Katadata, [Daftar gaji PNS 2024 berdasar PP Nomor 5](https://katadata.co.id/berita/nasional/daftar-gaji-pns-2024-berdasar-pp-nomor-5-ini-besaran-tiap-golongan/65b9b8cfa279e): gaji pokok Rp1.685.700 sampai Rp6.373.200.
 [^otda]: Asian Development Bank Institute, [Working Paper 601](https://www.adb.org/sites/default/files/publication/201116/adbi-wp601.pdf): UU 22/1999 dan UU 25/1999 berlaku pada 2001, dan izin usaha serta izin bangunan dikeluarkan oleh kabupaten dan kota.
 [^sgpay]: Public Service Division Singapore, [Building a strong team for Singapore](https://www.psd.gov.sg/newsroom/building-a-strong-team-for-singapore/), 2026: patokan gaji menteri tingkat terbawah dari median penghasilan 1.000 warga berpenghasilan tertinggi, dipotong 40%, dan gaji sekitar S$1,2 juta setahun sejak 15 Oktober 2026. Hitungan saya: S$1,2 juta × Rp14.240 ≈ Rp17 miliar.
@@ -176,9 +180,13 @@ Indonesia pernah punya KPK yang ditakuti, dan justru akuntabilitaslah yang dilem
 [^novel]: The Jakarta Post, [Novel Baswedan's attackers found guilty, sentenced to two years, 18 months in prison](https://www.thejakartapost.com/news/2020/07/16/novel-baswedans-attackers-found-guilty-sentenced-to-two-years-18-months-in-prison), 16 Juli 2020; The Jakarta Post, [Accusation of Novel faking his eye injury perpetuated by social media users](https://www.thejakartapost.com/news/2019/11/06/accusation-of-novel-faking-his-eye-injury-perpetuated-by-social-media-users-an-analysts), 6 November 2019: serangan air keras 11 April 2017 dan mata kiri buta permanen.
 [^nurhayati]: detikJabar, [Terima SKP2, Nurhayati: beban di pundak akhirnya lepas](https://www.detik.com/jabar/hukum-dan-kriminal/d-5965387/terima-skp2-nurhayati-beban-di-pundak-akhirnya-lepas): kerugian sekitar Rp818 juta dan SKP2 pada 1 Maret 2022.
 [^kancil]: Republika, [Pembunuh sadis Salim Kancil divonis 20 tahun penjara](https://news.republika.co.id/berita/o983l3377/pembunuh-sadis-salim-kancil-divonis-20-tahun-penjara): Salim Kancil dibunuh pada 26 September 2015, dan kepala desa Hariyono divonis 20 tahun pada 23 Juni 2016.
-[^aus]: Attorney-General's Department, [National Anti-Corruption Commission](https://www.ag.gov.au/integrity/national-anti-corruption-commission): NACC mulai beroperasi 1 Juli 2023. Senat Australia, laporan komite National Integrity Commission, [bab 3](https://aph.gov.au/Parliamentary_Business/Committees/Senate/National_Integrity_Commission/IntegrityCommissionSen/Report/c03): komisi antikorupsi di setiap negara bagian dan teritori, ICAC New South Wales berdasarkan undang-undang 1988, dan Public Interest Disclosure Act 2013.
-[^berejiklian]: SBS News, [Corruption findings upheld against Gladys Berejiklian](https://www.sbs.com.au/news/article/corruption-findings-upheld-against-gladys-berejiklian/j3yqeczld): temuan ICAC pada Juni 2023, dikuatkan Pengadilan Banding New South Wales pada 26 Juli 2024 ([2024] NSWCA 177).
+[^aus]: Attorney-General's Department, [National Anti-Corruption Commission](https://www.ag.gov.au/integrity/national-anti-corruption-commission): NACC mulai beroperasi 1 Juli 2023. Senat Australia, laporan komite National Integrity Commission, [bab 3](https://aph.gov.au/Parliamentary_Business/Committees/Senate/National_Integrity_Commission/IntegrityCommissionSen/Report/c03): komisi antikorupsi di setiap negara bagian dan teritori, serta Public Interest Disclosure Act 2013.
+[^ccc]: Corruption and Crime Commission, [Our history](https://www.ccc.wa.gov.au/about-us/our-history): mulai bekerja pada 2004 berdasarkan Corruption and Crime Commission Act 2003.
+[^whyte]: Corruption and Crime Commission, [Exposing corruption in Department of Communities](https://www.ccc.wa.gov.au/sites/default/files/documents/Exposing%20Corruption%20in%20Department%20of%20Communities.pdf), 2021: Whyte bertugas antara lain mengawasi tata kelola dan integritas instansinya; ia mencuri lebih dari A$22 juta selama lebih dari satu dekade lewat pembayaran tagihan palsu ke perusahaan cangkang; informasi awal diterima CCC pada Agustus 2018 dan ia ditangkap pada Oktober 2019; CCC menyebut kasusnya *Australia's biggest corruption by a public servant*; Business News, [Whyte jailed for 12 years](https://businessnews.com.au/article/Whyte-jailed-for-12-years-over-27m-theft), 19 November 2021: vonis 12 tahun penjara. Hitungan saya: A$22 juta × Rp12.160 ≈ Rp268 miliar.
 [^austender]: Department of Finance, [Commonwealth Procurement Rules: accountability and transparency](https://www.finance.gov.au/government/procurement/commonwealth-procurement-rules/accountability-and-transparency): kontrak federal A$10.000 ke atas wajib diumumkan di AusTender dalam 42 hari.
+[^bpk]: Kumparan, [Achsanul Qosasi divonis 2,5 tahun penjara, terbukti terima suap Rp40 miliar](https://kumparan.com/kumparannews/achsanul-qosasi-divonis-2-5-tahun-penjara-terbukti-terima-suap-rp-40-miliar-22yQYpjFQQi), Juni 2024: anggota BPK Achsanul Qosasi divonis 2,5 tahun karena menerima Rp40 miliar dalam kasus BTS 4G.
+[^ombudsman]: Ombudsman RI, [KPK dan BKN tak jalankan LAHP, Ombudsman siapkan langkah penyelesaian](https://ombudsman.go.id/pers/r/kpk-dan-bkn-tak-jalankan-lahp-ombudsman-siapkan-langkah-penyelesaian): LAHP Ombudsman bertanggal 16 Juli 2021 tentang maladministrasi dalam alih status pegawai KPK tidak dijalankan oleh KPK dan BKN.
+[^dpr]: CNN Indonesia, [DPR resmi sahkan revisi UU KPK](https://www.cnnindonesia.com/nasional/20190917121442-32-431182/dpr-resmi-sahkan-revisi-uu-kpk), 17 September 2019.
 [^tablet]: RMOL, [KPK atensi dugaan markup tablet BGN, ingatkan celah korupsi](https://rmol.id/hukum/read/2026/04/14/703831/kpk-atensi-dugaan-markup-tablet-bgn-ingatkan-celah-korupsi), 14 April 2026.
 [^vonis]: Jawa Pos, [ICW: rata-rata hukuman koruptor cuma 3 tahun 3 bulan](https://www.jawapos.com/kasuistika/2512250081/icw-rata-rata-hukuman-koruptor-cuma-3-tahun-3-bulan-kerugian-negara-hanya-kembali-478-persen), 25 Desember 2025: tren vonis 2024 menurut ICW, dengan rata-rata hukuman 3 tahun 3 bulan dan hanya 4,78% kerugian negara yang kembali.
 [^juliari]: Hukumonline, [Mantan Mensos Juliari Batubara divonis 12 tahun penjara](https://www.hukumonline.com/berita/a/mantan-mensos-juliari-batubara-divonis-12-tahun-penjara-lt61239c1aac00b): suap sekitar Rp32,48 miliar, vonis 23 Agustus 2021. Hitungan saya: Rp32,48 miliar / 12 ≈ Rp2,7 miliar, dan Rp2,7 miliar / Rp753 juta ≈ 3,6.
@@ -189,4 +197,4 @@ Indonesia pernah punya KPK yang ditakuti, dan justru akuntabilitaslah yang dilem
 [^china]: Caixin Global, [New legal guidelines set clearer criteria for punishments in graft cases](https://www.caixinglobal.com/2016-05-04/new-legal-guidelines-set-clearer-criteria-for-punishments-in-graft-cases-101011699.html), 4 Mei 2016. Hitungan saya: 3 juta yuan × Rp2.765 ≈ Rp8,3 miliar, dan Rp32,48 miliar / Rp8,3 miliar ≈ 3,9.
 [^lai]: South China Morning Post, [Corruption in China: former top banker Lai Xiaomin executed for taking bribes](https://www.scmp.com/news/china/politics/article/3119829/corruption-china-former-top-banker-lai-xiaomin-executed-taking): dieksekusi 29 Januari 2021 karena suap 1,79 miliar yuan. Hitungan saya: 1,79 miliar yuan × Rp2.765 ≈ Rp4,95 triliun.
 
-<!-- abbr-ok: COVID-19, KHL, RMOL, SKP2, SBS, NSWCA, MA -->
+<!-- abbr-ok: COVID-19, KHL, RMOL, SKP2, MA -->
