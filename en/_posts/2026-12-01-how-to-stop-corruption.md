@@ -76,25 +76,25 @@ Singapore went the other way and pays its officials among the highest salaries i
 
 For comparison, Indonesia's president earns Rp62.74 million a month (a base of Rp30.24 million plus a Rp32.5 million allowance), about Rp753 million or A$62,000 a year.[^president] An entry-level Singaporean minister earns more than 20 times that.
 
-A Singaporean official doesn't need "extra income" to support a family, so a bribe is a big risk for a small gain: it could cost a S$1.2 million salary. I compared politicians' pay in both countries, and more, in [Indonesian politicians' pay is so f*cked up](/en/indonesian-politicians-pay/).
+A Singaporean official doesn't need "extra income" to support a family, so a bribe is a big risk for a small gain: it could cost a S$1.2 million salary. Indonesia's elected politicians are a different story, with perks far above what ordinary workers earn, as I showed in [Indonesian politicians' pay is so f*cked up](/en/indonesian-politicians-pay/).
 
 ### Who can catch them?
 
 This is accountability, the third term of Klitgaard's formula: someone else who checks, records and can punish. To be fair, before 2019 the KPK was respected enough to receive the Ramon Magsaysay Award in 2013, often called Asia's Nobel Prize.[^magsaysay]
 
-Then came the 2019 revision of the KPK law (Law 19/2019), widely seen as having weakened it: a supervisory board whose permission is needed for wiretaps, searches and seizures; KPK staff turned into civil servants; and a new power to drop investigations.[^law19] On 30 September 2021, 57 KPK staff were dismissed after a "civic knowledge" test, among them the senior investigator Novel Baswedan.[^dismissed] According to ICW, the KPK's sting operations fell from 87 in 2014 to 2019 to 31 in 2019 to 2024.[^stings]
+Then came the 2019 revision of the KPK law (Law 19/2019), widely seen as having weakened it: a new supervisory board over the commissioners; KPK staff turned into civil servants; and a new power to drop investigations.[^law19] On 30 September 2021, 57 KPK staff were dismissed after a "civic knowledge" test, among them the senior investigator Novel Baswedan.[^dismissed] According to ICW, the KPK's sting operations fell from 87 in 2014 to 2019 to 31 in 2019 to 2024.[^stings]
 
-Those who investigate or expose corruption carry the risk too:
+Those who investigate, expose or stand up to it carry the risk too:
 
 - Novel Baswedan, then a senior KPK investigator, had acid thrown in his face on 11 April 2017 and is permanently blind in his left eye. His two attackers, both police officers, got 2 years and 1.5 years in prison in July 2020.[^novel]
-- Nurhayati, treasurer of Citemu village in Cirebon, was named a suspect herself after helping expose her village head's alleged misuse of village funds (about Rp818 million). The status was dropped on 1 March 2022, after a public outcry.[^nurhayati]
-- Salim Kancil, a farmer in Lumajang, was murdered on 26 September 2015 after protesting an illegal sand mine run by his village head. The village head got 20 years.[^kancil]
+- Nurhayati, the finance officer of Citemu village in Cirebon, was named a suspect herself after helping expose her village head's alleged misuse of village funds (about Rp818 million). The status was dropped on 1 March 2022.[^nurhayati]
+- Salim Kancil, a farmer in Lumajang, was murdered on 26 September 2015 after protesting an illegal sand mine run by his village head. The village head got 20 years for the murder.[^kancil]
 
 For someone who knows about corruption, staying quiet is far safer than reporting it. It is the same gain-against-risk sum, this time for the witness.
 
 Australia, a full democracy, stacks many layers of checks: a free press and a protected civil society; the Australian National Audit Office and state auditors-general; an anti-corruption commission in every state and territory (New South Wales's ICAC dates from a 1988 act) and, since 1 July 2023, the federal NACC; Commonwealth and state ombudsmen; parliamentary committees; and the Public Interest Disclosure Act 2013, which protects public-sector whistleblowers.[^layers]
 
-The layers work. In June 2023 the NSW ICAC found that the former NSW Premier Gladys Berejiklian engaged in serious corrupt conduct, because she did not disclose her personal relationship with the MP Daryl Maguire while making grant decisions. The NSW Court of Appeal upheld the finding on 26 July 2024.[^berejiklian] Australians aren't saints either: the system caught a state premier.
+One sign the layers work: in June 2023 the NSW ICAC found that the former NSW Premier Gladys Berejiklian engaged in serious corrupt conduct, because she did not disclose her personal relationship with the MP Daryl Maguire while making grant decisions. The NSW Court of Appeal upheld the finding on 26 July 2024.[^berejiklian] Australians aren't saints either: the system caught a state premier.
 
 The bureaucracy is simpler too. Licences, tax and procurement mostly follow rules, run online and leave an audit trail. Federal agencies must publish every contract of A$10,000 or more on AusTender within 42 days.[^austender] A bribe needs a gatekeeper, and there are fewer of them.
 
@@ -104,7 +104,7 @@ The table below sets the two systems side by side.
 
 | Who can catch a corrupt official | Australia | Indonesia |
 | --- | --- | --- |
-| Anti-corruption body | NACC since 1 July 2023, plus a commission in every state and territory | KPK, weakened by the 2019 law: supervisory board, staff made civil servants, power to drop cases |
+| Anti-corruption body | NACC since 1 July 2023, plus a commission in every state and territory | KPK, weakened by the 2019 law: a supervisory board, staff made civil servants, a power to drop cases |
 | Auditor | Australian National Audit Office and state auditors-general | BPK, the Supreme Audit Agency |
 | Ombudsman and parliament | Commonwealth and state ombudsmen, parliamentary committees | Ombudsman RI and the DPR |
 | Whistleblower protection | Public Interest Disclosure Act 2013 | LPSK, the Witness and Victim Protection Agency; Nurhayati was named a suspect after exposing her village head |
@@ -136,7 +136,7 @@ Back to my question: what keeps people's hands clean if honesty can't be relied 
 
 Klitgaard's formula says where to start: raise the chance of being caught with independent, multi-layer audit (accountability), and cut monopoly and discretion. The gain-against-risk sum adds one more lever: pay decently, so that a bribe becomes an expensive bet. Singapore raised what an official has to lose, China raised the punishment, and Australia multiplied the number of people checking.
 
-I'm no more honest than the official with the envelope: I was tempted to skip an A$5.70 tram fare, and he is tempted by a few billion rupiah. It is the same sum at different sizes.
+I'm no more immune to temptation than the official with the envelope: I was tempted to skip an A$5.70 tram fare, and he is tempted by a few billion rupiah. It is the same sum at different sizes.
 
 If you live in Australia, the clean result you see around you is the work of layers, not of national character: a free press, auditors, ombudsmen, a federal commission since 2023 and protected whistleblowers. They are worth protecting. Indonesia had a feared KPK, and accountability is exactly what was weakened.
 
