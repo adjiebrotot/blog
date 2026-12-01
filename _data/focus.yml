@@ -13,6 +13,7 @@
 
 cbf-ill-three-keys.webp:          { box: [6, 19, 80, 100], size: [1200, 896] }     # the whisper and the keys
 cbf-ill-two-engineers.webp:       { box: [15, 18, 36, 76], size: [1376, 768] }     # the panicked engineer on the car
+crp-ill-tram-whistle.webp:        { box: [5, 5, 54, 100], size: [1456, 1087] }   # the whistling man and the card reader he ignores
 debt-ill-three-people-en.webp:    { box: [8, 28, 66, 100], size: [1200, 896] }       # the borrower and the saver
 debt-ill-three-people-id.webp:    { box: [16, 30, 69, 100], size: [1200, 896] }      # the borrower and the saver
 fx-ill-money-changer.webp:        { box: [3, 0, 50, 100], size: [1376, 768] }        # the woman and the rate board
