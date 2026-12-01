@@ -70,7 +70,7 @@ Indonesians are not greedier than Australians or Singaporeans. The problem is st
 
 Start with pay. Under Government Regulation 5/2024, an Indonesian civil servant's base pay runs from Rp1,685,700 a month (lowest grade, newest) to Rp6,373,200 (highest grade, longest service), before allowances.[^pns] That is about A$139 to A$524 a month.[^fx] Pay too low to support a family leaves officials open to "extra income", and a bribe is the easiest kind.
 
-Then there is power. Under Laws 22/1999 and 25/1999, in force from 2001, many powers moved from Jakarta to the districts and cities, business and building permits included.[^adbi] Power spread to hundreds of offices, and accountability did not follow. That is the M and the D of the formula, repeated in every district.
+Then there is power. Under Laws 22/1999 and 25/1999, in force from 2001, many powers moved from Jakarta to the districts and cities, business and building permits included.[^adbi] Power spread to hundreds of offices, and accountability did not follow. That is monopoly (only one office can give the permit) and discretion (the official decides) from Klitgaard's formula, repeated in every district.
 
 Singapore went the other way and pays its officials among the highest salaries in the world. An entry-level minister's (MR4) benchmark is the median income of Singapore's top 1,000 citizen earners, minus 40% for public service. After the 2026 review the benchmark rose from S$1.1 million to S$1.8 million a year, and from 15 October 2026 an MR4 minister earns about S$1.2 million a year, about A$1.4 million.[^psd]
 
@@ -80,7 +80,7 @@ A Singaporean official doesn't need "extra income" to support a family, so a bri
 
 ### Who can catch them?
 
-This is the A of the formula. To be fair, before 2019 the KPK was respected enough to receive the Ramon Magsaysay Award in 2013, often called Asia's Nobel Prize.[^magsaysay]
+This is accountability, the third term of Klitgaard's formula: someone else who checks, records and can punish. To be fair, before 2019 the KPK was respected enough to receive the Ramon Magsaysay Award in 2013, often called Asia's Nobel Prize.[^magsaysay]
 
 Then came the 2019 revision of the KPK law (Law 19/2019), widely seen as having weakened it: a supervisory board whose permission is needed for wiretaps, searches and seizures; KPK staff turned into civil servants; and a new power to drop investigations.[^law19] On 30 September 2021, 57 KPK staff were dismissed after a "civic knowledge" test, among them the senior investigator Novel Baswedan.[^dismissed] According to ICW, the KPK's sting operations fell from 87 in 2014 to 2019 to 31 in 2019 to 2024.[^stings]
 
@@ -112,7 +112,7 @@ The table below sets the two systems side by side.
 
 ### Big gain, small risk
 
-Back to the tram sum, now for the corrupt official: the gain is billions of rupiah, and the risk is a few years in prison that can be shortened. ICW's sentencing trend for 2024 puts the average corruption sentence at just 3 years 3 months.[^icw2024]
+Now run the same gain-against-risk sum for a corrupt official: the gain is billions of rupiah, and the risk is a few years in prison that can be shortened. ICW's sentencing trend for 2024 puts the average corruption sentence at just 3 years 3 months.[^icw2024]
 
 The table below walks three court cases through the sum, setting the money against the years in prison and against the president's annual pay of Rp753 million.[^rounding]
 
@@ -134,9 +134,9 @@ Severity is one lever. The other is the chance of being caught, which deters mor
 
 Back to my question: what keeps people's hands clean if honesty can't be relied on? A system where cheating doesn't pay. We don't need to wait for officials to become honest people.
 
-Klitgaard's formula says how. Raise the chance of being caught with independent, multi-layer audit (A), cut monopoly and discretion (M and D), and pay decently so that a bribe becomes an expensive bet. Singapore raised what an official has to lose, China raised the punishment, and Australia multiplied the number of people checking.
+Klitgaard's formula says how. Raise the chance of being caught with independent, multi-layer audit (accountability), cut monopoly and discretion, and pay decently so that a bribe becomes an expensive bet. Singapore raised what an official has to lose, China raised the punishment, and Australia multiplied the number of people checking.
 
-I'm no more honest than the official with the envelope. My tram temptation and his envelope are the same sum at different sizes.
+I'm no more honest than the official with the envelope: I was tempted to skip an A$5.70 tram fare, and he is tempted by a few billion rupiah. It is the same sum at different sizes.
 
 If you live in Australia, the clean result you see around you is the work of layers, not of national character: a free press, auditors, ombudsmen, a federal commission since 2023 and protected whistleblowers. They are worth protecting. Indonesia had a feared KPK, and accountability is exactly what was weakened.
 
