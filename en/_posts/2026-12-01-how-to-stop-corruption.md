@@ -116,7 +116,7 @@ Now run the same gain-against-risk sum for a corrupt official: the gain is billi
 
 The table below walks three court cases through the sum, setting the money against the years in prison and against the president's annual pay of Rp753 million.[^rounding]
 
-| Case | Money received | Sentence | Time actually served | Gain per year in prison | Multiple of the president's pay |
+| Case | Money received | Sentence | Time actually served | Money received per year in prison | Multiple of the president's pay |
 | --- | --- | --- | --- | --- | --- |
 | Juliari Batubara, former social affairs minister, pandemic food-aid bribes[^juliari] | Rp32.48 billion (A$2.7 million) | 12 years (August 2021) | - | Rp2.7 billion (A$222,000) per year of sentence | 3.6 times |
 | Setya Novanto, former Speaker of the DPR, electronic ID card project[^novanto] | US$7.3 million, which the court found he received and ordered him to repay: about Rp134 billion (A$11 million) | 15 years (April 2018), cut to 12.5 on judicial review | About 7 years 9 months: detained November 2017, paroled 16 August 2025 | About Rp17 billion (A$1.4 million) per year served | About 23 times |

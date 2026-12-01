@@ -114,7 +114,7 @@ Hitungan untung lawan risiko yang sama berlaku bagi koruptor: untungnya miliaran
 
 Ambil Juliari Batubara, mantan Menteri Sosial, yang menurut pengadilan menerima sekitar Rp32,48 miliar dalam kasus suap bantuan sosial (<span markdown="0">bansos</span>) COVID-19 dan divonis 12 tahun pada 23 Agustus 2021.[^juliari] Rp32,48 miliar / 12 tahun = sekitar Rp2,7 miliar untuk setiap tahun vonis, atau 3,6 kali gaji presiden setahun (sekitar Rp753 juta). Tabel di bawah ini menghitung hal yang sama untuk tiga kasus, dengan angka dibulatkan dan uang dalam dolar dikonversi dengan kurs terbaru.[^kurs] Untung Juliari dihitung per tahun vonis, sedangkan untung dua terpidana lainnya dihitung per tahun yang benar-benar dijalani.
 
-| Kasus | Uang yang dinyatakan diterima pengadilan | Vonis | Lama yang benar-benar dijalani | Untung per tahun penjara | Kelipatan gaji presiden (sekitar Rp753 juta setahun) |
+| Kasus | Uang yang dinyatakan diterima pengadilan | Vonis | Lama yang benar-benar dijalani | Uang yang diterima per tahun penjara | Kelipatan gaji presiden (sekitar Rp753 juta setahun) |
 | --- | --- | --- | --- | --- | --- |
 | Juliari Batubara, mantan Menteri Sosial, suap bansos COVID-19 | sekitar Rp32,48 miliar | 12 tahun (23 Agustus 2021) | - | sekitar Rp2,7 miliar | 3,6 kali |
 | Setya Novanto, mantan Ketua DPR, kasus e-KTP[^novanto] | sekitar Rp134 miliar (US$7,3 juta yang menurut pengadilan ia terima dan wajib ia kembalikan sebagai uang pengganti) | 15 tahun, dipotong menjadi 12,5 tahun lewat peninjauan kembali (<span markdown="0">PK</span>) pada Juni 2025 | sekitar 7 tahun 9 bulan sejak ditahan pada November 2017, bebas bersyarat 16 Agustus 2025 | sekitar Rp17 miliar | sekitar 23 kali |
