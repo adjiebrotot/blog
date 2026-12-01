@@ -76,7 +76,7 @@ Singapore went the other way and pays its officials among the highest salaries i
 
 For comparison, Indonesia's president earns Rp62.74 million a month (a base of Rp30.24 million plus a Rp32.5 million allowance), about Rp753 million or A$62,000 a year.[^president] An entry-level Singaporean minister earns more than 20 times that.
 
-A Singaporean official doesn't need "extra income" to support a family, so a bribe is a big risk for a small gain: it could cost a S$1.2 million salary. Indonesia's elected politicians are a different story, with perks far above what ordinary workers earn, as I showed in [Indonesian politicians' pay is so f*cked up](/en/indonesian-politicians-pay/).
+A Singaporean official doesn't need "extra income" to support a family, so a bribe is a big risk for a small gain: it could cost a S$1.2 million salary. Indonesia's elected politicians are a different story, with pay and perks far above what ordinary workers earn; I compared them with Australia's in [Indonesian politicians' pay is so f*cked up](/en/indonesian-politicians-pay/).
 
 ### Who can catch them?
 
