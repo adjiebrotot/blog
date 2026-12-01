@@ -233,7 +233,10 @@ node .claude/skills/editorial-illustration/scripts/render.mjs <scratchpad>/<name
 
 (`--width 1456` is the default, sharp on high-density screens and usually 60 to 150 KB;
 `--width 1200` for a 16:9 card.) Then an `<img>` with its real pixel size, like the other
-images on the blog, inside a `<figure>` when it has a caption:
+images on the blog, inside a `<figure>`. Add a `<figcaption>` only when it says something
+the picture can't (a date, a source, what to notice); a picture whose point reads at a glance
+gets none, and never a caption that retells the joke the picture already makes (Adjie, 1
+December 2026):
 
 ```html
 <figure>

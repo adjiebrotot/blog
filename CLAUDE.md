@@ -161,6 +161,9 @@ Native-language evaluation remains required; contextual author choices resolve s
 Evidence classes, minimum sufficient proof, material qualifications and purposeful repetition
 are authoritative in `adjie-writing-style/references/editorial-safeguards.md`. A preference
 must not turn an assumption/model output into a fact or fabricate autobiographical material.
+The flow of the story comes first: one topic per paragraph, cases told in prose rather than
+tabulated, no caption under a self-explanatory picture, and a link to another post only where
+the story needs it, never because the topic is similar (`adjie-writing-style`, "Rhythm").
 Headings may be questions, statements or short labels. Do not impose rhetorical-device,
 question-heading or section-count quotas; retain publication and same-section pointer checks.
 

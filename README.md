@@ -175,7 +175,7 @@ KaTeX and Mermaid load only on a post that uses them.
 - Give evidence and provenance, distinguishing sourced facts, model outputs, assumptions,
   personal observations and interpretations. Preserve decision-changing conditions.
   Personal claims must be supplied or confirmed by Adjie. Set `last_modified_at` when you update a post.
-- Link to the relevant tool and to related posts.
+- Link to the relevant tool. Link another post only where the story needs it at that point, never because the topic is similar.
 
 ## What the site gives every page
 

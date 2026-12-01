@@ -124,8 +124,10 @@ Before writing the plan:
 1. Read `README.md` (front matter, categories, embeds, KaTeX, Mermaid, extras) and the
    `adjie-writing-style` skill. For Indonesian, also the `bahasa-indonesia` skill
    (mandatory for any Indonesian, the plan's opening narrative included).
-2. Look at `en/_posts/` and `id/_posts/` for related posts to link to, and for a
-   `translation:` key if the topic already exists in the other language.
+2. Look at `en/_posts/` and `id/_posts/` for a `translation:` key if the topic already
+   exists in the other language, and for a post the argument genuinely needs at some point
+   (not one that is merely on a similar topic: see "Links serve the story" in
+   `adjie-writing-style`).
 3. Read the explicit preference references. Identify the proposed primary outcome, likely
    scope choices and genuinely doubtful passages to ask about in the plan.
 4. Work out the post's shape from `adjie-writing-style` (argument or explainer, personal
@@ -353,8 +355,10 @@ voice or editorial quality:
 - **Evidence with provenance.** Factual figures have checked sources and relevant dates.
   Model outputs and assumptions remain distinguishable from facts; personal material is
   supplied or confirmed. Follow the safeguards, not a citation-count or number quota.
-- **Links.** At least one link in the text to the most related post on the blog (in the
-  same language), and a link to the Adjie Brotools tool the post uses.
+- **Links.** A link to the Adjie Brotools tool the post uses. A link to another post only
+  where the story needs it at that point; no sentence exists to carry a link, and a similar
+  topic is not a reason (Adjie, 1 December 2026: "Flow of the story is the most important
+  one"). No post needs a related-post link, and `check-seo.py` does not ask for one.
 - **Images.** A social card (`node _build/og.mjs`), `image_alt`, and alt text, width and
   height on every image. Every illustration has its focus box in `_data/focus.yml`, marked
   by the skill that made it (`python3 _build/focus.py` says OK), so every crop keeps its subject.

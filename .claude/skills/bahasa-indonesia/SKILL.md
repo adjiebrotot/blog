@@ -240,6 +240,17 @@ beragunan*; *menimbun saat diskon* (stock up) → *menyetok* or *memborong saat 
 *biaya pinjamannya negatif* (a negative cost of borrowing) → say what it means. `cek.py`
 lists them as REVIEW.
 
+Adjie's four corrections on the corruption post (1 December 2026), all past `cek.py` and the
+evaluator, add three more habits:
+
+| Habit | Before (calque) | After (Adjie) | Rule |
+| --- | --- | --- | --- |
+| "X against Y" as *X lawan Y* | hitungan untung **lawan** risiko | hitungan **untung-risiko** | A pair of opposites that names one calculation is a hyphenated compound, as in *untung-rugi*, *untung-risiko*, *biaya-manfaat*. *Lawan* is for opponents (*lawan politik*), not for the two sides of a sum. |
+| An English ellipsis kept short | Itu hitungan untung-risiko yang sama, kali ini **untuk saksinya**. | ..., kali ini **lebih menguntungkan untuk diam bagi saksi**. | English "this time for the witness" leaves the reader to rebuild the meaning. Indonesian says the outcome in full: who gains, and by doing what. Read every *kali ini untuk X*, *begitu juga untuk X*, *sama halnya bagi X* and finish the thought. |
+| A dated dictionary form | **trem** | **tram** | Use the form Indonesians use today, not the dictionary's older spelling. *Tram* is ordinary Indonesian (no italics), like *bus* and *taksi*. |
+
+The fourth correction, about his own salary, is under "No bragging".
+
 **The collocation test.** For every noun phrase and every verb with its object, ask: have I
 heard or read this exact phrase in Indonesian, about this thing (in a shop, a kitchen, a
 bank, a news report, an advertisement)? If the only reason it comes to mind is that its words
@@ -386,6 +397,12 @@ November 2026, `references/corrections.md`).
 
 ## Foreign terms: italics and explanations
 
+**Who reads the Indonesian posts.** The primary reader is a well-educated, globalised
+Indonesian (works or studied abroad, reads English news, follows finance), not only a casual
+reader. An English term such a reader uses in conversation stays English, italic, with at most
+a short gloss: *six figures*, *lifestyle inflation*, *hedging*, *capital flight* (Adjie, 1
+December 2026). Translate only when Indonesians really say the Indonesian word.
+
 Keep a foreign term when it is the word people really use, or when the exact term matters
 for the data (an English term is better than an Indonesian one nobody uses). Mark it and
 make it understandable:
@@ -516,6 +533,17 @@ good start and names countries at a similar income level that still tax staples 
 November 2026).
 
 ## No bragging
+
+**His own income is a band, never a figure.** "Waktu lulus kuliah, target gaji saya cuma dua
+digit. Sekarang gaji saya di Australia lebih dari A$100.000 setahun, atau lebih dari Rp100
+juta sebulan, tetapi rasanya tetap belum cukup" was "too rude and arrogant, and not what I
+meant to say" (Adjie, 1 December 2026). An exact amount, and worse a rupiah conversion of it,
+turns a confession of greed into a boast. Say the band term the way people say it (*dua
+digit*, *six figures*), with what the term means in brackets if needed, and keep the point,
+which is the wanting: "Sekarang *six figures* di Australia (istilah untuk gaji di atas
+A$100.000 setahun), tetapi rasanya masih ingin lebih karena gaya hidup ikut naik setiap kali
+penghasilan naik (*lifestyle inflation*)." `cek.py` flags *gaji/penghasilan saya* followed by
+an amount.
 
 "My tool" or "the calculator I built" does not become "*buatan saya*" or "*milik saya*".
 In Indonesian that sounds arrogant. Just name it: "Di *tool* Sewa vs Beli Rumah, ...".

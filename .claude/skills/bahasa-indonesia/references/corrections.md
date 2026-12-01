@@ -276,3 +276,17 @@ English words", and `cek.py` checks each pattern.
 | karena kemasan besar menghabiskan uang belanja minggu ini. | karena kemasan besar bisa menghabiskan uang belanja seminggu. | A general case measures time as a duration (*seminggu*), not the writer's calendar week (*minggu ini*, from "this week's cash"); a typical consequence takes *bisa*. |
 | iPhone yang mahal itu pun tidak lebih unggul daripada Samsung Galaxy yang harganya setara | iPhone yang mahalpun tidak lebih unggul daripada Samsung Galaxy dengan harga yang sama | "This is not natural." *itu* copies the English article; "at the same price level" is *dengan harga yang sama*, not *yang harganya setara*. Adjie wrote *mahalpun*; the post spells it *mahal pun* (EYD: the particle *pun* is written apart). |
 | sudah termasuk dalam harga di rak | (the price the buyer pays: *harga barang*, *harga jual*) | "Shelf price is not a common Indonesian term." An English retail metonymy rebuilt from dictionary words. |
+
+## Cara mencegah korupsi (1 December 2026)
+
+Adjie, after delivery: four Indonesian corrections, each of which had passed `cek.py` and the
+evaluator. Two lessons he named himself: the post's primary reader is a well-educated,
+globalised Indonesian, not just a casual one, so a widely known English term stays English
+(*six figures*); and an exact figure for his own income reads as arrogant in Indonesian.
+
+| Before | After | Why |
+| --- | --- | --- |
+| hitungan untung lawan risiko | hitungan untung-risiko | "An awkward term." *X lawan Y* is a calque of "X against Y" / "X versus Y"; a pair of opposites that names one calculation is a hyphenated compound (*untung-rugi*, *untung-risiko*, *biaya-manfaat*). |
+| Waktu lulus kuliah, target gaji saya cuma dua digit (lebih dari Rp10 juta sebulan). Sekarang gaji saya di Australia lebih dari A$100.000 setahun, atau lebih dari Rp100 juta sebulan, tetapi rasanya tetap belum cukup ... | Waktu lulus kuliah, target gaji saya cuma dua digit. Sekarang *six figures* di Australia (istilah untuk gaji di atas A$100.000 setahun), tetapi rasanya masih ingin lebih karena gaya hidup ikut naik setiap kali penghasilan naik (*lifestyle inflation*). | "Too rude and arrogant, and not what I meant to say." An exact figure (and a rupiah conversion) for his own pay sounds like bragging; the band term (*dua digit*, *six figures*) carries the story. The term's definition in brackets is fine. "Rasanya masih ingin lebih" (I still want more) is the point, not "belum cukup" (not enough). |
+| trem | tram | "Already a common, well-known Indonesian word." Indonesians say *tram* (no italics); *trem* reads as dated dictionary Indonesian. |
+| Itu hitungan untung lawan risiko yang sama, kali ini untuk saksinya. | Itu hitungan untung-risiko yang sama, kali ini lebih menguntungkan untuk diam bagi saksi. | "Seems like a direct English translation." The English ellipsis "this time for the witness" leaves the reader to rebuild the meaning; Indonesian says the outcome in full: who gains, from what. |
