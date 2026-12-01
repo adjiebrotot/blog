@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /id/cara-mencegah-korupsi/index.md
+md_of: /id/cara-mencegah-korupsi/
+sitemap: false
+---
+{% include post-markdown.txt url=page.md_of %}
