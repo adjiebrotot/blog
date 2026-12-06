@@ -54,7 +54,7 @@ Mempertahankan patokan saat krisis jauh lebih menyakitkan. Pada 23 Oktober 1997 
 
 Singapura mengambil jalan kompromi. <span markdown="0">Monetary Authority of Singapore (MAS)</span> memakai kurs, bukan suku bunga, sebagai alat kebijakan utama. MAS mengelola S$NEER, indeks dolar Singapura terhadap keranjang mata uang mitra dagang utamanya, dengan kerangka *basket, band and crawl*: keranjang mata uang, pita yang tidak diumumkan, dan kemiringan pita yang bisa disesuaikan.[^mas] Dengan cara ini Singapura tidak terikat pada satu negara jangkar.
 
-Bagi Indonesia, patokan ketat memang tidak cocok. Indonesia terlalu besar dan ekonominya terlalu beragam untuk mengikuti siklus suku bunga Amerika Serikat, dan pengalaman kurs yang dijaga ketat sebelum 1997 berakhir pahit ketika rupiah akhirnya dilepas pada Agustus 1997. Berbeda dengan Singapura yang memakai kurs, Bank Indonesia (BI) memakai suku bunga (BI-Rate) sebagai alat utamanya, pilihan yang wajar bagi ekonomi sebesar Indonesia.
+Bagi Indonesia, patokan ketat memang tidak cocok. Indonesia terlalu besar dan ekonominya terlalu beragam untuk mengikuti siklus suku bunga Amerika Serikat, dan kurs yang dijaga ketat sebelum 1997 berakhir pahit ketika rupiah akhirnya dilepas pada Agustus 1997. Berbeda dengan Singapura yang memakai kurs, Bank Indonesia (BI) memakai suku bunga (BI-Rate) sebagai alat utamanya, pilihan yang wajar bagi ekonomi sebesar Indonesia.
 
 ## Kontrol modal: China dan India membatasi arus modal
 
@@ -66,7 +66,7 @@ Yang pertama menanggung harganya adalah penabung, karena uangnya terkurung di da
 
 Modal juga menjadi lebih mahal. Investasi asing yang masuk lebih sedikit, sehingga usaha yang harus mencari modal membayar bunga pinjaman lebih tinggi.
 
-Birokrasi dan kebocoran menambah biaya kontrol modal ini. Banyak transaksi luar negeri butuh persetujuan, sementara uang tetap mencari jalan keluar ilegal, misalnya lewat *over-invoicing* (nilai faktur dagang yang digelembungkan). Cadangan devisa China turun dari sekitar US$3,99 triliun pada Juni 2014 menjadi sekitar US$3 triliun pada Januari 2017, atau turun sekitar US$1 triliun, sebagian besar untuk menahan yuan karena tekanan modal untuk keluar bisa sangat besar.[^cadangan-china]
+Birokrasi dan kebocoran menambah biaya kontrol modal ini. Banyak transaksi luar negeri butuh persetujuan, sementara uang tetap mencari jalan keluar ilegal, misalnya lewat *over-invoicing* (nilai faktur dagang yang digelembungkan). Cadangan devisa China turun dari sekitar US$3,99 triliun pada Juni 2014 menjadi sekitar US$3 triliun pada Januari 2017. Selisih sekitar US$1 triliun itu sebagian besar dipakai untuk menahan yuan ketika modal ramai-ramai keluar.[^cadangan-china]
 
 Sebagai gantinya, China membuka keran secara terbatas. Langkah pertama adalah kawasan ekonomi khusus seperti Shenzhen (sejak 1980), dengan izin usaha yang lebih mudah dan pasar tenaga kerja yang besar, untuk menarik investasi langsung yang tetap dibutuhkan. Langkah kedua adalah Stock Connect (Shanghai sejak 2014, Shenzhen sejak 2016) dan Bond Connect (sejak 2017), jalur lewat Hong Kong yang memungkinkan modal asing membeli saham dan obligasi China dengan pengawasan.[^connect]
 
@@ -123,7 +123,7 @@ Setiap kelompok negara memilih kombinasi yang paling cocok dengan keadaannya, da
 | Ekonomi berkembang besar yang waspada terhadap uang panas | China, India | Arus modal bebas | Penabung terkurung, modal lebih mahal, dan uang tetap mencari jalan keluar |
 | Pasar berkembang yang pernah mengalami krisis tetapi masih butuh uang asing | Indonesia | Jalan tengah: sedikit dari ketiganya | Cadangan devisa yang mahal dan sesekali kenaikan suku bunga untuk melindungi rupiah |
 
-Jadi, kenapa negara peduli dengan nilai tukar mata uangnya? Karena kurs menentukan harga barang impor, daya saing ekspor dan bunga yang dibayar peminjam, sementara suku bunga sendiri, arus modal bebas dan kurs stabil saling menarik, sehingga tidak ada negara yang bisa memegang ketiganya sekaligus: setiap negara memilih dua dan menerima harganya, sementara Indonesia memilih berdiri di tengah dan membayar sedikit dari semuanya.
+Jadi, kenapa negara peduli dengan nilai tukar mata uangnya? Karena kurs menentukan harga barang impor, daya saing ekspor dan bunga yang dibayar peminjam, sementara suku bunga sendiri, arus modal bebas dan kurs stabil tidak bisa dipegang bersamaan. Itulah sebabnya setiap negara memilih dua dan menerima harganya, sedangkan Indonesia memilih berdiri di tengah dan membayar sedikit dari semuanya.
 
 *[AREAER]: Annual Report on Exchange Arrangements and Exchange Restrictions, laporan tahunan International Monetary Fund tentang rezim kurs dan pembatasan valuta asing
 *[ERM]: Exchange Rate Mechanism, mekanisme kurs Eropa yang mengikat mata uang sebuah negara pada euro
