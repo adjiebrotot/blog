@@ -32,7 +32,7 @@ Now imagine opening a small business in Shenzhen. The licence, the shop lease an
 
 A country wants three things. It wants its own interest rates, so the central bank can cut in a slump and raise against inflation (an independent monetary policy). It wants capital that flows freely in and out. And it wants a stable exchange rate. The trilemma says it can hold two, never all three. The open-economy models behind it come from Fleming (1962) and Mundell (1963), and it is also called the impossible trinity.[^mundell]
 
-The mechanism is plain once you take the pairs one at a time. Open capital plus a peg means the interest rate has to follow the anchor country's: if it is lower at home, money leaves for the higher rate abroad and the peg comes under pressure. Open capital plus your own interest rate means the currency has to move. Your own interest rate plus a stable currency means the capital door has to be partly closed, because otherwise money would flow to wherever the rate is better and break the peg.
+The mechanism is plain once you take the pairs one at a time. Open capital plus a peg means the interest rate has to follow the anchor country's in the long run (reserves only hold the peg for a while): if it is lower at home, money leaves for the higher rate abroad and the peg comes under pressure. Open capital plus your own interest rate means the currency has to move. Your own interest rate plus a stable currency means the capital door has to be partly closed, because otherwise money would flow to wherever the rate is better and break the peg.
 
 In the triangle below, closer to a corner means more of that goal. The positions are guided by the International Monetary Fund's classification of what countries do in practice and by the Chinn-Ito index of capital openness.[^position]
 
@@ -46,23 +46,23 @@ The first pro is lower currency risk for tiny trading economies like Hong Kong a
 
 The price is that someone else sets your interest rate, and your mortgages and jobs follow the wrong cycle. The Saudi Central Bank (<span markdown="0">SAMA</span>) raised its rates in step with the Fed in 2022 to 2023, to a repo rate of 6.00% in July 2023, whatever its own economy needed at the time.[^sama]
 
-The heaviest bill comes in a crisis. On 23 October 1997, with speculators attacking the Hong Kong dollar, the overnight interbank rate (HIBOR) spiked to about 280%. Property prices then fell more than 60% from the 1997 peak to the 2003 trough, and Hong Kong lived through 68 months of deflation, from November 1998 to July 2004. With no option to devalue, wages and prices had to fall instead.[^hk1997]
+The heaviest bill comes in a crisis. On 23 October 1997, with speculators attacking the Hong Kong dollar, the overnight interbank rate (HIBOR) spiked to about 280%. Property prices then fell more than 60% from the 1997 peak to the 2003 trough, and Hong Kong lived through nearly six years of deflation, from late 1998 to 2004. With no option to devalue, wages and prices had to fall instead.[^hk1997]
 
 Singapore is the compromise. The Monetary Authority of Singapore (<span markdown="0">MAS</span>) uses the exchange rate, not an interest rate, as its main policy tool. It manages the S$NEER, an index of the Singapore dollar against a basket of its main trading partners' currencies, under the "basket, band and crawl" (<span markdown="0">BBC</span>) framework: a basket, an undisclosed band, and a slope it can adjust.[^mas] A peg with a dial on it keeps most of the stability and some of the flexibility.
 
 ## Capital-controls zone: China, and India as the lighter case
 
-China is the extreme example of a country that keeps its money in. Residents can buy only US$50,000 of foreign currency per person a year, a limit the State Administration of Foreign Exchange (<span markdown="0">SAFE</span>) has set since 2007.[^safe] India is the lighter case: under the Liberalised Remittance Scheme (LRS), residents may send up to US$250,000 per person per financial year.[^lrs] Even economies that court foreign money use lighter tools: Indonesia, for example, requires natural-resource exporters to keep export proceeds at home.[^dhe]
+China is the extreme example of a country that keeps its money in, stricter than India. Residents can buy only US$50,000 of foreign currency per person a year, a limit the State Administration of Foreign Exchange (<span markdown="0">SAFE</span>) has set since 2007.[^safe] India is the lighter case: under the Liberalised Remittance Scheme (LRS), residents may send up to US$250,000 per person per financial year.[^lrs] Even economies that court foreign money use lighter tools: Indonesia, for example, requires natural-resource exporters to keep export proceeds at home.[^dhe]
 
 The upside suits a country with a huge domestic base. Capital stays at home, and short-term money cannot leave overnight.
 
 The first price is that savers are trapped. With few ways to invest abroad and low deposit rates, Chinese households poured their savings into apartments. That fed China's property bubble, which is now deflating and hurting household wealth.
 
-The second price is that capital is scarcer and dearer. Less foreign investment flows in, so firms borrow at higher rates and financial markets are shallower.
+The second price is that capital is scarcer and dearer. Less foreign investment flows in, so firms that must seek capital pay more for it.
 
 The third is red tape and leakage. Many foreign transactions need approval, and money finds illegal routes out anyway, such as over-invoicing trade. Pressure to leave can be large: China's reserves fell from about US$3.99 trillion in June 2014 to about US$3 trillion in January 2017, a drop of roughly US$1 trillion, much of it spent defending the yuan as capital leaked out.[^reserves]
 
-China's compromise is to open two controlled doors. Special economic zones such as Shenzhen, which dates from 1980, offer easier business permits and a vast labour pool, to draw the direct investment the country still needs. Stock Connect (Shanghai from 17 November 2014, Shenzhen from 5 December 2016) and Bond Connect (from 3 July 2017) run through Hong Kong. They are a supervised valve for foreign money into Chinese shares and bonds.[^connect]
+Instead, China opens two controlled doors. Special economic zones such as Shenzhen, which dates from 1980, offer easier business permits and a vast labour pool, to draw the direct investment the country still needs. Stock Connect (Shanghai from 17 November 2014, Shenzhen from 5 December 2016) and Bond Connect (from 3 July 2017) run through Hong Kong. They are a supervised valve for foreign money into Chinese shares and bonds.[^connect]
 
 ## Free-float zone: the US, Japan and Australia
 
@@ -70,13 +70,13 @@ The countries that let their currency swing are usually developed economies with
 
 The first pro is that the currency acts as a shock absorber, as the Reserve Bank of Australia (<span markdown="0">RBA</span>) itself calls it. In the global financial crisis the Australian dollar fell from about US$0.94 at the end of July 2008 to about US$0.67 at the end of October 2008.[^aud2008] Exports became cheaper automatically, so the adjustment did not have to come through job losses. Together with fiscal stimulus, sound banks and Chinese demand, the weaker dollar was one of several cushions in a downturn Australia came through without a recession.
 
-The second pro is that interest rates serve the domestic economy. The Fed and the RBA can cut in a recession or raise against inflation based purely on local conditions, and for an economy as big as the US, local conditions matter far more than the exchange rate. The third is that open capital brings cheap funding and deep markets: superannuation funds invest globally, and foreign money funds local mortgages and businesses.
+The second pro is that interest rates serve the domestic economy. The Fed and the RBA can cut in a recession or raise against inflation based mainly on local conditions, and for an economy as big as the US, local conditions matter far more than the exchange rate. The third is that open capital brings cheap funding and deep markets: superannuation funds invest globally, and foreign money funds local mortgages and businesses.
 
 The price starts with imported prices. The yen fell to 151.94 per US dollar on 21 October 2022 while the Bank of Japan held its rate at -0.1%. Japan's energy self-sufficiency was only 12.6% in fiscal 2022, so most of its energy is imported, and a weak yen makes imported energy dearer for households.[^yen]
 
 Exporters and travellers live with uncertainty too. The Australian dollar dropped to just under 49 US cents in April 2001, then rose to about US$1.10 in July 2011 during the mining boom.[^audswing] The 2008 fall was faster: from about US$0.94 to US$0.67 in three months, so an export contract or an overseas holiday can lose almost a third of its value in a season.
 
-A strong currency squeezes manufacturing. During the mining boom the high Australian dollar hurt Australian manufacturing, a case of what economists call Dutch disease.[^dutch]
+A strong currency squeezes manufacturing. During the mining boom the high Australian dollar weighed on manufacturing, though mining's own demand for inputs softened the blow. Economists call the risk Dutch disease.[^dutch]
 
 The compromise is occasional intervention against disorderly moves. Japan sold dollars worth ¥9.19 trillion in September and October 2022 and ¥15.32 trillion in 2024, then ¥11.73 trillion more from 28 April to 27 May 2026.[^mof] The RBA bought Australian dollars in late 2008, when the market was dysfunctional.[^rbaintervene]
 
@@ -109,7 +109,7 @@ Line the countries up and the pattern is plain. Each group gives up the corner i
 | Large developing economies wary of hot money | China, India | Open capital | Trapped savers, dearer capital and money that finds a way out |
 | Emerging markets with crisis memories that still need foreign money | Indonesia | A bit of each: the middle | Reserves, and the occasional rate rise made to protect the rupiah |
 
-So why do countries care about their exchange rate? Because the exchange rate, interest rates and capital flows are tied together, and a country that holds two has to let the third go: Hong Kong pays with its rates, Australia with its currency and China with its open capital, and Indonesia pays a little of each to keep all three half-open.
+So why do countries care about their exchange rate? Because it sets import prices, export competitiveness and the rates borrowers pay. And why can't they have all three goals? Because the exchange rate, interest rates and capital flows are tied together, and a country that holds two has to let the third go: Hong Kong pays with its rates, Australia with its currency and China with its open capital, and Indonesia pays a little of each to keep all three half-open.
 
 ## Sources
 
@@ -122,7 +122,7 @@ So why do countries care about their exchange rate? Because the exchange rate, i
 [^mas]: Monetary Authority of Singapore, [The BBC framework](https://www.mas.gov.sg/who-we-are/mas-gallery/explore-our-gallery/zone-b/sustained-non-inflationary-economic-growth/the-bbc-framework) and [monetary policy questions and answers](https://www.mas.gov.sg/monetary-policy/singapores-monetary-policy-framework/faqs/section-2); BIS, [BIS Papers 73](https://www.bis.org/publ/bppdf/bispap73v.pdf).
 [^food]: New Zealand Ministry of Foreign Affairs and Trade, [Saudi Arabia food security strategy](https://www.mfat.govt.nz/es/trade/mfat-market-reports/saudi-arabia-food-security-strategy-february-2024), February 2024: around 80% of food imported.
 [^sama]: Saudi Central Bank, [news release](https://www.sama.gov.sa/en-US/MediaCenter/News/Pages/news-860.aspx): repo rate 6.00% in July 2023.
-[^hk1997]: Hong Kong Monetary Authority, [Annual Report 1997, chapter 5](https://www.hkma.gov.hk/eng/publications-and-research/annual-report/1997/ch05.shtml) (the 23 October 1997 interbank spike); Hong Kong government, [news.gov.hk](https://www.news.gov.hk/isd/ebulletin/en/category/businessandfinance/040823/html/040823en03004.htm); South China Morning Post, [Hong Kong's property market](https://www.scmp.com/business/article/3181625/hong-kongs-property-market-hk10-million-no-longer-buys-what-it-did-1997) (prices down more than 60% from 1997 to 2003; 68 months of deflation, November 1998 to July 2004).
+[^hk1997]: Hong Kong Monetary Authority, [Annual Report 1997, chapter 5](https://www.hkma.gov.hk/eng/publications-and-research/annual-report/1997/ch05.shtml) (the 23 October 1997 interbank spike); Hong Kong government, [news.gov.hk](https://www.news.gov.hk/isd/ebulletin/en/category/businessandfinance/040823/html/040823en03004.htm); South China Morning Post, [Hong Kong's property market](https://www.scmp.com/business/article/3181625/hong-kongs-property-market-hk10-million-no-longer-buys-what-it-did-1997) (prices down more than 60% from 1997 to 2003; deflation from November 1998 to July 2004).
 [^lrs]: Reserve Bank of India, [Liberalised Remittance Scheme questions and answers](https://www.rbi.org.in/SCRIPTS/FAQView.aspx?Id=115): US$250,000 per person per financial year.
 [^dhe]: Government of Indonesia, [Peraturan Pemerintah 2 of 2026](https://jdih.kemenkeu.go.id/api/download/f5aafc3a-ac87-4ac4-ab90-2a64fbb09829/2026pp002.pdf), Ministry of Finance, [press release on the new export-proceeds rule](https://fiskal.kemenkeu.go.id/files/siaran-pers/file/1780227346_sp38_-_pemerintah_berlakukan_aturan_baru_dhe_sda.pdf); and [Peraturan Pemerintah 21 of 2026](https://jdih.kemenkeu.go.id/api/download/5cd7d9aa-857c-4daf-be81-6d20389fe36b/2026pp021.pdf).
 [^reserves]: Investing.com, [China December foreign-exchange reserves](https://m.investing.com/news/economic-indicators/china-december-fx-reserves-rise-to-314-trillion-highest-since-sept-2016-central-bank-1071734), and China Global Television Network, [China's foreign exchange reserves](https://news.cgtn.com/news/774d544d32677a6333566d54/index.html): about US$3.99 trillion in June 2014 and about US$3 trillion in January 2017.

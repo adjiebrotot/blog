@@ -1,0 +1,7 @@
+---
+layout: null
+permalink: /id/trilema-moneter/index.md
+md_of: /id/trilema-moneter/
+sitemap: false
+---
+{% include post-markdown.txt url=page.md_of %}
