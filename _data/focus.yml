@@ -23,6 +23,7 @@ gsl-ill-podium-en.webp:           { box: [3, 22, 78, 100], size: [1200, 896] }  
 gsl-ill-podium-id.webp:           { box: [3, 22, 78, 100], size: [1200, 896] }     # the speech bubble, the speaker and his pointing hand
 kad-ill-laptop-invest.webp:       { box: [27, 15, 88, 100], size: [1200, 896] }      # the woman and her laptop chart
 kad-ill-warung-struk.webp:        { box: [46, 13, 92, 100], size: [1200, 896] }      # the man, his receipt and his plate
+mtr-ill-classroom-trilemma.webp:  { box: [16, 15, 88, 80], size: [1456, 1087] }   # the two people pointing at the triangle with its three icons
 pns-ill-pns-vs-swasta.webp:       { box: [52, 18, 82, 97], size: [1200, 896] }       # the private-sector worker
 pns-ill-superannuation.webp:      { box: [36, 22, 84, 96], size: [1200, 896] }       # the Australian with the coin jar
 psg-ill-jalan-jalan.webp:         { box: [40, 12, 93, 90], size: [1200, 896] }       # the woman packing her suitcase
