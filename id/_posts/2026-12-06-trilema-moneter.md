@@ -12,7 +12,7 @@ keywords: [trilema moneter, impossible trinity, nilai tukar, kurs rupiah, kurs d
 bmc_message: "Kurs boleh dipatok, tetapi kopi dari kamu boleh mengalir bebas ke saya!"
 ---
 
-**Singkatnya:** Satu negara hanya bisa mendapatkan dua dari tiga hal: suku bunga sendiri, arus modal bebas, dan kurs yang stabil. Kurs dipatok, kontrol modal, dan kurs *free-floating* adalah tiga pilihan yang mungkin, dan masing-masing ada harganya. Indonesia memilih jalan tengah, yang dibayar dengan cadangan devisa yang besar dan sesekali kenaikan suku bunga untuk menjaga rupiah.
+**Singkatnya:** Satu negara hanya bisa mendapatkan dua dari tiga hal: suku bunga sendiri, arus modal bebas, dan kurs yang stabil. Kurs dipatok (Hong Kong), kontrol modal (China), dan kurs *free-floating* (Australia) adalah tiga pilihan yang mungkin, dan masing-masing ada harganya. Indonesia memilih jalan tengah, yang dibayar dengan cadangan devisa yang besar dan sesekali kenaikan suku bunga untuk menjaga rupiah.
 {: .tldr}
 
 * TOC
