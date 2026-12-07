@@ -25,6 +25,11 @@
       one in-feed tile across its empty cells, and on the landing page the
       shorter language column gets the multiplex unit (or one tile). Settings:
       `adsense` in _config.yml.
+  10. A procedural figure with views (the procedural-illustration skill,
+      Figure(views=...)): a row of group buttons and, per group, a row of
+      view buttons above the drawing. Only the picked view's marks and labels
+      show; the switcher stays hidden without JavaScript, which leaves the
+      first view, as drawn in the HTML.
    UI words come from _data/i18n.yml through data-* on <body>. */
 (function () {
   var root = document.documentElement;
@@ -47,6 +52,41 @@
     l.rel = 'stylesheet'; l.href = href; l.crossOrigin = 'anonymous';
     document.head.appendChild(l);
   }
+
+  /* ── Procedural figures with views: show the picked view only ── */
+  Array.prototype.forEach.call(document.querySelectorAll('figure.pi [data-pi-views]'), function (box) {
+    var fig = box.closest('figure');
+    var groups = box.querySelectorAll('.pi-seg button');
+    var rows = box.querySelectorAll('.pi-chips');
+    function press(list, on) {
+      Array.prototype.forEach.call(list, function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); });
+    }
+    function show(key) {
+      Array.prototype.forEach.call(fig.querySelectorAll('.pi-art [data-v]'), function (g) {
+        g.classList.toggle('pi-off', g.getAttribute('data-v') !== key);
+      });
+    }
+    Array.prototype.forEach.call(groups, function (b) {
+      b.addEventListener('click', function () {
+        press(groups, b);
+        var row;
+        Array.prototype.forEach.call(rows, function (r) {
+          r.hidden = r.getAttribute('data-pi-g') !== b.getAttribute('data-pi-g');
+          if (!r.hidden) row = r;
+        });
+        var pick = row.querySelector('[aria-pressed="true"]') || row.querySelector('button');
+        press(row.querySelectorAll('button'), pick);
+        show(pick.getAttribute('data-pi-v'));
+      });
+    });
+    Array.prototype.forEach.call(rows, function (r) {
+      var chips = r.querySelectorAll('button');
+      Array.prototype.forEach.call(chips, function (b) {
+        b.addEventListener('click', function () { press(chips, b); show(b.getAttribute('data-pi-v')); });
+      });
+    });
+    box.hidden = false;
+  });
 
   function syncEmbeds() {
     var want = theme();

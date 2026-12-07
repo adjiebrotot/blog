@@ -91,6 +91,12 @@ class Canvas:
         self._uid = 0
         self.idp = f'{layout}-'   # Figure sets a page-unique prefix; ids must never repeat on a page
         self.pad = pad
+        # views: a figure with a view switcher (Figure(views=...)) draws each view's marks and
+        # labels inside `with c.view(key):`; only the shown view's elements are visible, and the
+        # checks compare a text only with the texts of its own view and the shared ones
+        self.default_view = None
+        self.cur_view = None
+        self.mark_views = {}   # index in self.marks -> view key
 
     # ── bookkeeping ────────────────────────────────────────────────────
     def uid(self, p='u'):
@@ -118,6 +124,22 @@ class Canvas:
         self.add(f'<g{a}>')
         yield
         self.add('</g>')
+
+    @contextmanager
+    def view(self, key):
+        """Draw the elements of one view of a switchable figure (Figure(views=...)). The group is
+        hidden unless it is the figure's default view; the page's script shows the one picked."""
+        off = '' if key == self.default_view else ' pi-off'
+        self.add(f'<g class="pi-v{off}" data-v="{esc(key)}">')
+        prev, self.cur_view, start = self.cur_view, key, len(self.marks)
+        yield
+        for i in range(start, len(self.marks)):
+            self.mark_views[i] = key
+        self.cur_view = prev
+        self.add('</g>')
+
+    def _same_view(self, v):
+        return v is None or self.cur_view is None or v == self.cur_view
 
     @staticmethod
     def style(fill=None, stroke=None, sw=None, dash=None, op=None, extra=''):
@@ -273,16 +295,17 @@ class Canvas:
             box = (min(p[0] for p in rp), min(p[1] for p in rp), max(p[0] for p in rp), max(p[1] for p in rp))
         self._extent(*box)
         if check:
-            self.texts.append({'box': box, 'text': s, 'size': size, 'kind': kind, 'weight': weight})
+            self.texts.append({'box': box, 'text': s, 'size': size, 'kind': kind, 'weight': weight,
+                               'view': self.cur_view})
         return box
 
     def hits(self, box, pad=3, marks=True, segs=True):
         """Does a box (inflated by pad) touch any text, mark or data line already drawn?"""
         b = (box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad)
         ov = lambda q: min(b[2], q[2]) > max(b[0], q[0]) and min(b[3], q[3]) > max(b[1], q[1])
-        if any(ov(t['box']) for t in self.texts):
+        if any(ov(t['box']) for t in self.texts if self._same_view(t.get('view'))):
             return True
-        if marks and any(ov(m) for m in self.marks):
+        if marks and any(ov(m) for i, m in enumerate(self.marks) if self._same_view(self.mark_views.get(i))):
             return True
         if segs:
             for (x1, y1), (x2, y2) in self.segs:
@@ -305,7 +328,7 @@ class Canvas:
             cx += w
         box = (x0, min(b[1] for b in boxes), x0 + total, max(b[3] for b in boxes))
         self.texts.append({'box': box, 'text': ''.join(p[0] for p in parts), 'size': size, 'kind': kind,
-                           'weight': 400})
+                           'weight': 400, 'view': self.cur_view})
         return box
 
     # ── pictures ───────────────────────────────────────────────────────

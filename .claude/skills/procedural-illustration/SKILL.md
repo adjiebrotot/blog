@@ -51,6 +51,9 @@ Read the one that fits before writing a spec. Each has its components, recipes a
 A figure may stack several components (`fig.add` twice), or draw freely on the canvas
 (`@fig.draw`) with the primitives in `references/api.md` (text, bars, icons, flags, arrows,
 pointer lines, brackets, text boxes with round, square or cut corners).
+A drawing with too many labelled points for one view gets a view switcher
+(`Figure(views=...)`, `with c.view(key):`): buttons show one group at a time over the shared
+parts (`references/api.md`, "Views").
 
 ## The rules (non-negotiable)
 
