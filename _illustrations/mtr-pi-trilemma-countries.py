@@ -173,6 +173,9 @@ VIEWS = [{'key': g['key'], 'label': g['label'],
           'items': [(f'{g["key"]}:{k}', lab, len(members(g, k))) for k, lab in g['items']]} for g in GROUPS]
 
 ZONE_ROLE = {'K': 'gold', 'S': 'a', 'R': 'teal'}
+# the three weights in hover text, in words (R, K, S appear only as table headings, explained there)
+TIP_W = {'en': ('own rates', 'open capital', 'stable rate'),
+         'id': ('suku bunga sendiri', 'arus modal', 'kurs stabil')}
 ZONE_TEXT = {
     'K': {'en': 'Capital-controls zone: gives up open capital', 'id': 'Kontrol modal: melepas arus modal bebas'},
     'S': {'en': 'Free-float zone: gives up a stable currency', 'id': 'Free-floating: melepas kurs yang stabil'},
@@ -306,7 +309,8 @@ class Countries(Component):
                         story = any(e[0] == 'IDN' for e in es)
                         r = (5 + 1.4 * (math.sqrt(len(es)) - 1)) * (0.85 if nar else 1)
                         nm = ', '.join(e[3 if nar else 1] if lang == 'en' else e[4 if nar else 2] for e in es)
-                        tip = f'{nm}: R {number(w[0], 2, lang)}, K {number(w[1], 2, lang)}, S {number(w[2], 2, lang)}'
+                        tw = TIP_W[lang]
+                        tip = f'{nm}: ' + ', '.join(f'{tw[i]} {number(w[i], 2, lang)}' for i in range(3))
                         if story:
                             c.circle(x, y, r + 1.5, fill='hl', stroke='ink', sw=2, tip=tip)
                         else:
@@ -413,9 +417,10 @@ class Countries(Component):
 
     def table(self, lang):
         head = (['Economy', 'Region', 'Income group', 'Political regime', 'Groups', 'IMF de facto class',
-                 'Chinn-Ito', 'R', 'K', 'S'] if lang == 'en' else
-                ['Negara', 'Kawasan', 'Kelompok pendapatan', 'Rezim politik', 'Keanggotaan', 'Rezim kurs IMF',
-                 'Chinn-Ito', 'R', 'K', 'S'])
+                 'Chinn-Ito', 'R (own rates)', 'K (open capital)', 'S (stable rate)'] if lang == 'en' else
+                ['Negara', 'Kawasan', 'Kelompok pendapatan', 'Rezim politik', 'Keanggotaan',
+                 'Klasifikasi kurs IMF (de facto)', 'Chinn-Ito', 'R (suku bunga sendiri)', 'K (arus modal bebas)',
+                 'S (kurs stabil)'])
         lab = {g['key']: {k: tr(l, lang) for k, l in g['items']} for g in GROUPS}
         rows = []
         for e in sorted(ECON, key=lambda e: e[1] if lang == 'en' else e[2]):
@@ -448,7 +453,7 @@ FIG = Figure(
                'Indonesia shares a point with Malaysia, Thailand and Colombia near the middle.',
          'id': 'Diagram segitiga trilema moneter untuk 80 negara, dengan tombol untuk menampilkan satu kelompok negara '
                'menurut kawasan, kelompok pendapatan, rezim politik atau keanggotaan. Negara berpendapatan tinggi dan '
-               'demokrasi penuh berkumpul di sisi arus modal bebas, baik yang kursnya free-floating (Amerika Serikat, '
+               'negara berdemokrasi penuh berkumpul di sisi arus modal bebas, baik yang kursnya free-floating (Amerika Serikat, '
                'Jepang, Inggris) maupun yang kursnya dipatok (zona euro, Denmark, Hong Kong). Sebagian besar negara '
                'otoriter dan berpendapatan rendah berada di sisi arus modal yang dibatasi, dengan kurs dipatok atau '
                'dikelola (negara pengguna franc CFA Afrika Tengah, Iran, Venezuela). Indonesia berada di titik yang sama '
