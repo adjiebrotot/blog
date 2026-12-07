@@ -290,3 +290,13 @@ globalised Indonesian, not just a casual one, so a widely known English term sta
 | Waktu lulus kuliah, target gaji saya cuma dua digit (lebih dari Rp10 juta sebulan). Sekarang gaji saya di Australia lebih dari A$100.000 setahun, atau lebih dari Rp100 juta sebulan, tetapi rasanya tetap belum cukup ... | Waktu lulus kuliah, target gaji saya cuma dua digit. Sekarang *six figures* di Australia (istilah untuk gaji di atas A$100.000 setahun), tetapi rasanya masih ingin lebih karena gaya hidup ikut naik setiap kali penghasilan naik (*lifestyle inflation*). | "Too rude and arrogant, and not what I meant to say." An exact figure (and a rupiah conversion) for his own pay sounds like bragging; the band term (*dua digit*, *six figures*) carries the story. The term's definition in brackets is fine. "Rasanya masih ingin lebih" (I still want more) is the point, not "belum cukup" (not enough). |
 | trem | tram | "Already a common, well-known Indonesian word." Indonesians say *tram* (no italics); *trem* reads as dated dictionary Indonesian. |
 | Itu hitungan untung lawan risiko yang sama, kali ini untuk saksinya. | Itu hitungan untung-risiko yang sama, kali ini lebih menguntungkan untuk diam bagi saksi. | "Seems like a direct English translation." The English ellipsis "this time for the witness" leaves the reader to rebuild the meaning; Indonesian says the outcome in full: who gains, from what. |
+
+## Trilema moneter (7 December 2026)
+
+Adjie, after delivery: three terms that "seem the direct English translation, which is wrong".
+
+| Before | After | Why |
+| --- | --- | --- |
+| bunga di negara jangkar | bunga di *anchor country* (negara yang mata uangnya dijadikan patokan) | A dictionary rendering of "anchor country" nobody uses; keep the English term, glossed once. |
+| pasar keuangan yang dalam; pasar lebih dalam; pasar keuangan kita lebih dangkal | pasar keuangan yang likuid; pasar lebih likuid; pasar keuangan kita kurang likuid | "Deep market" is an English metaphor; Indonesians say *likuid*. |
+| kurs *floating* bebas | kurs *free-floating* | "A hybrid, weird." Half-translating an English term makes a word nobody says; keep the whole term. |

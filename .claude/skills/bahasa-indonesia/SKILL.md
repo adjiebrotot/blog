@@ -448,7 +448,9 @@ Finance and research terms Adjie keeps in English (November 2026): *hedging*, gl
 as *hedging* (lindung nilai) and bare after that; *peer review* (never *telaah sejawat* or
 *bertelaah sejawat*, which nobody says); *capital flight* (pelarian modal ke luar negeri);
 *moat* (keunggulan yang sulit ditiru pesaing); *mining boom*; *contractionary monetary
-policy*; *market depth*; *reserve currency*. Names of international organisations are never
+policy*; *market depth*; *reserve currency*; *anchor country* (not *negara jangkar*); *free-floating* (not
+the hybrid *floating bebas*). A deep or shallow market is *pasar yang likuid* or *kurang likuid*, not
+*pasar yang dalam* or *dangkal* (December 2026). Names of international organisations are never
 translated: International Monetary Fund (IMF), not *Dana Moneter Internasional*. A worked
 example opens with "Contohnya, ...", not "Dalam contoh hipotetis". Write *diminimalkan*, not *diminimalisir*.
 

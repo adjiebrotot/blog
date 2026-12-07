@@ -62,6 +62,10 @@ CALQUES = [
     # Adjie, 1 Dec 2026 (corruption post).
     (r"\b(untung|keuntungan) lawan (risiko|rugi)\b", "awkward 'gain against risk' calque: 'hitungan untung-risiko', 'untung-rugi'"),
     (r"\btrem\b", "Indonesians say 'tram' (roman, no italics), alt text included"),
+    # Adjie, 7 Dec 2026 (monetary trilemma post): direct English translations.
+    (r"\bnegara jangkar\b", "keep the English term: '*anchor country*' (glossed once)"),
+    (r"\bpasar (keuangan |modal )?(yang )?(lebih |sangat )?(dalam|dangkal)\b(?! negeri)", "'deep/shallow market' calque: 'pasar yang likuid', 'kurang likuid'"),
+    (r"\*?floating\*? bebas\b", "hybrid term: '*free-floating*'"),
 ]
 
 # Right words in an English arrangement (SKILL.md, "Phrases rebuilt from English words").

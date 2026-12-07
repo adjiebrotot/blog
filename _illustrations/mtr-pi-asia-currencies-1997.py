@@ -43,28 +43,17 @@ def idxp(col):
     return idx(col) + [None]
 
 
-class NotedLine(Line):
-    """Line with a note list under the plot: the three floats fall within seven weeks, so they
-    share one shaded band and are listed, dated, below the drawing."""
-
-    def __init__(self, *a, notes=(), **k):
-        super().__init__(*a, **k)
-        self.notes = notes
+class DatedLine(Line):
+    """Line whose data table shows month and year on every row (the axis ticks show years only)."""
 
     def table(self, lang):
         head, rows = super().table(lang)
         return head, [[x_full(self.x[i], lang)] + r[1:] for i, r in enumerate(rows[:-1])]
 
-    def draw(self, c, lang, y0):
-        end = super().draw(c, lang, y0)
-        y = end + 10
-        size = 13 if c.layout == 'w' else 12.5
-        for k, text in enumerate(self.notes):
-            # a thin swatch for the narrow float band, a wide one for the peg span
-            c.rect(5 if k < 3 else 0, y + 3, 4 if k < 3 else 14, size, fill='base-soft', mark=False)
-            box = c.text(22, y, tr(text, lang), size, 400, 'ink', 'start', 'top', max_w=c.W - 22, kind='note')
-            y = max(box[3] if isinstance(box, (tuple, list)) else y + size * 1.3, y + size * 1.3) + 5
-        return y
+
+def day(y, m, d):
+    """A calendar date on the month axis (each month starts at 1995 + i / 12)."""
+    return y + (m - 1) / 12 + (d - 1) / 31 / 12
 
 
 FIG = Figure(
@@ -79,31 +68,31 @@ FIG = Figure(
     langs=('en', 'id'),
     review={
         'type': 'Line chart: four monthly series on one index; the timing of the floats and the size of the fall against the dollar are the point.',
-        'audience': 'General readers: "index, January 1997 = 100" and "higher means a weaker currency" are in the subtitle; the notes name each event in plain words.',
+        'audience': 'General readers: "index, January 1997 = 100" and "higher means a weaker currency" are in the subtitle; each marker and the shaded peg are labelled in plain words on the plot.',
         'transparency': 'Full monthly series from January 1995 to December 2006 for all four currencies, one base month (January 1997, before any float); nothing cropped. The y axis starts at zero.',
-        'standalone': 'Title, subtitle, direct line-end labels, the dated notes and the source tell the whole story without the post.',
-        'outliers': 'The rupiah peak (July 1998, about 586) is annotated; the three float dates and the Malaysian peg span are marked.',
+        'standalone': 'Title, subtitle, direct line-end labels, the labelled markers and peg span, and the source tell the whole story without the post.',
+        'outliers': 'The rupiah peak (July 1998, about 586) is annotated; the three float dates are dashed markers labelled beside them, and the Malaysian peg span is shaded and labelled inside.',
         'source': 'BIS bilateral exchange rates (WS_XRU), monthly averages, national currency per US dollar.',
     },
 )
-FIG.add(NotedLine(
+FIG.add(DatedLine(
     XA,
-    [{'name': {'en': 'Baht', 'id': 'Baht'}, 'values': idxp('THB'), 'role': 'base', 'markers': None},
-     {'name': {'en': 'Peso', 'id': 'Peso'}, 'values': idxp('PHP'), 'role': 'base', 'markers': None, 'dash': '5 4'},
+    [{'name': {'en': 'Baht', 'id': 'Baht'}, 'values': idxp('THB'), 'role': 'base', 'markers': 'end'},
+     {'name': {'en': 'Peso', 'id': 'Peso'}, 'values': idxp('PHP'), 'role': 'teal', 'markers': 'end', 'dash': '5 4'},
      {'name': {'en': 'Ringgit', 'id': 'Ringgit'}, 'values': idxp('MYR'), 'role': 'a', 'markers': 'end'},
      {'name': {'en': 'Rupiah', 'id': 'Rupiah'}, 'values': idxp('IDR'), 'role': 'hl', 'markers': 'end'}],
     x_fmt=x_fmt,
-    y={'domain': [0, 650], 'zero': True, 'fmt': {'dp': 0}, 'step': 100},
+    y={'domain': [0, 800], 'zero': True, 'fmt': {'dp': 0}, 'step': 100},
     ref=[{'value': 100}],
-    bands=[{'from': xi('1997-07'), 'to': xi('1997-09')},
-           {'from': xi('1998-09'), 'to': xi('2005-07')}],
+    events=[{'x': day(1997, 7, 2), 'label': {'en': 'Baht floated, 2 Jul 1997', 'id': 'Baht dilepas, 2 Jul 1997'}},
+            {'x': day(1997, 7, 11), 'label': {'en': 'Peso band widened, 11 Jul 1997',
+                                              'id': 'Pita peso dilebarkan, 11 Jul 1997'}},
+            {'x': day(1997, 8, 14), 'label': {'en': 'Rupiah floated, 14 Aug 1997', 'id': 'Rupiah dilepas, 14 Agu 1997'}}],
+    bands=[{'from': xi('1998-09'), 'to': xi('2005-07'), 'label_at': 'bottom',
+            'label': {'en': 'Ringgit pegged at 3.80 per US dollar',
+                      'id': 'Ringgit dipatok di 3,80 per dolar AS'}}],
     annotate=[{'x': xi('1998-07'), 'series': 3,
-               'text': {'en': 'Rupiah, Jul 1998: about 586 (13,876 per US$)', 'id': 'Rupiah, Jul 1998: sekitar 586 (13.876 per dolar AS)'},
-               'prefs': ('right', 'above-right', 'below-right')}],
-    notes=[{'en': 'Baht floated, 2 Jul 1997', 'id': 'Baht dilepas, 2 Jul 1997'},
-           {'en': 'Peso band widened, 11 Jul 1997', 'id': 'Pita peso dilebarkan, 11 Jul 1997'},
-           {'en': 'Rupiah floated, 14 Aug 1997', 'id': 'Rupiah dilepas, 14 Agu 1997'},
-           {'en': 'Ringgit pegged at 3.80 with capital controls, Sep 1998 to Jul 2005',
-            'id': 'Ringgit dipatok di 3,80 dan capital control, Sep 1998 sampai Jul 2005'}],
-    height=340,
+               'text': {'en': 'Jul 1998: about 586 (13,876 per US$)', 'id': 'Jul 1998: sekitar 586 (13.876 per dolar AS)'},
+               'prefs': ('right', 'below-right', 'above-right')}],
+    height=380,
 ))

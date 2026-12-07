@@ -50,7 +50,7 @@ UNITS = {
 # Everyday terms the readers of each language already know: a tooltip on them is clutter.
 # Add a term here when it appears often and every reader knows it (CLAUDE.md, "Abbreviations").
 EVERYDAY_ANY = {"UN", "EU", "ASEAN", "COVID", "CNN", "CNBC", "BBC", "FAQ", "CEO", "NATO",
-                "ATM", "SMS", "GPS", "USB", "DIY", "VIP", "HR", "IT"}
+                "ATM", "SMS", "GPS", "USB", "DIY", "VIP", "HR", "IT", "Fed"}
 EVERYDAY = {
     "id": EVERYDAY_ANY | {
         "DPR", "MPR", "UU", "PNS", "ASN", "HP", "S1", "S2", "S3", "SD", "SMP", "SMA", "SMK",

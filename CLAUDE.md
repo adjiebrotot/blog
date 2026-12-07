@@ -127,7 +127,7 @@ source list alike, even when the post already spells the term out once in the se
      prefixes such as CNY, RMB, NOK, VND, CN (in CN¥).
   2. **Everyday terms** that have become ordinary words for the post's readers: in
      Indonesian HP, UU, PNS, DPR, S2, BUMN, KPR, BPS, PDB, BPJS, MRT, IKN; in English PM,
-     MP, GDP, EU, UN, NGO; in both ASEAN, COVID, CNN, CNBC, FAQ. The readers decide, so
+     MP, GDP, EU, UN, NGO; in both ASEAN, COVID, CNN, CNBC, FAQ, and the Fed in finance posts. The readers decide, so
      the same term can be everyday in one language and not in the other (DPR is everyday
      in an Indonesian post, foreign in an English one). The rule of thumb: (1) count how
      often the term appears in the post (the checker flags more than 3 as REVIEW);
