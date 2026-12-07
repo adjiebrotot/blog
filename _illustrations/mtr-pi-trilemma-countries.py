@@ -431,8 +431,8 @@ class Countries(Component):
 
 FIG = Figure(
     'mtr-pi-trilemma-countries',
-    title={'en': 'The richer and more democratic the economy, the more open its capital flows',
-           'id': 'Makin kaya dan demokratis sebuah negara, makin terbuka arus modalnya'},
+    title={'en': 'Rich democracies keep capital open; authoritarian economies mostly restrict it',
+           'id': 'Negara kaya yang demokratis membuka arus modal, negara otoriter umumnya membatasinya'},
     subtitle={'en': '80 economies placed by one formula from IMF and Chinn-Ito data',
               'id': 'Posisi 80 negara dihitung dengan satu rumus dari data IMF dan Chinn-Ito'},
     source='refs',
@@ -443,14 +443,14 @@ FIG = Figure(
     alt={'en': 'Triangle diagram of the monetary trilemma for 80 economies, with buttons that show one group at a time '
                'by region, income group, political regime or membership. High-income economies and full democracies sit '
                'along the open-capital side, either floating (the United States, Japan, the United Kingdom) or pegged '
-               '(the euro area, Denmark, Hong Kong). Low-income and authoritarian economies mostly sit on the '
+               '(the euro area, Denmark, Hong Kong). Authoritarian and low-income economies mostly sit on the '
                'closed-capital side, pegged or managed (the Central African CFA franc countries, Iran, Venezuela). '
                'Indonesia shares a point with Malaysia, Thailand and Colombia near the middle.',
          'id': 'Diagram segitiga trilema moneter untuk 80 negara, dengan tombol untuk menampilkan satu kelompok negara '
                'menurut kawasan, kelompok pendapatan, rezim politik atau keanggotaan. Negara berpendapatan tinggi dan '
                'demokrasi penuh berkumpul di sisi arus modal bebas, baik yang kursnya free-floating (Amerika Serikat, '
                'Jepang, Inggris) maupun yang kursnya dipatok (zona euro, Denmark, Hong Kong). Sebagian besar negara '
-               'berpendapatan rendah dan otoriter berada di sisi arus modal yang dibatasi, dengan kurs dipatok atau '
+               'otoriter dan berpendapatan rendah berada di sisi arus modal yang dibatasi, dengan kurs dipatok atau '
                'dikelola (negara pengguna franc CFA Afrika Tengah, Iran, Venezuela). Indonesia berada di titik yang sama '
                'dengan Malaysia, Thailand dan Kolombia, dekat ke tengah.'},
     kind='diagram',
