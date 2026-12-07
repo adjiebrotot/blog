@@ -22,7 +22,7 @@ ECON = [
 ZONE_ROLE = {'K': 'gold', 'S': 'a', 'R': 'teal'}
 ZONE_TEXT = {
     'K': {'en': 'Capital-controls zone: gives up open capital', 'id': 'Kontrol modal: melepas arus modal bebas'},
-    'S': {'en': 'Free-float zone: gives up a stable currency', 'id': 'Floating bebas: melepas kurs yang stabil'},
+    'S': {'en': 'Free-float zone: gives up a stable currency', 'id': 'Free-floating: melepas kurs yang stabil'},
     'R': {'en': 'Peg zone: gives up own interest rates', 'id': 'Kurs dipatok: melepas suku bunga sendiri'},
 }
 MIDDLE = {'en': 'middle ground', 'id': 'jalan tengah'}
@@ -155,7 +155,7 @@ class Trilemma(Component):
                 if lang == 'en' else
                 ['Negara', 'Suku bunga sendiri (R)', 'Arus modal bebas (K)', 'Kurs stabil (S)', 'Zona'])
         zn = {'en': {'K': 'Capital controls', 'S': 'Free float', 'R': 'Peg'},
-              'id': {'K': 'Kontrol modal', 'S': 'Floating bebas', 'R': 'Kurs dipatok'}}[lang]
+              'id': {'K': 'Kontrol modal', 'S': 'Free-floating', 'R': 'Kurs dipatok'}}[lang]
         rows = []
         for key, en, idn, sen, sid, flag, (r, k, s) in ECON:
             f = (lambda v: number(v, 2, lang))
@@ -178,7 +178,7 @@ FIG = Figure(
               'id': 'Makin dekat ke sebuah sudut, makin besar porsi tujuan itu; posisi berupa perkiraan'},
     source='refs',
     alt={'en': 'Triangle diagram of the monetary trilemma with corners for own interest rates, a stable exchange rate and open capital flows. Ten economies are placed by estimate: the United States, Japan and Australia sit on the free-float side; China and India on the capital-controls side; Singapore, Denmark, Saudi Arabia and Hong Kong on the peg side. Indonesia sits near the middle, trying to keep a bit of all three.',
-         'id': 'Diagram segitiga trilema moneter dengan sudut suku bunga sendiri, kurs stabil, dan arus modal bebas. Sepuluh negara diletakkan berdasarkan perkiraan: Amerika Serikat, Jepang, dan Australia di sisi floating bebas; China dan India di sisi kontrol modal; Singapura, Denmark, Arab Saudi, dan Hong Kong di sisi kurs dipatok. Indonesia berada dekat tengah, mencoba mempertahankan sedikit dari ketiganya.'},
+         'id': 'Diagram segitiga trilema moneter dengan sudut suku bunga sendiri, kurs stabil, dan arus modal bebas. Sepuluh negara diletakkan berdasarkan perkiraan: Amerika Serikat, Jepang, dan Australia di sisi free-floating; China dan India di sisi kontrol modal; Singapura, Denmark, Arab Saudi, dan Hong Kong di sisi kurs dipatok. Indonesia berada dekat tengah, mencoba mempertahankan sedikit dari ketiganya.'},
     kind='diagram',
     review={
         'type': 'A ternary (barycentric) triangle: three goals that trade off against each other, each economy a point whose distance to a corner is its weight on that goal. No chart component fits three weights summing to 1, so it is drawn on the canvas.',

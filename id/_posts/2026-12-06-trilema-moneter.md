@@ -12,7 +12,7 @@ keywords: [trilema moneter, impossible trinity, nilai tukar, kurs rupiah, kurs d
 bmc_message: "Kurs boleh dipatok, tetapi kopi dari kamu boleh mengalir bebas ke saya!"
 ---
 
-**Singkatnya:** Satu negara hanya bisa mendapatkan dua dari tiga hal: suku bunga sendiri, arus modal bebas, dan kurs yang stabil. Kurs dipatok, kontrol modal, dan kurs *floating* bebas adalah tiga pilihan yang mungkin, dan masing-masing ada harganya. Indonesia memilih jalan tengah, yang dibayar dengan cadangan devisa yang besar dan sesekali kenaikan suku bunga untuk menjaga rupiah.
+**Singkatnya:** Satu negara hanya bisa mendapatkan dua dari tiga hal: suku bunga sendiri, arus modal bebas, dan kurs yang stabil. Kurs dipatok, kontrol modal, dan kurs *free-floating* adalah tiga pilihan yang mungkin, dan masing-masing ada harganya. Indonesia memilih jalan tengah, yang dibayar dengan cadangan devisa yang besar dan sesekali kenaikan suku bunga untuk menjaga rupiah.
 {: .tldr}
 
 * TOC
@@ -32,7 +32,7 @@ Sekarang bayangkan kamu membuka usaha kecil di Shenzhen. Mengurus izin, menyewa 
 
 Trilema moneter berbicara tentang tiga tujuan yang diinginkan setiap negara. Tujuan pertama adalah suku bunga yang ditentukan sendiri (kebijakan moneter mandiri), sehingga bank sentral bisa menurunkan bunga saat ekonomi lesu dan menaikkannya saat harga naik terlalu cepat; tujuan kedua adalah arus modal yang bebas keluar-masuk; tujuan ketiga adalah kurs yang stabil. Dari ketiganya, yang bisa dijalankan sekaligus hanya dua.
 
-Alasannya terletak pada ke mana uang mengalir. Ambil contoh negara yang mematok kurs dan membiarkan modal bebas keluar-masuk. Kalau bunga di dalam negeri lebih rendah daripada bunga di negara jangkar (negara yang mata uangnya dijadikan patokan), uang akan keluar mencari bunga yang lebih tinggi dan patokan itu tertekan. Satu-satunya cara menahannya dalam jangka panjang adalah menyamakan suku bunga dengan negara jangkar, jadi suku bunga sendiri yang hilang. Kalau negara itu ingin tetap punya suku bunga sendiri dan modalnya tetap bebas, kurslah yang harus bergerak mengikuti arus uang. Kalau ia ingin suku bunga sendiri sekaligus kurs yang stabil, arus modal harus dibatasi supaya uang tidak berpindah mengikuti selisih bunga.
+Alasannya terletak pada ke mana uang mengalir. Ambil contoh negara yang mematok kurs dan membiarkan modal bebas keluar-masuk. Kalau bunga di dalam negeri lebih rendah daripada bunga di *anchor country* (negara yang mata uangnya dijadikan patokan), uang akan keluar mencari bunga yang lebih tinggi dan patokan itu tertekan. Satu-satunya cara menahannya dalam jangka panjang adalah menyamakan suku bunga dengan *anchor country*, jadi suku bunga sendiri yang hilang. Kalau negara itu ingin tetap punya suku bunga sendiri dan modalnya tetap bebas, kurslah yang harus bergerak mengikuti arus uang. Kalau ia ingin suku bunga sendiri sekaligus kurs yang stabil, arus modal harus dibatasi supaya uang tidak berpindah mengikuti selisih bunga.
 
 Gagasan ini kini dikenal juga sebagai *impossible trinity*, dan model ekonomi terbuka di baliknya berasal dari Marcus Fleming (*IMF Staff Papers*, 1962) dan Robert Mundell (*Canadian Journal of Economics and Political Science*, November 1963).[^mundell]
 
@@ -52,7 +52,7 @@ Harga yang harus dibayar adalah suku bunga yang diputuskan bank sentral negara l
 
 Mempertahankan patokan saat krisis jauh lebih menyakitkan. Pada 23 Oktober 1997 spekulan menyerang dolar Hong Kong, dan suku bunga antarbank semalam (*Hong Kong Interbank Offered Rate*, <span markdown="0">HIBOR</span>) melonjak ke sekitar 280%. Harga properti kemudian turun lebih dari 60% dari puncak 1997 hingga titik terendahnya pada 2003, dan Hong Kong mengalami deflasi selama hampir enam tahun, dari akhir 1998 sampai 2004. Tanpa pilihan devaluasi, yang harus turun adalah upah dan harga.[^hibor]
 
-Singapura mengambil jalan kompromi. <span markdown="0">Monetary Authority of Singapore (MAS)</span> memakai kurs, bukan suku bunga, sebagai alat kebijakan utama. MAS mengelola S$NEER, indeks dolar Singapura terhadap keranjang mata uang mitra dagang utamanya, dengan kerangka *basket, band and crawl*: keranjang mata uang, pita yang tidak diumumkan, dan kemiringan pita yang bisa disesuaikan.[^mas] Dengan cara ini Singapura tidak terikat pada satu negara jangkar.
+Singapura mengambil jalan kompromi. <span markdown="0">Monetary Authority of Singapore (MAS)</span> memakai kurs, bukan suku bunga, sebagai alat kebijakan utama. MAS mengelola S$NEER, indeks dolar Singapura terhadap keranjang mata uang mitra dagang utamanya, dengan kerangka *basket, band and crawl*: keranjang mata uang, pita yang tidak diumumkan, dan kemiringan pita yang bisa disesuaikan.[^mas] Dengan cara ini Singapura tidak terikat pada satu *anchor country*.
 
 Bagi Indonesia, patokan ketat memang tidak cocok. Indonesia terlalu besar dan ekonominya terlalu beragam untuk mengikuti siklus suku bunga Amerika Serikat, dan kurs yang dijaga ketat sebelum 1997 berakhir pahit ketika rupiah akhirnya dilepas pada Agustus 1997. Berbeda dengan Singapura yang memakai kurs, Bank Indonesia (BI) memakai suku bunga (BI-Rate) sebagai alat utamanya, pilihan yang wajar bagi ekonomi sebesar Indonesia.
 
@@ -70,17 +70,17 @@ Birokrasi dan kebocoran menambah biaya kontrol modal ini. Banyak transaksi luar 
 
 Sebagai gantinya, China membuka keran secara terbatas. Langkah pertama adalah kawasan ekonomi khusus seperti Shenzhen (sejak 1980), dengan izin usaha yang lebih mudah dan pasar tenaga kerja yang besar, untuk menarik investasi langsung yang tetap dibutuhkan. Langkah kedua adalah Stock Connect (Shanghai sejak 2014, Shenzhen sejak 2016) dan Bond Connect (sejak 2017), jalur lewat Hong Kong yang memungkinkan modal asing membeli saham dan obligasi China dengan pengawasan.[^connect]
 
-Dibandingkan dengan China dan India, Indonesia jauh lebih terbuka: indeks keterbukaan modal Chinn-Ito Indonesia 0,42, sedangkan China dan India 0,16. Indonesia butuh modal asing, jadi membatasi arus modal sebesar itu bukan pilihan. Meski begitu, Indonesia punya alat yang lebih longgar, yaitu aturan DHE SDA (<span markdown="0">devisa hasil ekspor sumber daya alam</span>) yang menahan devisa hasil ekspor sumber daya alam di dalam negeri.[^dhe] Menurut saya, itu cara yang cerdik untuk membatasi arus modal tanpa menutup keterbukaan.
+Dibandingkan dengan China dan India, Indonesia jauh lebih terbuka: indeks keterbukaan modal Chinn-Ito Indonesia 0,42, sedangkan China dan India 0,16. Indonesia butuh modal asing, jadi membatasi arus modal sebesar itu bukan pilihan. Meski begitu, Indonesia punya alat yang lebih longgar, yaitu aturan <span markdown="0">DHE SDA</span> (devisa hasil ekspor sumber daya alam) yang mewajibkan eksportir menyimpan devisanya di dalam negeri.[^dhe] Menurut saya, itu cara yang cerdik untuk membatasi arus modal tanpa menutup keterbukaan.
 
-## Kurs *floating* bebas: Amerika Serikat, Jepang dan Australia
+## Kurs *free-floating*: Amerika Serikat, Jepang dan Australia
 
-Kelompok ini biasanya negara maju dengan pasar keuangan yang dalam dan lembaga yang dipercaya, sehingga mereka tidak takut membiarkan kursnya naik-turun. Dolar AS bahkan menjadi *reserve currency* (mata uang yang dipegang bank sentral di seluruh dunia sebagai cadangan).
+Kelompok ini biasanya negara maju dengan pasar keuangan yang likuid dan lembaga yang dipercaya, sehingga mereka tidak takut membiarkan kursnya naik-turun. Dolar AS bahkan menjadi *reserve currency* (mata uang yang dipegang bank sentral di seluruh dunia sebagai cadangan).
 
 Keuntungan pertamanya adalah kurs menjadi peredam guncangan (*shock absorber*, sebutan <span markdown="0">Reserve Bank of Australia (RBA)</span> sendiri). Saat krisis keuangan global, dolar Australia turun dari sekitar US$0,94 pada akhir Juli 2008 ke sekitar US$0,67 pada akhir Oktober 2008.[^aud-krisis] Barang ekspor otomatis lebih murah bagi pembeli luar negeri, sehingga penyesuaian tidak harus lewat PHK. Kurs yang melemah menjadi salah satu dari beberapa bantalan, bersama stimulus fiskal, perbankan yang sehat dan permintaan dari China, dan Australia melewati masa sulit itu tanpa resesi.
 
 Keuntungan keduanya adalah suku bunga bisa disesuaikan dengan kebutuhan ekonomi dalam negeri. The Fed dan RBA bisa menurunkan bunga saat resesi atau menaikkannya untuk melawan inflasi, terutama berdasarkan kondisi dalam negeri, dan bagi ekonomi sebesar Amerika Serikat kondisi dalam negeri jauh lebih penting daripada kurs.
 
-Keuntungan ketiganya adalah arus modal yang terbuka, yang membuat pendanaan lebih murah dan pasar lebih dalam. Dana pensiun Australia (*superannuation*) bisa berinvestasi ke seluruh dunia, sementara uang asing ikut mendanai KPR dan usaha lokal.
+Keuntungan ketiganya adalah arus modal yang terbuka, yang membuat pendanaan lebih murah dan pasar lebih likuid. Dana pensiun Australia (*superannuation*) bisa berinvestasi ke seluruh dunia, sementara uang asing ikut mendanai KPR dan usaha lokal.
 
 Harga pertama yang harus dibayar adalah melonjaknya harga barang impor. Yen melemah sampai 151,94 per dolar AS pada 21 Oktober 2022, sementara Bank of Japan menahan suku bunga di -0,1%.[^yen] Kemandirian energi Jepang hanya 12,6% pada tahun anggaran 2022, jadi sebagian besar energinya diimpor, dan yen yang lemah membuat energi impor lebih mahal bagi rumah tangga.
 
@@ -90,7 +90,7 @@ Harga ketiga adalah manufaktur yang tertekan ketika kurs kuat. Selama *mining bo
 
 Meski begitu, negara-negara ini tidak sepenuhnya diam. Mereka sesekali melakukan intervensi untuk meredam gejolak yang berlebihan. Jepang menjual dolar senilai ¥9,19 triliun pada September sampai Oktober 2022 dan ¥15,32 triliun pada 2024, lalu ¥11,73 triliun lagi pada 28 April sampai 27 Mei 2026.[^jepang-intervensi] RBA membeli dolar Australia pada akhir 2008, ketika pasar sedang kacau.[^rba-intervensi]
 
-Di Indonesia, rupiah juga *floating* sejak 1997, tetapi tidak sebebas ketiga mata uang ini. Pasar keuangan kita lebih dangkal, banyak utang luar negeri kita berdenominasi dolar, dan ingatan akan 1998 masih kuat, sehingga wajar kalau Bank Indonesia jauh lebih sering turun tangan.
+Di Indonesia, rupiah juga *floating* sejak 1997, tetapi tidak sebebas ketiga mata uang ini. Pasar keuangan kita kurang likuid, banyak utang luar negeri kita berdenominasi dolar, dan ingatan akan 1998 masih kuat, sehingga wajar kalau Bank Indonesia jauh lebih sering turun tangan.
 
 ## Mencoba berdiri di tengah: Indonesia
 
@@ -119,7 +119,7 @@ Setiap kelompok negara memilih kombinasi yang paling cocok dengan keadaannya, da
 | Kelompok | Contoh | Yang dilepas | Harga yang dibayar |
 |---|---|---|---|
 | Ekonomi kecil yang sangat terbuka, atau terikat pada satu mata uang | Hong Kong, Denmark, Arab Saudi | Suku bunga sendiri | Suku bunga mengikuti bank sentral negara lain, termasuk saat siklus ekonominya berbeda |
-| Ekonomi besar atau pengekspor komoditas dengan pasar yang dalam dan lembaga yang dipercaya | Amerika Serikat, Australia, Jepang | Kurs yang stabil | Harga impor dan penghasilan ekspor bisa berayun tajam, dan manufaktur tertekan saat kurs kuat |
+| Ekonomi besar atau pengekspor komoditas dengan pasar yang likuid dan lembaga yang dipercaya | Amerika Serikat, Australia, Jepang | Kurs yang stabil | Harga impor dan penghasilan ekspor bisa berayun tajam, dan manufaktur tertekan saat kurs kuat |
 | Ekonomi berkembang besar yang waspada terhadap uang panas | China, India | Arus modal bebas | Penabung terkurung, modal lebih mahal, dan uang tetap mencari jalan keluar |
 | Pasar berkembang yang pernah mengalami krisis tetapi masih butuh uang asing | Indonesia | Jalan tengah: sedikit dari ketiganya | Cadangan devisa yang mahal dan sesekali kenaikan suku bunga untuk melindungi rupiah |
 

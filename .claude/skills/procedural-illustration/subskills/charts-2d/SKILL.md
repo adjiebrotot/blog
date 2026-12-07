@@ -45,7 +45,7 @@ names per language: `_data/countries.yml` (add a country there when a chart need
 
 ```python
 Line(x, series, y={'domain': [lo, hi], 'zero': bool, 'fmt': {...}, 'unit': {...}, 'step': s, 'ticks': n},
-     x_fmt=None, ref=(), bands=(), annotate=(), stack=False, end_values=True, height=None)
+     x_fmt=None, ref=(), bands=(), events=(), annotate=(), stack=False, end_values=True, height=None)
 series item: {'name': {...}, 'values': [...], 'role': 'hl', 'dash': '5 4', 'markers': 'end'|'all'|None, 'area': False}
 ```
 
@@ -57,6 +57,10 @@ series item: {'name': {...}, 'values': [...], 'role': 'hl', 'dash': '5 4', 'mark
   and say the base in the unit label. A non-zero y axis needs `zero: False` and
   `review['axis']`; the checker refuses it otherwise (item 13).
 - `bands=[{'from': 2020, 'to': 2021, 'label': {...}}]` shades a period that explains a dip.
+- `events=[{'x': 1997.5, 'label': {...}}]` marks a single date (a float, a law, a shock) with a
+  dashed vertical line and its label beside it, rows stacked from the top of the plot. Never shade a
+  single date as a thin band: it reads as noise. Leave headroom in `y['domain']` for the rows.
+  `label_at: 'bottom'` on a band puts its label in the empty space at the foot of the plot.
 - `annotate=[{'x': 2021, 'series': 1, 'text': {...}}]` circles a point and places its note
   where it does not touch a line or a label.
 - `stack=True` draws stacked areas (zero-based); each band named at the right with its own

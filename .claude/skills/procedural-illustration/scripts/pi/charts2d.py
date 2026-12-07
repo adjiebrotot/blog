@@ -400,14 +400,19 @@ class Line(Component):
        A y axis that does not start at zero must say so: set 'zero': False AND give the reason
        in review['axis'] (check.py asks); index charts usually say 'index, 2019 = 100'.
     ref: [{'value': 100, 'label': {...}}] horizontal reference lines (the index base, a target).
-    bands: [{'from': 2020, 'to': 2021, 'label': {...}}] shaded spans (a recession, the pandemic).
+    bands: [{'from': 2020, 'to': 2021, 'label': {...}, 'label_at': 'top'|'bottom'}] shaded spans
+       (a recession, the pandemic). A single date is an event, not a band.
+    events: [{'x': 1997.5, 'label': {...}}] single dates: a dashed vertical marker with its label
+       beside it, in rows from the top of the plot (one row per event, in order), so events a few
+       days apart stay readable. Keep the top of the plot free for them (raise y's domain).
     annotate: [{'x': 2021, 'series': 1, 'text': {...}, 'head': {...}, 'prefs': [...]}]
     stack: True for a stacked area (series drawn cumulatively, filled).
     """
 
     def __init__(self, x, series, y=None, x_fmt=None, ref=(), bands=(), annotate=(), stack=False,
-                 end_values=True, height=None, x_title=None, legend=False):
+                 end_values=True, height=None, x_title=None, legend=False, events=()):
         self.x, self.series = list(x), series
+        self.events = list(events)
         self.y = dict(y or {})
         self.cat = any(isinstance(v, str) for v in self.x)
         self.x_fmt = x_fmt or (lambda v, lang: str(v))
@@ -484,8 +489,23 @@ class Line(Component):
             x1 = X[self.x.index(bd['to'])] if bd['to'] in self.x else sx(bd['to'])
             c.rect(x0, top, x1 - x0, bottom - top, fill='base-soft', mark=False)
             if bd.get('label'):
-                c.text((x0 + x1) / 2, top + 4, tr(bd['label'], lang), tsize, 500, 'label', 'middle', 'top',
-                       max_w=max(x1 - x0 + 30, 60), kind='note')
+                at_bottom = bd.get('label_at') == 'bottom'
+                text = tr(bd['label'], lang)
+                mw = max(x1 - x0 - 8, min(220, c.W * 0.6))
+                fits = metrics.width(text, tsize, 500) <= x1 - x0 - 8
+                # a label wider than a narrow band starts at the band's left edge and runs right
+                c.text((x0 + x1) / 2 if fits else x0 + 6, bottom - 6 if at_bottom else top + 4, text, tsize, 500,
+                       'label', 'middle' if fits else 'start', 'bottom' if at_bottom else 'top',
+                       max_w=mw if fits else min(mw, right - x0 - 10), kind='note')
+        # events: dashed markers now, their labels after the lines (so they sit on top)
+        ev_rows, ry = [], top + 2
+        for ev in self.events:
+            ex = sx(ev['x'])
+            lines = metrics.wrap(tr(ev['label'], lang), max(c.W - ex - 8, 60), tsize, 500)
+            h = tsize * 1.25 * (len(lines) - 1) + tsize
+            c.line(ex, bottom, ex, ry + tsize / 2, stroke='label', sw=1.25, dash='3 3')
+            ev_rows.append((ex, ry, '\n'.join(lines)))
+            ry += h + 5
         # grid and ticks
         for t, tt in zip(sy.ticks(), tick_txt if sy.step == sc_tmp.step else [fmt.tick(t, sy.step, lang) for t in sy.ticks()]):
             Y = sy(t)
@@ -530,6 +550,9 @@ class Line(Component):
                     jj = [k for k, v in enumerate(vals) if v is not None][j]
                     c.add(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7" style="fill:transparent">'
                           f'<title>{tr(s["name"], lang)}, {self.x_fmt(self.x[jj], lang)}: {self.fmt(s["values"][jj], lang)}</title></circle>')
+        for ex, ry, text in ev_rows:
+            c.line(ex, ry + tsize / 2, ex + 4, ry + tsize / 2, stroke='label', sw=1.25)
+            c.text(ex + 6, ry, text, tsize, 500, 'ink', 'start', 'top', halo=True, kind='note')
         for Y, ref in refs_to_label:
             if ref.get('label'):
                 place(c, ref.get('at_x', right) if not ref.get('at') else X[self.x.index(ref['at'])], Y,

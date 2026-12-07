@@ -46,13 +46,13 @@ The first pro is lower currency risk for tiny trading economies like Hong Kong a
 
 The price is that someone else sets your interest rate, and your mortgages and jobs follow the wrong cycle. The Saudi Central Bank (<span markdown="0">SAMA</span>) raised its rates in step with the Fed in 2022 to 2023, to a repo rate of 6.00% in July 2023, whatever its own economy needed at the time.[^sama]
 
-The heaviest bill comes in a crisis. On 23 October 1997, with speculators attacking the Hong Kong dollar, the overnight interbank rate (HIBOR) spiked to about 280%. Property prices then fell more than 60% from the 1997 peak to the 2003 trough, and Hong Kong lived through nearly six years of deflation, from late 1998 to 2004. With no option to devalue, wages and prices had to fall instead.[^hk1997]
+The heaviest bill comes in a crisis. On 23 October 1997, with speculators attacking the Hong Kong dollar, the overnight interbank rate (<span markdown="0">HIBOR</span>) spiked to about 280%. Property prices then fell more than 60% from the 1997 peak to the 2003 trough, and Hong Kong lived through nearly six years of deflation, from late 1998 to 2004. With no option to devalue, wages and prices had to fall instead.[^hk1997]
 
 Singapore is the compromise. The Monetary Authority of Singapore (<span markdown="0">MAS</span>) uses the exchange rate, not an interest rate, as its main policy tool. It manages the S$NEER, an index of the Singapore dollar against a basket of its main trading partners' currencies, under the "basket, band and crawl" (<span markdown="0">BBC</span>) framework: a basket, an undisclosed band, and a slope it can adjust.[^mas] A peg with a dial on it keeps most of the stability and some of the flexibility.
 
 ## Capital-controls zone: China, and India as the lighter case
 
-China is the extreme example of a country that keeps its money in, stricter than India. Residents can buy only US$50,000 of foreign currency per person a year, a limit the State Administration of Foreign Exchange (<span markdown="0">SAFE</span>) has set since 2007.[^safe] India is the lighter case: under the Liberalised Remittance Scheme (LRS), residents may send up to US$250,000 per person per financial year.[^lrs] Even economies that court foreign money use lighter tools: Indonesia, for example, requires natural-resource exporters to keep export proceeds at home.[^dhe]
+China is the extreme example of a country that keeps its money in, stricter than India. Residents can buy only US$50,000 of foreign currency per person a year, a limit the State Administration of Foreign Exchange (<span markdown="0">SAFE</span>) has set since 2007.[^safe] India is the lighter case: under the Liberalised Remittance Scheme (<span markdown="0">LRS</span>), residents may send up to US$250,000 per person per financial year.[^lrs] Even economies that court foreign money use lighter tools: Indonesia, for example, requires natural-resource exporters to keep export proceeds at home.[^dhe]
 
 The upside suits a country with a huge domestic base. Capital stays at home, and short-term money cannot leave overnight.
 
@@ -90,7 +90,7 @@ The neighbours chose differently. Thailand floated the baht on 2 July 1997, and 
 
 Why the middle? There are two reasons. Indonesia needs foreign capital for infrastructure, downstream processing and bond financing, and closing the capital account would starve that investment. It is also a commodity exporter with big domestic needs, so it wants some rate freedom to manage inflation and growth, plus a partly flexible currency to absorb swings in coal and palm-oil prices.
 
-The method is a managed float, in which Bank Indonesia intervenes and holds large reserves: US$146.8 billion at the end of October 2026, after about US$150 to US$156 billion in 2024 to 2025.[^reservesid] It adds a light capital control, the export-proceeds rule known as DHE. Under PP 2/2026, in force from 26 February 2026, non-oil-and-gas natural-resource exporters keep 100% of their export proceeds in special accounts at state banks for at least 12 months, oil and gas exporters 30% for 3 months, and conversion to rupiah is capped at 50%. PP 21/2026, from 1 June 2026, sets 30% for 3 months for mining exporters under bilateral trade deals.[^dhe] It is a little capital control without closing the door.
+The method is a managed float, in which Bank Indonesia intervenes and holds large reserves: US$146.8 billion at the end of October 2026, after about US$150 to US$156 billion in 2024 to 2025.[^reservesid] It adds a light capital control, the export-proceeds rule known as <span markdown="0">DHE</span>. Under PP 2/2026, in force from 26 February 2026, non-oil-and-gas natural-resource exporters keep 100% of their export proceeds in special accounts at state banks for at least 12 months, oil and gas exporters 30% for 3 months, and conversion to rupiah is capped at 50%. PP 21/2026, from 1 June 2026, sets 30% for 3 months for mining exporters under bilateral trade deals.[^dhe] It is a little capital control without closing the door.
 
 The middle has three costs. The first is that rates sometimes protect the rupiah at the economy's expense. Bank Indonesia raised rates by a total of 175 basis points from May to November 2018 (4.25% to 6.00%), then 25 basis points in October 2023 (to 6.00%) and another 25 on 24 April 2024 (to 6.25%). Rupiah stability was among the reasons Bank Indonesia named for the 2018, October 2023 and April 2024 rises, so borrowers paid for the currency's defence.[^bi]
 
@@ -152,4 +152,3 @@ So why do countries care about their exchange rate? Because it sets import price
 *[PP]: Peraturan Pemerintah, Government Regulation
 *[DHE]: Devisa Hasil Ekspor, export proceeds in foreign currency
 *[BIS]: Bank for International Settlements, the central banks' bank
-*[Fed]: Federal Reserve, the US central bank
