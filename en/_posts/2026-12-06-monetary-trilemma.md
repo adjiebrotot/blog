@@ -109,6 +109,10 @@ Line the countries up and the pattern is plain. Each group gives up the corner i
 | Large developing economies wary of hot money | China, India | Open capital | Trapped savers, dearer capital and money that finds a way out |
 | Emerging markets with crisis memories that still need foreign money | Indonesia | A bit of each: the middle | Reserves, and the occasional rate rise made to protect the rupiah |
 
+The table names only a handful of economies. The following interactive graph widens the list to 80 economies, each placed on the trilemma triangle by one formula from two sources: the International Monetary Fund's classification of what countries do in practice and the Chinn-Ito index of capital openness.[^allpositions] Pick a group and see how the pattern plays out across regions, income groups, political regimes and memberships.
+
+{% include pi/mtr-pi-trilemma-countries-en.html %}
+
 So why do countries care about their exchange rate? Because it sets import prices, export competitiveness and the rates borrowers pay. And why can't they have all three goals? Because the exchange rate, interest rates and capital flows are tied together, and a country that holds two has to let the third go: Hong Kong pays with its rates, Australia with its currency and China with its open capital, and Indonesia pays a little of each to keep all three half-open.
 
 ## Sources
@@ -139,6 +143,7 @@ So why do countries care about their exchange rate? Because it sets import price
 [^reservesid]: Bank Indonesia, [October 2026 reserves release](https://www.bi.go.id/id/iru/highlight-news/Pages/Cadangan-Devisa-Oktober-2026-Tetap-Terjaga.aspx).
 [^bi]: The Jakarta Post, [Bank Indonesia hikes rate to 6 percent](https://www.thejakartapost.com/news/2018/11/15/bank-indonesia-hikes-rate-to-6-percent), 15 November 2018; Tempo, [Bank Indonesia raises benchmark rate to 6 percent](https://en.tempo.co/amp/923485/bi-raises-benchmark-rate-to-6-percent); Bank Indonesia, [news release](https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_268024.aspx) and [October 2023 release](https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2523323.aspx).
 [^taper]: Peterson Institute for International Economics, [The taper tantrum revisited](https://piie.com/blogs/realtime-economic-issues-watch/taper-tantrum-revisited); BIS, [monthly rupiah per US dollar, December 2012 to December 2013](https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/M.ID.IDR.A?format=csv&startPeriod=2012-12&endPeriod=2013-12).
+[^allpositions]: Positions: one formula on each economy's de facto class in the International Monetary Fund's [Annual Report on Exchange Arrangements and Exchange Restrictions 2023](https://www.imf.org/en/publications/annual-report-on-exchange-arrangements-and-exchange-restrictions/issues/2024/12/19/annual-report-on-exchange-arrangements-and-exchange-restrictions-2023-541890) and its [Chinn-Ito index](https://web.pdx.edu/~ito/Chinn-Ito_website.htm) for 2023, fitted by least squares to the ten estimated positions in the post's first triangle, so those ten can sit slightly differently here; a euro-area member counts as pegged, and Iraq has no Chinn-Ito value after 2002. Groups: Pew Research Center, [regions](https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/) (North America and Latin America and the Caribbean combined); World Bank, [income groups for the 2027 fiscal year](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups); Economist Intelligence Unit, [Democracy Index 2025](https://www.prnewswire.com/news-releases/eiu-democracy-index-2025-democracy-stabilises-after-eight-years-of-decline-302734863.html); memberships as of December 2026, with the United Arab Emirates out of OPEC since 1 May 2026 ([Khaleej Times](https://www.khaleejtimes.com/uae-announces-decision-to-withdraw-from-opec-opec-from-may-1)), BRICS+ as its ten full members, and Bulgaria in the euro since 1 January 2026 ([European Central Bank](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html)).
 
 *[IMF]: International Monetary Fund
 *[HIBOR]: Hong Kong Interbank Offered Rate, the rate at which Hong Kong banks lend to each other
@@ -152,3 +157,5 @@ So why do countries care about their exchange rate? Because it sets import price
 *[PP]: Peraturan Pemerintah, Government Regulation
 *[DHE]: Devisa Hasil Ekspor, export proceeds in foreign currency
 *[BIS]: Bank for International Settlements, the central banks' bank
+*[OPEC]: Organization of the Petroleum Exporting Countries
+*[BRICS]: Brazil, Russia, India, China and South Africa, the group's founding members

@@ -9,7 +9,7 @@ let pw;
 try { pw = require('playwright'); } catch { pw = createRequire('/opt/node22/lib/node_modules/')('playwright'); }
 const [page, out, root] = process.argv.slice(2);
 const html = fs.readFileSync(page, 'utf8');
-const TYPES = { '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp' };
+const TYPES = { '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.js': 'text/javascript' };
 const b = await pw.chromium.launch();
 const shots = [];
 for (const [w, label] of [[814, 'desktop'], [390, 'phone']]) {

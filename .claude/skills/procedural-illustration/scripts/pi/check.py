@@ -71,8 +71,9 @@ def run(fig, lang):
         seen = {}
         for t in c.texts:
             if t['kind'] in ('label', 'note', 'axis') and len(t['text']) > 3:
-                seen[t['text']] = seen.get(t['text'], 0) + 1
-        rep = [k for k, v in seen.items() if v > 2]
+                key = (t['text'], t.get('view'))   # a name may recur once per view of a switchable figure
+                seen[key] = seen.get(key, 0) + 1
+        rep = sorted({k[0] for k, v in seen.items() if v > 2})
         if rep:
             add('WARN', 5, f'[{layout}] the same words drawn {max(seen.values())} times: {rep[:3]}; say it once')
     # 6 decoration: the engine draws none; catch anything pasted in

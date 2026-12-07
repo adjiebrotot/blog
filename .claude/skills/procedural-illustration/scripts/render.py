@@ -11,6 +11,8 @@
           Refused while the checklist has an ERROR.
 --lang    only these languages (default: the figure's own).
 --no-png  skip the screenshots (fast iteration on the checks).
+--view    for a figure with views (Figure(views=...)): preview this view instead of the first
+          one (with --out only; the published include always opens on the first view).
 
 A spec is a Python file that defines FIG (a pi.Figure) or FIGS (a list), or a YAML file
 (references/yaml-specs.md). Specs live in _illustrations/ (Jekyll ignores it).
@@ -43,6 +45,7 @@ def preview_page(fig, lang, frag):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/blog.css">
 <style>body{{margin:0;padding:24px;background:var(--bg);color:var(--text)}} .wrap{{max-width:766px;margin:0 auto}}</style>
+<script src="/assets/js/blog.js" defer></script>
 </head><body><main class="wrap prose">{frag}</main></body></html>'''
 
 
@@ -62,9 +65,15 @@ def main():
     ap.add_argument('--publish', action='store_true')
     ap.add_argument('--lang', nargs='*')
     ap.add_argument('--no-png', action='store_true')
+    ap.add_argument('--view')
     ap.add_argument('--quiet', action='store_true', help='print only ERROR and WARN lines')
     a = ap.parse_args()
     figs = load(a.spec)
+    if a.view and a.publish:
+        sys.exit('--view is for previews only; publish without it')
+    if a.view:
+        for fig in figs:
+            fig.default_view = a.view
     errors = 0
     for fig in figs:
         for lang in (a.lang or fig.langs):
@@ -81,10 +90,11 @@ def main():
             if a.out:
                 os.makedirs(a.out, exist_ok=True)
                 open(os.path.join(a.out, f'{fig.name}-{lang}.html'), 'w', encoding='utf-8').write(html)
-                pp = os.path.join(a.out, f'{fig.name}-{lang}-preview.html')
+                tag = f'-{a.view.replace(":", "-")}' if a.view else ''
+                pp = os.path.join(a.out, f'{fig.name}-{lang}{tag}-preview.html')
                 open(pp, 'w', encoding='utf-8').write(preview_page(fig, lang, liquid_free(html, lang)))
                 if not a.no_png:
-                    sheet = os.path.join(a.out, f'{fig.name}-{lang}-sheet.png')
+                    sheet = os.path.join(a.out, f'{fig.name}-{lang}{tag}-sheet.png')
                     subprocess.run(['node', os.path.join(HERE, 'preview.mjs'), pp, sheet, BLOG], check=True)
                     print('sheet:', sheet)
             if a.publish:

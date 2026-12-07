@@ -722,6 +722,20 @@ a.btn-primary { color: var(--text-inv); }
 .pi-art .pi-n { display: none; }
 @container (max-width: 519px) { .pi-art .pi-w { display: none; } .pi-art .pi-n { display: block; } }
 .pi-art text { font-kerning: normal; }
+.pi-art .pi-off { display: none; }
+/* A figure with views (Figure(views=...)): group buttons, then the views of the picked group.
+   Hidden until blog.js wires them, so a page without JavaScript shows the first view only. */
+.pi-views { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.pi-views[hidden], .pi-chips[hidden] { display: none; }
+.pi-seg { display: flex; flex-wrap: wrap; gap: 2px; width: fit-content; max-width: 100%; box-sizing: border-box; padding: 3px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg); }
+.pi-seg button { font: inherit; font-size: 0.8rem; font-weight: 700; line-height: 1.35; padding: 5px 11px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.pi-seg button:hover { color: var(--text); }
+.pi-seg button[aria-pressed="true"] { background: var(--accent); color: var(--text-inv); }
+.pi-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pi-chips button { font: inherit; font-size: 0.78rem; font-weight: 600; line-height: 1.4; padding: 3px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: transparent; color: var(--text); cursor: pointer; }
+.pi-chips button:hover { border-color: var(--accent); }
+.pi-chips button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent-strong); }
+.pi-count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pi-art .halo { paint-order: stroke; stroke: var(--pi-bg); stroke-width: 4px; stroke-linejoin: round; }
 .pi-art .pi-flow { stroke-dasharray: 6 6; animation: pi-flow 0.9s linear infinite; }
 @keyframes pi-flow { to { stroke-dashoffset: -12; } }
