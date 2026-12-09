@@ -56,7 +56,7 @@ en:
   share_copied: Link copied
   poster_story: Instagram Story poster
   poster_post: Instagram post poster
-  poster_story_note: "Share or download the picture, then post it to Instagram as a Story. The link to this post is already copied: paste it into a Link sticker in the empty space under the picture."
+  poster_story_note: "Share or download the picture, then post it to Instagram as a Story. The link to this post is already copied: paste it into a Link sticker in the empty space under the words, which also leaves room for your own comment."
   poster_post_note: "Share or download the picture, then post it to Instagram. The link to this post is already copied, ready to paste into your caption."
   poster_making: "Drawing the poster…"
   poster_failed: "The poster could not be drawn here. Try again, or use Share as link."
@@ -134,7 +134,7 @@ id:
   share_copied: Tautan tersalin
   poster_story: Poster untuk Story Instagram
   poster_post: Poster untuk postingan Instagram
-  poster_story_note: "Bagikan atau unduh gambar ini, lalu unggah ke Instagram sebagai Story. Tautan artikel ini sudah tersalin, jadi kamu tinggal menempelkannya lewat stiker Tautan di ruang kosong di bawah gambar."
+  poster_story_note: "Bagikan atau unduh gambar ini, lalu unggah ke Instagram sebagai Story. Tautan artikel ini sudah tersalin, jadi kamu tinggal menempelkannya lewat stiker Tautan di ruang kosong pada gambar. Ruang itu juga muat untuk komentarmu sendiri."
   poster_post_note: "Bagikan atau unduh gambar ini, lalu unggah ke Instagram sebagai postingan. Tautan artikel ini sudah tersalin dan siap ditempel di keterangan postinganmu."
   poster_making: "Menyiapkan poster…"
   poster_failed: "Poster tidak bisa dibuat di sini. Coba lagi, atau gunakan Bagikan sebagai tautan."

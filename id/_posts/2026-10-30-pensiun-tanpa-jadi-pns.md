@@ -1,5 +1,6 @@
 ---
 title: "Tidak perlu jadi PNS untuk dapat gaji saat pensiun"
+og_hook: ["Bukan PNS?", "Siapkan pensiun sendiri."]
 description: "Pekerja swasta memang tidak dijanjikan uang pensiun bulanan seperti PNS, tetapi tetap bisa menggaji dirinya sendiri di masa pensiun dengan menabung dan menginvestasikan uangnya, bahkan bisa lebih banyak. Gimana hitungannya?"
 date: 2026-10-30 09:00:00 +0800
 last_modified_at: 2026-11-11

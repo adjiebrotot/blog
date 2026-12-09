@@ -1,5 +1,6 @@
 ---
 title: "Monetary Trilemma: Why some countries care about their exchange rate"
+og_hook: ["Pick two.", "Never three."]
 seo_title: "Monetary trilemma: why countries peg, float or control"
 description: "Hong Kong's dollar has barely moved since 1983, China won't let money leave, Australia lets its dollar swing. Why can't one country have all three?"
 date: 2026-12-06 09:00:00 +0800

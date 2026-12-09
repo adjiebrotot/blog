@@ -1,5 +1,6 @@
 ---
 title: "Kenapa biaya hidup lebih mahal bagi orang kurang mampu?"
+og_hook: ["Uang pas-pasan,", "harga lebih mahal."]
 description: "Kopi kekinian Rp50.000 jelas lebih mahal daripada kopi sachet Rp5.000, tetapi siapa yang sebenarnya paling terbebani oleh biaya hidup sehari-hari?"
 date: 2026-11-29 09:00:00 +0800
 tags: [finance]

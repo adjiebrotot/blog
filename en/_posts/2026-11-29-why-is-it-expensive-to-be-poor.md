@@ -1,5 +1,6 @@
 ---
 title: "Why is it more expensive to be poor?"
+og_hook: ["Being poor", "costs more."]
 description: "A $50 dinner out is the rich person's luxury, and a choice. So why do the people with the least money end up paying more for the same everyday things?"
 date: 2026-11-29 09:00:00 +0800
 tags: [finance]

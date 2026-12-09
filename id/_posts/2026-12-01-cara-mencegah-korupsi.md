@@ -1,5 +1,6 @@
 ---
 title: "Tidak butuh jadi orang jujur untuk tidak korupsi"
+og_hook: ["Bukan soal jujur,", "tapi hitungan untung-risiko."]
 seo_title: "Cara mencegah korupsi: tidak perlu menunggu pejabat jujur"
 description: "Kita berharap korupsi berhenti kalau pejabat jujur, padahal ada rumus sederhana yang menjelaskan kenapa orang berani korupsi, dan kenapa ada yang tidak."
 date: 2026-12-01 09:00:00 +0800

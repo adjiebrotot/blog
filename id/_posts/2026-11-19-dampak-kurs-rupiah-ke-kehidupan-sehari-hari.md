@@ -1,5 +1,6 @@
 ---
 title: "Rupiah menguat atau melemah: siapa yang untung?"
+og_hook: ["Rupiah melemah,", "siapa untung?"]
 description: "Rupiah melemah sering dianggap kabar buruk. Kenapa eksportir justru bisa diuntungkan, sementara kurs yang kuat belum tentu menguntungkan semua orang?"
 date: 2026-11-19 09:00:00 +0800
 last_modified_at: 2026-11-20

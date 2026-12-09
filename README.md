@@ -25,6 +25,7 @@ publishes it. The look comes from the design system of
    tags: [finance]                 # finance | engineering | personal | politics | others (one or more)
    # Optional:
    last_modified_at: 2026-11-02    # shown as "Updated", tells search engines it changed
+   og_hook: ["Rent or buy?", "Depends where."]  # 2 to 4 punchy words (+ a short second line) on the social card (the Instagram posters show the title)
    image: /assets/img/og/<slug>.jpg  # social preview card, drawn by `node _build/og.mjs`; else the blog card
    image_alt: "What the image shows"
    share_image: /assets/img/<file>.webp  # picture on the Instagram Story/Post poster; else the first *-ill-* illustration
@@ -36,13 +37,25 @@ publishes it. The look comes from the design system of
 
    Language, layout and URL come from the folder, so you never set them.
 3. Write the body in Markdown (GitHub-flavoured). Raw HTML works anywhere.
-4. Give it a social card and a Markdown copy: `node _build/og.mjs` draws
+4. Give it a social card and a Markdown copy: `node _build/og.mjs <slug>` draws
    `assets/img/og/<slug>.jpg` (set it as `image:`), and a stub in `md/` (copy one, see
    `md/README.txt`) publishes the post as Markdown at `<post URL>index.md` for AI readers.
    Every illustration needs a focus box in `_data/focus.yml` first, because the cards, the
    social card and the share poster crop it around that box (rule:
    `.claude/skills/editorial-illustration/references/focus-box.md`). `python3 _build/focus.py`
    must say OK.
+
+   **The card is read at about 400 px wide** (a chat app's link preview), so it is made to be
+   seen, not read: the picture fills the card's height on the side its focus box leans to and
+   fades into the colour of its own edge (the blog's ink when that edge is a photo), and the
+   other side carries the `og_hook` in big bold type. The hook is 2 to 4 punchy words plus a
+   short second line that spark curiosity without giving the answer away ("Booming? / Check
+   the data.", "Meroket? / Cek dulu datanya."); write it in the post's language, never as a
+   translation of the other one. Without a hook the card falls back to the title in smaller
+   type, so every post gets one. The Instagram Story and Post posters (blog.js) have the same
+   look but carry the title word for word, because Instagram shows no link title under a
+   picture; the Story keeps a wide blank middle for the reader's own words and the link
+   sticker.
 5. Check it for search and answer engines:
    `python3 .claude/skills/ai-assisted-blog-post/scripts/check-seo.py <post>.md` (title,
    description, slug, keywords, the In short block, headings, sources, links, images, the

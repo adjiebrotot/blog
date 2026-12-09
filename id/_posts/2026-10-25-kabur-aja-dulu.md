@@ -1,5 +1,6 @@
 ---
 title: "#KaburAjaDulu atau 'di sini murah': di mana tabungan akhir bulan lebih tebal?"
+og_hook: ["Hidup murah,", "tabungan tebal?"]
 description: "Nasi goreng memang jauh lebih murah di Indonesia, tetapi tabungan di akhir bulan justru bisa jauh lebih tebal di Australia dan Singapura. Berikut hitungannya, lengkap dengan keterbatasannya."
 date: 2026-10-25 09:00:00 +0800
 last_modified_at: 2026-11-11

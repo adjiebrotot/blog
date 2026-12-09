@@ -1,5 +1,6 @@
 ---
 title: "Build it and they will come: how China builds so fast"
+og_hook: ["Build first.", "Riders come later."]
 description: "China opened 2,862 km of high-speed rail in 2025 alone, often before anyone lived along it. How does it build so fast, and why can't Indonesia copy it?"
 date: 2026-11-09 09:00:00 +0800
 last_modified_at: 2026-11-11

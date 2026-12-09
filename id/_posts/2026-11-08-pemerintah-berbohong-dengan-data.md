@@ -1,5 +1,6 @@
 ---
 title: "Cara pemerintah berbohong dengan data, dan cara kita membongkarnya"
+og_hook: ["Meroket?", "Cek dulu datanya."]
 seo_title: "Pemerintah memanipulasi data? Cara membaca angka BPS"
 description: "Angka-angka dalam pidato 'ekonomi meroket' bisa saja benar semua, tetapi kenapa dompetmu tidak ikut menebal? Mari kita bongkar tujuh angka andalan pemerintah."
 date: 2026-11-08 09:00:00 +0800

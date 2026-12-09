@@ -1,5 +1,6 @@
 ---
 title: "The poor are in debt, the middle saves, the rich are in debt?"
+og_hook: ["Debt is bad?", "Ask the rich."]
 description: "The poor borrow, the middle class saves, and the rich borrow again, on purpose. If debt is bad, why does the person with the most money keep using it?"
 date: 2026-10-31 09:00:00 +0800
 tags: [finance]

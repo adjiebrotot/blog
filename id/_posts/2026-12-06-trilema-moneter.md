@@ -1,5 +1,6 @@
 ---
 title: "Monetary Trilemma: Kenapa negara peduli dengan nilai tukar mata uangnya"
+og_hook: ["Pilih dua,", "tidak bisa tiga."]
 seo_title: "Trilema Moneter: Kenapa Nilai Tukar Jadi Urusan Negara"
 description: "Kenapa tidak ada negara yang bisa menjalankan kurs stabil, arus modal bebas dan suku bunga sendiri sekaligus? Lalu, di mana posisi Indonesia?"
 date: 2026-12-06 09:00:00 +0800
