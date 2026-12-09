@@ -164,6 +164,9 @@ what the plan does about them. "None I can see" is allowed, but check hard first
 - **Language(s):** EN / ID / both (paired with `translation: <key>`)
 - **Title:** "<title>"  (alt: "<second option>")
 - **Description:** "<one or two plain sentences that set up the question and make the reader curious, without the answer>"
+- **Share hook (`og_hook`):** ["<2 to 4 punchy words>", "<a short second line>"], per language, written
+  in that language (the Indonesian one by the Indonesian writer and evaluator): the words on the social
+  card (the Instagram posters keep the title), read at 400 px wide, so curiosity, not the answer (`README.md`)
 - **Slug:** `<slug>` → https://blog.adjiebrotots.com/<lang>/<slug>/
 - **Tags:** [<finance | engineering | personal | politics | others>]
 - **Shape:** <argument / personal story / technical notes>, dial: humour <low/med/high>,
@@ -359,7 +362,8 @@ voice or editorial quality:
   where the story needs it at that point; no sentence exists to carry a link, and a similar
   topic is not a reason (Adjie, 1 December 2026: "Flow of the story is the most important
   one"). No post needs a related-post link, and `check-seo.py` does not ask for one.
-- **Images.** A social card (`node _build/og.mjs`), `image_alt`, and alt text, width and
+- **Images.** An `og_hook:` and the social card it makes (`node _build/og.mjs <slug>`, then look at it:
+  the words big, clear of the picture's subject), `image_alt`, and alt text, width and
   height on every image. Every illustration has its focus box in `_data/focus.yml`, marked
   by the skill that made it (`python3 _build/focus.py` says OK), so every crop keeps its subject.
 - **A Markdown copy:** the `md/<lang>-<slug>.txt` stub (`md/README.txt`).

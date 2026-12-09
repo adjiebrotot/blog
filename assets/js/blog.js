@@ -609,12 +609,16 @@
     Array.prototype.forEach.call(document.querySelectorAll('.post-actions'), function (el) { fio.observe(el); });
   }
 
-  /* ── The poster: the post's category, title and picture in the og card's
-     look (_build/og.mjs), always in the day colours, with blank space left
-     for Instagram's link sticker. A Story is 1080x1920, its picture and title
-     high up, its name at the very bottom and a wide blank middle; a Post is
-     1080x1080. ── */
-  var INK = '#14203A', BG = '#F0F4FF', MUTED = '#4C5B76', GOLD = '#B45309';
+  /* ── The poster: the post's picture and its title, word for word (an
+     Instagram Story or Post has no link title under the picture, so the
+     poster carries it), in the og card's look (_build/og.mjs): the picture
+     fades into the colour of its own edge (the blog's ink when the edge is a
+     photo's greys), and the title sits on that ground in bold, light on dark
+     or ink on light. A Post is 1080x1080: the title on a band above the
+     picture, full width. A Story is 1080x1920: the picture and the title high
+     up, the blog's name at the very bottom, and a wide blank middle kept for
+     the reader's words and Instagram's link sticker. ── */
+  var INK = '#14203A';
   var SANS = "'DM Sans', system-ui, sans-serif";
   function loadImage(src) {
     return new Promise(function (resolve, reject) {
@@ -640,21 +644,23 @@
     if (line) lines.push(line);
     return lines;
   }
-  /* The largest size from the list whose lines fit both maxLines and a
-     height budget; the smallest size if none does. */
-  function fitTitle(ctx, text, width, sizes, maxLines, budget) {
-    for (var i = 0; i < sizes.length; i++) {
-      ctx.font = '800 ' + sizes[i] + 'px ' + SANS;
-      var lines = wrapLines(ctx, text, width);
-      if ((lines.length <= maxLines && lines.length * sizes[i] * 1.08 <= budget) || i === sizes.length - 1) return { size: sizes[i], lines: lines };
+  /* The biggest size, from max down to min, at which text fits width in at
+     most maxLines lines (one line preferred while it stays at least oneMin). */
+  function fitText(ctx, text, width, max, min, maxLines, oneMin) {
+    var size, lines;
+    if (oneMin) {
+      for (size = max; size >= oneMin; size -= 2) {
+        ctx.font = '800 ' + size + 'px ' + SANS;
+        if (ctx.measureText(text).width <= width) return { size: size, lines: [text] };
+      }
     }
-  }
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+    for (size = oneMin ? Math.min(max, oneMin + 20) : max; size >= min; size -= 2) {
+      ctx.font = '800 ' + size + 'px ' + SANS;
+      lines = wrapLines(ctx, text, width);
+      if (lines.length <= maxLines && lines.every(function (l) { return ctx.measureText(l).width <= width; })) return { size: size, lines: lines };
+    }
+    ctx.font = '800 ' + min + 'px ' + SANS;
+    return { size: min, lines: wrapLines(ctx, text, width).slice(0, maxLines) };
   }
   /* Where a cover crop of a picture starts, as a share (0..1) of the room the
      picture overflows the frame by on each axis: the crop keeps the picture's
@@ -677,32 +683,48 @@
       return f && f.box;
     } catch (e) { return null; }
   }
-  /* The picture in the family sticker: an ink outline and a hard offset. */
-  function drawSticker(ctx, img, x, y, w, h, box) {
-    var r = 30;
-    ctx.fillStyle = INK; roundRect(ctx, x + 12, y + 12, w, h, r); ctx.fill();
-    ctx.fillStyle = '#fff'; roundRect(ctx, x, y, w, h, r); ctx.fill();
-    if (img) {
-      ctx.save(); roundRect(ctx, x, y, w, h, r); ctx.clip();
-      var s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-      var at = focusCrop(box, img.naturalWidth / img.naturalHeight, w / h);
-      ctx.drawImage(img, x + (w - iw) * at.x, y + (h - ih) * at.y, iw, ih);
-      ctx.restore();
-    }
-    ctx.lineWidth = 4; ctx.strokeStyle = INK; roundRect(ctx, x, y, w, h, r); ctx.stroke();
+  /* The picture cropped into w x h (focus box kept), on a canvas of its own,
+     and the colour of its edge on the side it fades into ('top' or 'bottom'):
+     a flat painted ground is kept, a photo's greys give way to the ink. */
+  function cropPicture(img, w, h, box, edge, fade) {
+    var t = document.createElement('canvas'); t.width = w; t.height = h;
+    var tx = t.getContext('2d'), rgb = [20, 32, 58];
+    if (!img) return { canvas: t, rgb: rgb };
+    var s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+    var at = focusCrop(box, img.naturalWidth / img.naturalHeight, w / h);
+    tx.drawImage(img, (w - iw) * at.x, (h - ih) * at.y, iw, ih);
+    try { rgb = groundOf([tx.getImageData(0, 0, 10, h).data, tx.getImageData(w - 10, 0, 10, h).data]) || rgb; }
+    catch (e) { /* a picture from elsewhere cannot be read: keep the ink */ }
+    var grad = tx.createLinearGradient(0, edge === 'top' ? 0 : h, 0, edge === 'top' ? fade : h - fade);
+    grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,1)');
+    tx.globalCompositeOperation = 'destination-in'; tx.fillStyle = grad; tx.fillRect(0, 0, w, h);
+    return { canvas: t, rgb: rgb };
   }
-  function drawBrand(ctx, logo, x, y) {
-    if (logo) ctx.drawImage(logo, x, y, 72, 72);
-    ctx.fillStyle = INK; ctx.font = '700 38px ' + SANS;
-    ctx.fillText('Adjie Brotot Blog', x + 92, y + 32);
-    ctx.fillStyle = MUTED; ctx.font = '500 29px ' + SANS;
-    ctx.fillText('blog.adjiebrotots.com', x + 92, y + 70);
+  /* The ground colour from a picture's side edges: their mean when they are
+     one flat, saturated colour (a painted background), else null (a photo). */
+  function groundOf(strips) {
+    var r = 0, g = 0, b = 0, n = 0, v = 0, i, k, px;
+    for (k = 0; k < strips.length; k++) for (px = strips[k], i = 0; i < px.length; i += 4) { r += px[i]; g += px[i + 1]; b += px[i + 2]; n++; }
+    r /= n; g /= n; b /= n;
+    for (k = 0; k < strips.length; k++) for (px = strips[k], i = 0; i < px.length; i += 4) v += Math.pow(px[i] - r, 2) + Math.pow(px[i + 1] - g, 2) + Math.pow(px[i + 2] - b, 2);
+    var sd = Math.sqrt(v / n / 3);
+    return sd < 30 && Math.max(r, g, b) - Math.min(r, g, b) >= 60 ? [Math.round(r), Math.round(g), Math.round(b)] : null;
+  }
+  function drawBrand(ctx, logo, x, y, ink, muted) {
+    if (logo) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + 36, y + 36, 38, 0, 2 * Math.PI); ctx.fill();
+      ctx.drawImage(logo, x + 4, y + 4, 64, 64);
+    }
+    ctx.fillStyle = ink; ctx.font = '700 38px ' + SANS;
+    ctx.fillText('Adjie Brotot Blog', x + 96, y + 32);
+    ctx.fillStyle = muted; ctx.font = '500 29px ' + SANS;
+    ctx.fillText('blog.adjiebrotots.com', x + 96, y + 70);
   }
   function drawPoster(d, kind) {
     var story = kind === 'story', W = 1080, H = story ? 1920 : 1080, pad = story ? 90 : 72;
     var pic = posterPicture(d);
     return Promise.all([
-      document.fonts ? Promise.all([document.fonts.load('800 80px "DM Sans"'), document.fonts.load('500 30px "DM Sans"'), document.fonts.load('600 60px Caveat')]).catch(function () {}) : null,
+      document.fonts ? Promise.all([document.fonts.load('800 80px "DM Sans"'), document.fonts.load('500 30px "DM Sans"')]).catch(function () {}) : null,
       pic ? loadImage(pic).catch(function () { return null; }) : null,
       loadImage(document.querySelector('.brand img').src).catch(function () { return null; })
     ]).then(function (got) {
@@ -710,44 +732,31 @@
       var c = document.createElement('canvas');
       c.width = W; c.height = H;
       var ctx = c.getContext('2d'), cw = W - pad * 2;
-      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      var picH = story ? 800 : 700;
+      var p = cropPicture(img, W, picH, box, story ? 'bottom' : 'top', story ? 180 : 150);
+      var rgb = p.rgb, dark = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 < 0.6;
+      var ink = dark ? '#fff' : INK, muted = dark ? 'rgba(255,255,255,.75)' : '#4C5B76';
+      ctx.fillStyle = 'rgb(' + rgb.join(',') + ')'; ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(p.canvas, 0, story ? 0 : H - picH);
 
-      // The category, handwritten, then the title, from baseline-to-be `top`.
-      function heading(top, catPx, sizes, max, budget) {
-        ctx.save();
-        ctx.translate(pad, top + Math.round(catPx * 0.8)); ctx.rotate(-2 * Math.PI / 180);
-        ctx.fillStyle = GOLD; ctx.font = '600 ' + catPx + 'px Caveat, cursive';
-        ctx.fillText(d.cat, 0, 0);
-        ctx.restore();
-        var t = fitTitle(ctx, d.title, cw, sizes, max, budget);
-        var lh = Math.round(t.size * 1.08), y = top + Math.round(catPx * 1.35) + t.size;
-        ctx.fillStyle = INK; ctx.font = '800 ' + t.size + 'px ' + SANS;
-        // A title too long for the poster ends in an ellipsis on its last line.
-        t.lines.slice(0, max).forEach(function (line, i) {
-          if (i === max - 1 && t.lines.length > max) {
-            while (line && ctx.measureText(line + '…').width > cw) line = line.replace(/\s*\S+$/, '');
-            line += '…';
-          }
-          ctx.fillText(line, pad, y + i * lh);
-        });
-        return y + (Math.min(t.lines.length, max) - 1) * lh + Math.round(t.size * 0.3);
+      // The title, whole, from baseline-to-be `top`, as big as fits `lines` lines.
+      function title(top, max, lines) {
+        var t = fitText(ctx, d.title, cw, max, 40, lines, 0), lh = Math.round(t.size * 1.02);
+        ctx.font = '800 ' + t.size + 'px ' + SANS;
+        ctx.fillStyle = ink;
+        t.lines.forEach(function (line, k) { ctx.fillText(line, pad, top + t.size * 0.82 + k * lh); });
       }
 
       if (story) {
-        // The picture and the title high up, the blog's name at the very
+        // The picture and the hook high up, the blog's name at the very
         // bottom, and the wide space between left blank for the reader's
-        // link sticker or their own words.
-        drawSticker(ctx, img, pad, 120, cw - 12, 480, box);
-        heading(120 + 480 + 12 + 40, 56, [72, 66, 60, 54, 48], 4, 280);
-        drawBrand(ctx, logo, pad, H - 64 - 72);
+        // own words and the link sticker.
+        title(picH - 20, 96, 5);
+        drawBrand(ctx, logo, pad, H - 64 - 72, ink, muted);
       } else {
-        // The category and title, the picture, then an empty band for the
-        // link above the blog's name.
-        var textEnd = heading(pad, 54, [68, 62, 56, 50, 44], 3, 200);
-        var brandY = H - pad - 72, imgTop = textEnd + 40;
-        var imgH = Math.max(300, Math.min(brandY - 140 - imgTop, Math.round(cw * 0.6)));
-        drawSticker(ctx, img, pad, imgTop, cw - 12, imgH, box);
-        drawBrand(ctx, logo, pad, brandY);
+        // The blog's name and the title on a band above the picture.
+        drawBrand(ctx, logo, pad, pad - 8, ink, muted);
+        title(pad + 100, 76, 3);
       }
       return new Promise(function (resolve, reject) {
         c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('poster')); }, 'image/png');

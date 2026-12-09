@@ -1,5 +1,6 @@
 ---
 title: "Sewa atau beli rumah? Di Perth lebih untung beli, di Jakarta lebih untung sewa"
+og_hook: ["Sewa atau beli?", "Tergantung kotanya."]
 description: "Membeli dan menyewa sama-sama bisa menang, tergantung imbal hasil rumah, biaya dan bunga KPR-nya, imbal hasil uangmu kalau diputar di tempat lain, serta caramu memandang kekayaan."
 date: 2026-10-17 09:00:00 +0800
 last_modified_at: 2026-11-11

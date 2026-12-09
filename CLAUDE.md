@@ -63,6 +63,9 @@ Every procedural figure the change touched renders with no ERROR:
 `python3 .claude/skills/procedural-illustration/scripts/render.py _illustrations/<name>.py --out <scratchpad>`,
 and its sheet was looked at. Never edit `_includes/pi/` by hand; publish from the spec.
 
+Every post has an `og_hook:` (2 to 4 punchy words and a short second line, in its own language) and its
+social card redrawn with `node _build/og.mjs <slug>` and looked at (`README.md`, step 4).
+
 Every illustration (`*-ill-*.webp`) and every `thumbnail:` or `share_image:` picture has a
 focus box in `_data/focus.yml`: `python3 _build/focus.py` says OK (no MISSING or ERROR, and
 each REVIEW looked at). The box marks the subject every crop keeps whole; the rule is

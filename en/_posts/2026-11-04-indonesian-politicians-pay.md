@@ -1,5 +1,6 @@
 ---
 title: "Indonesian politicians' pay is so f*cked up"
+og_hook: ["Paid like kings.", "Guess who pays?"]
 seo_title: "Indonesian politicians' pay vs Australia's: a migrant's view"
 description: "In almost two years in Perth, I've never seen a politician's motorcade. In Jakarta it was a daily sight. What does each country pay the people at the top?"
 date: 2026-11-04 09:00:00 +0800

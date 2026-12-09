@@ -1,5 +1,6 @@
 ---
 title: "How governments lie with headline figures, and how to outsmart them"
+og_hook: ["Booming?", "Check the data."]
 seo_title: "How governments lie with statistics (and how to spot it)"
 description: "Every number in an 'our economy is skyrocketing' speech can be true, so why doesn't your wallet feel it? Seven headline figures, and how they are dressed up."
 date: 2026-11-08 09:00:00 +0800

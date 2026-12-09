@@ -1,5 +1,6 @@
 ---
 title: "You don't need to be honest to stop corruption"
+og_hook: ["Honesty optional.", "The odds decide."]
 seo_title: "How to stop corruption without relying on honest people"
 description: "We keep waiting for honest leaders to end corruption. But if greed is human nature, why do some countries manage to keep it so rare?"
 date: 2026-12-01 09:00:00 +0800

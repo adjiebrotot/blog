@@ -1,5 +1,6 @@
 ---
 title: "Build it and they will come: bagaimana China bisa membangun secepat itu"
+og_hook: ["Bangun dulu,", "penumpang menyusul."]
 seo_title: "Kenapa pembangunan infrastruktur China bisa secepat itu?"
 description: "Di China, stasiun kereta bisa seluas bandara, dan kota yang jarang kita dengar namanya pun penuh gedung pencakar langit. Bagaimana China membangun secepat itu?"
 date: 2026-11-09 09:00:00 +0800

@@ -1,5 +1,6 @@
 ---
 title: "Orang miskin punya utang, kelas menengah menabung, orang kaya punya utang?"
+og_hook: ["Utang itu buruk?", "Tanya orang kaya."]
 description: "Orang miskin terjerat pinjol, kelas menengah rajin menabung dan menjauhi utang, sementara orang kaya justru sengaja berutang. Kalau utang memang buruk, kenapa orang yang uangnya paling banyak malah memilih berutang?"
 date: 2026-10-31 09:00:00 +0800
 last_modified_at: 2026-11-11

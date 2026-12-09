@@ -1,5 +1,6 @@
 ---
 title: "Strong or weak currency: who actually benefits?"
+og_hook: ["Strong or weak?", "Who wins?"]
 description: "A stronger dollar buys more overseas, but what happens to local jobs, exporters and savings? Why the same currency move creates different winners."
 date: 2026-11-19 09:00:00 +0800
 last_modified_at: 2026-11-20

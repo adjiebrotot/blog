@@ -1,5 +1,6 @@
 ---
 title: "Kebobrokan gaji pejabat Indonesia"
+og_hook: ["Bak raja,", "siapa yang bayar?"]
 seo_title: "Gaji pejabat Indonesia: kenapa mereka begitu dimanjakan?"
 description: "Di Jakarta, iring-iringan pejabat bersirene dulu lewat hampir tiap hari, tetapi di Perth belum sekali pun saya lihat. Kenapa pejabat kita diperlakukan bak raja?"
 date: 2026-11-04 09:00:00 +0800

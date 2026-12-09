@@ -1,5 +1,6 @@
 ---
 title: "Rent or buy a house? Why Perth says buy and Jakarta says rent"
+og_hook: ["Rent or buy?", "Depends where."]
 description: "Buying and renting can both win, depending on four numbers: what the house earns, the mortgage rate, what your cash earns elsewhere and how you count wealth."
 date: 2026-10-17 09:00:00 +0800
 last_modified_at: 2026-11-11

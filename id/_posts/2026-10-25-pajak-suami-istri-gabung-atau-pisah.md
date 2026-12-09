@@ -1,5 +1,6 @@
 ---
 title: "Lapor pajak suami istri: lebih untung gabung atau pisah SPT?"
+og_hook: ["Gabung atau pisah?", "Cek dulu gajinya."]
 description: "Gabung atau pisah, pajak kebanyakan pasangan sama saja. Gabung lebih untung kalau keduanya bergaji besar, sedangkan pisah (MT) lebih untung kalau gaji salah satunya di bawah PTKP."
 date: 2026-10-25 21:00:00 +0800
 last_modified_at: 2026-11-11
