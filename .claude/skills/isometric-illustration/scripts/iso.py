@@ -43,13 +43,23 @@ place it: s.place(model, x, y, z, rot=0|90|180|270, mirror, scale). The
 object is a group for building and arranging only; its parts still sort one
 by one. models.py holds the library; sheet.py draws objects alone.
 """
-import math, heapq, os, io
+import math, heapq, os, io, sys
 from contextlib import contextmanager
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import smooth  # noqa: E402
+from smooth import W_R, W_L, W_T  # noqa: E402
 
 C30 = math.cos(math.radians(30))
 EPS = 1e-6
 AREA_EPS = 2e-4      # unit^2: overlaps smaller than this are touching, not covering
 DTOL = 1e-4          # depth tolerance: closer than this is coplanar (author order wins)
+_SIDE_W = {"r": W_R, "l": W_L, "t": W_T}
+_FIT_LIGHT = (0.80, 0.97, 1.10, 0.94, 0.75, 0.69)     # the light a solid's gradient is fitted to (either theme's is close)
+_PARTIAL = 60                                         # how long (in units drawn) a solid waits until it can be painted whole
+_FRONT = {(0, False), (3, False), (3, True)}          # the patches of a horizontal rounded ring that face forward
+_LIGHT2 = (-0.8, -0.6)                                # towards the light on screen: the upper left
+_SOFT = 0.8                                           # people are shaded a little more softly than objects
 
 # ── Palettes (roles from light.css / dark.css) ───────────────────────────
 PALETTES = {
@@ -103,14 +113,6 @@ def shade(c, k):
     else:
         r, g, b = (v * k for v in (r, g, b))
     return "#%02X%02X%02X" % tuple(max(0, min(255, round(v))) for v in (r, g, b))
-
-
-def _jit(a, b, seed, j):
-    """Deterministic wobble per screen vertex: shared corners move together,
-    and the same corner wobbles the same way in every frame (no boiling)."""
-    h = (int(round(a * 2)) * 73856093) ^ (int(round(b * 2)) * 19349663) ^ (seed * 83492791)
-    h &= 0xFFFFFFFF
-    return ((h % 1000) / 500 - 1) * j, (((h // 1000) % 1000) / 500 - 1) * j
 
 
 # ── projection and depth geometry (unit-free screen coordinates) ─────────
@@ -254,54 +256,113 @@ def _tube_facet(sg):
     return f
 
 
-def _halfplane(poly, o, m, off):
-    """The part of a convex polygon where (p - o) . m >= off."""
-    out = []
-    n = len(poly)
-    for i in range(n):
-        p, q = poly[i], poly[(i + 1) % n]
-        dp = (p[0] - o[0]) * m[0] + (p[1] - o[1]) * m[1] - off
-        dq = (q[0] - o[0]) * m[0] + (q[1] - o[1]) * m[1] - off
-        if dp >= 0:
-            out.append(p)
-        if (dp >= 0) != (dq >= 0):
-            t = dp / (dp - dq)
-            out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
-    return out
+def _circle(x, y, r):
+    n = smooth._n
+    return "M%s %sa%s %s 0 1 0 %s 0a%s %s 0 1 0 %s 0Z" % (n(x - r), n(y), n(r), n(r), n(2 * r), n(r), n(r), n(-2 * r))
 
 
-def _runs_svg(runs, scr, hard, soft):
-    """Contour runs (edge, t0, t1, cls) along a closed polygon, joined into
-    as few polylines as possible."""
-    n = len(scr)
-    paths, cur = [], None
-    for i, t0, t1, cls in runs:
-        (ax, ay), (bx, by) = scr[i], scr[(i + 1) % n]
-        p0 = (ax + (bx - ax) * t0, ay + (by - ay) * t0)
-        p1 = (ax + (bx - ax) * t1, ay + (by - ay) * t1)
-        full = t0 < 1e-9 and t1 > 1 - 1e-9
-        if cur and cur[0] == cls and cur[2] == (i - 1, 1.0) and t0 < 1e-9:
-            cur[1].append(p1)
-            cur[3] = cur[3] or full
-        else:
-            cur = [cls, [p0, p1], None, full]
-            paths.append(cur)
-        cur[2] = (i, 1.0) if t1 > 1 - 1e-9 else (i, t1)
-    if len(paths) > 1:
-        f, l = paths[0], paths[-1]
-        if f[0] == l[0] and l[2] == (n - 1, 1.0) and abs(f[1][0][0] - l[1][-1][0]) < 1e-6 and abs(f[1][0][1] - l[1][-1][1]) < 1e-6:
-            l[1].extend(f[1][1:]); paths.pop(0)
-    out = []
-    for cls, pts, _, full in paths:
-        if not full and sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])) < 3.0:
-            continue                                  # a stub at a corner, not a contour
-        out.append('<polyline points="%s" fill="none"%s/>' % (_pl(pts), hard if cls == 2 else soft))
+def _capsule(ax, ay, ra, bx, by, rb):
+    """The path round two circles: a rounded, tapered limb segment."""
+    d = math.hypot(bx - ax, by - ay)
+    if d <= abs(ra - rb) + 0.02:
+        return _circle(ax, ay, ra) if ra >= rb else _circle(bx, by, rb)
+    n = smooth._n
+    t = math.atan2(by - ay, bx - ax); g = math.acos((ra - rb) / d)
+    P = lambda x, y, r, a: (x + r * math.cos(a), y + r * math.sin(a))
+    a0, a1 = P(ax, ay, ra, t + g), P(ax, ay, ra, t - g)
+    b0, b1 = P(bx, by, rb, t + g), P(bx, by, rb, t - g)
+    x, y = round(a0[0], 2), round(a0[1], 2)
+    out = "M" + smooth._join([n(x), n(y)])
+    for r, big, p in ((ra, g < math.pi / 2, a1), (None, 0, b1), (rb, g > math.pi / 2, b0)):
+        dx, dy = n(p[0] - x), n(p[1] - y)
+        out += "l" + smooth._join([dx, dy]) if r is None else "a%s %s 0 %d 1 %s" % (n(r), n(r), big, smooth._join([dx, dy]))
+        x += float(dx); y += float(dy)
+    return out + "Z"
+
+
+def _dashes(q, pat):
+    """A polyline cut into dashes of the given lengths (on, off, on, ...)."""
+    pat = pat * 2 if len(pat) % 2 else pat
+    out, k, left, cur = [], 0, pat[0], [q[0]]
+    for a, b in zip(q, q[1:]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        at = 0.0
+        while L - at > left:
+            at += left
+            p = (a[0] + (b[0] - a[0]) * at / L, a[1] + (b[1] - a[1]) * at / L)
+            if k % 2 == 0:
+                out.append(smooth.straight(cur + [p], False))
+            cur = [p]
+            k += 1; left = pat[k % len(pat)]
+        left -= L - at
+        cur.append(b)
+    if k % 2 == 0 and len(cur) > 1:
+        out.append(smooth.straight(cur, False))
     return "".join(out)
 
 
-def _shade_n(n, st, sl, sr):
-    t = abs(n[0]) + abs(n[1]) + abs(n[2]) or 1
-    return (sr * abs(n[0]) + sl * abs(n[1]) + st * abs(n[2])) / t
+def _stitch(runs, gap=3.2):
+    """Joins outline pieces (class, mat, points, closed) that end where another
+    of the same class begins, so a limb's outline is one unbroken line."""
+    out = [r for r in runs if r[3]]
+    runs = [r for r in runs if not r[3]]
+    while runs:
+        c, m, pts, _ = runs.pop(0)
+        pts = list(pts)
+        while True:
+            e = pts[-1]
+            best = min(((math.dist(e, r[2][0]), i) for i, r in enumerate(runs) if r[0] == c and (c == 2 or r[1] == m)), default=(gap, -1))
+            home = math.dist(e, pts[0])
+            if len(pts) > 3 and home <= best[0] and home < gap:
+                out.append((c, m, pts, True)); break
+            if best[0] >= gap:
+                s = pts[0]
+                back = min(((math.dist(s, r[2][-1]), i) for i, r in enumerate(runs) if r[0] == c and (c == 2 or r[1] == m)), default=(gap, -1))
+                if back[0] < gap:
+                    q = runs.pop(back[1]); pts = _meet(list(q[2]), pts); continue
+                out.append((c, m, pts, False)); break
+            q = runs.pop(best[1]); pts = _meet(pts, list(q[2]))
+    return out
+
+
+def _meet(a, b):
+    """Two polylines joined where they come closest near their ends."""
+    k = min(4, len(a)); l = min(4, len(b))
+    d, i, j = min((math.dist(a[-1 - i], b[j]), i, j) for i in range(k) for j in range(l))
+    return a[:len(a) - i] + (b[j + 1:] if d < 1.0 else b[j:])
+
+
+def _loop_spline(q, sub=6):
+    """A closed curve through the points, as a dense polyline."""
+    n, out = len(q), []
+    for i in range(n):
+        o, p, r, s = q[i - 1], q[i], q[(i + 1) % n], q[(i + 2) % n]
+        for j in range(sub):
+            t = j / sub
+            out.append(tuple(0.5 * (2 * p[c] + (r[c] - o[c]) * t + (2 * o[c] - 5 * p[c] + 4 * r[c] - s[c]) * t * t
+                                    + (3 * p[c] - o[c] - 3 * r[c] + s[c]) * t ** 3) for c in (0, 1)))
+    return out
+
+
+def _patch_facet(sd, ids):
+    """What a patch of a curved solid counts as when sorting: the hull of its
+    drawing with the plane that best fits its depth."""
+    pts = [sd.S[i] for i in ids]
+    h = smooth.hull(pts)
+    if len(h) < 3 or smooth.area2(h) < 1e-7:
+        return None
+    n = len(pts)
+    ds = [sd.D[i] for i in ids]
+    mx = sum(p[0] for p in pts) / n; my = sum(p[1] for p in pts) / n; md = sum(ds) / n
+    xx = yy = xy = xd = yd = 0.0
+    for (x, y), d in zip(pts, ds):
+        x -= mx; y -= my; d -= md
+        xx += x * x; yy += y * y; xy += x * y; xd += x * d; yd += y * d
+    det = xx * yy - xy * xy
+    a, b = ((xd * yy - yd * xy) / det, (yd * xx - xd * xy) / det) if det > 1e-9 * (xx + yy) ** 2 + 1e-16 else (0.0, 0.0)
+    f = _Facet(); f.kind = "p"; f.k = (a, b, md - a * mx - b * my)
+    f.poly = h; f.bb = _bbox2(h)
+    return f
 
 
 def _clip(subject, clipper):
@@ -415,11 +476,11 @@ def _hex_overlap(a, b):
 
 
 class _Item:
-    __slots__ = ("kind", "data", "marks", "atom", "tag", "box", "bb", "local", "T", "ol", "tf")
+    __slots__ = ("kind", "data", "marks", "atom", "tag", "box", "bb", "local", "T", "ol", "tf", "rid")
 
     def __init__(self, kind, data, tag):
         self.kind, self.data, self.marks, self.atom, self.tag, self.box = kind, data, [], None, tag, None
-        self.bb, self.local, self.T, self.ol, self.tf = None, None, None, None, None
+        self.bb, self.local, self.T, self.ol, self.tf, self.rid = None, None, None, None, None, 0
 
 
 class _Atom:
@@ -629,23 +690,61 @@ class View:
     def wire(self, a, b, sag=0.6, mat="wire", width=1.2, n=20):
         return self.sc.wire(self.T.pt(*a), self.T.pt(*b), sag * self.T.k, mat, width, n)
 
-    def cylinder(self, x, y, z, r, h, mat, bands=(), n=28, cap=True):
+    def cylinder(self, x, y, z, r, h, mat, bands=(), n=None, cap=True):
         k = self.T.k
         X, Y, Z = self.T.pt(x, y, z)
         bands = tuple((self.T.pt(0, 0, b0)[2], self.T.pt(0, 0, b1)[2], m) for b0, b1, m in bands)
-        return self.sc.cylinder(X, Y, Z, r * k, h * k, mat, bands=bands, n=n, cap=cap)
+        return self.sc.cylinder(X, Y, Z, r * k, h * k, mat, bands=bands, cap=cap)
 
-    def tower(self, x, y, z, r0, r1, h, mat, bands=(), n=28):
+    def tower(self, x, y, z, r0, r1, h, mat, bands=(), n=None):
         k = self.T.k
         X, Y, Z = self.T.pt(x, y, z)
         bands = tuple((self.T.pt(0, 0, b0)[2], self.T.pt(0, 0, b1)[2], m) for b0, b1, m in bands)
-        return self.sc.tower(X, Y, Z, r0 * k, r1 * k, h * k, mat, bands=bands, n=n)
+        return self.sc.tower(X, Y, Z, r0 * k, r1 * k, h * k, mat, bands=bands)
+
+    def drum(self, x, y, z, axis, prof, mat, top=None, bands=(), rings=(), spokes=None):
+        """Scene.drum in the model's coordinates. Whichever end faces the
+        viewer after the object is turned gets top, rings and spokes."""
+        k = self.T.k
+        v = self.T.dir({"x": (1, 0, 0), "y": (0, 1, 0), "z": (0, 0, 1)}[axis])
+        i = next(j for j in range(3) if v[j])
+        prof = [(s * k, r * k) for s, r in prof]
+        bands = [(b0 * k, b1 * k, m) for b0, b1, m in bands]
+        P = list(self.T.pt(x, y, z))
+        if v[i] < 0:                                 # it now runs away from the viewer: build it from the other end
+            L = prof[-1][0]
+            P[i] -= L
+            prof = [(L - s, r) for s, r in reversed(prof)]
+            bands = [(L - b1, L - b0, m) for b0, b1, m in bands]
+        return self.sc.drum(*P, "xyz"[i], prof, mat, top=top, bands=bands, rings=rings, spokes=spokes)
+
+    def tube(self, segs):
+        """Scene.tube in the model's coordinates: hoses, handles, balls, a
+        crown of leaves (several balls in one call are one shape)."""
+        k = self.T.k
+        return self.sc.tube([(self.T.pt(*a), ra * k, self.T.pt(*b), rb * k) + tuple(rest) for a, ra, b, rb, *rest in segs])
+
+    def solid(self, rings, mat, top=None, bottom=None, soft=True, sub=3, small=False):
+        """Scene.solid in the model's coordinates."""
+        return self.sc.solid(rings, mat, top=top, bottom=bottom, soft=soft, to_w=lambda p: self.T.pt(*p), sub=sub, small=small)
 
     def cloud(self, x, y, z, r, mat="white", opacity=0.95):
         return self.sc.cloud(*self.T.pt(x, y, z), r * self.T.k, mat, opacity)
 
     def mark(self, on, face, shapes):
         return self.sc.mark(on, face, shapes)
+
+    def mark_disc(self, on, shapes):
+        return self.sc.mark_disc(on, shapes)
+
+    def paint(self, sd, face, shapes):
+        return self.sc.paint(sd, face, shapes)
+
+    def layer(self, sd, **kw):
+        return self.sc.layer(sd, **kw)
+
+    def shadow_poly(self, pts):
+        return self.sc.shadow_poly([self.T.pt(*p) for p in pts])
 
     def face_mark(self, x, y, z, side, shapes, on=None):
         U, V = _LEGACY_AXES[side]
@@ -692,20 +791,21 @@ class View:
 
 
 class Scene:
-    def __init__(self, unit=28, seed=7, sketch=0.5, stroke=1.6, snap=1 / 20, pad=16,
-                 background=False):
-        self.u, self.seed, self.sketch, self.stroke = unit, seed, sketch, stroke
+    def __init__(self, unit=28, stroke=None, snap=1 / 20, pad=16, background=False):
+        self.u = unit
+        self.stroke = stroke or max(1.0, min(1.8, 0.9 + unit / 60))
         self.snap, self.pad, self.background = snap, pad, background
         self.atoms, self._items, self._stack, self._seq, self._last = [], [], [], 0, None
         self._bb = None
         self._tag = None
-        self._ol, self._olseq = None, 0
-        self._softol = set()
-        self._olw = {}
+        self._ol, self._olseq = None, 0                  # current outline group (see outline())
+        self._softol = set()                             # outline groups with soft inner lines
+        self._olw = {}                                   # outline group -> ink width factor
         self.stats = {}
+        self._ops, self._uid, self._nclip = None, 0, 0
+        self._rules = {}
         self.instances, self._names = [], {}
 
-    # ── grid ─────────────────────────────────────────────────────────────
     def sn(self, v):
         return round(v / self.snap) * self.snap if self.snap else v
 
@@ -886,31 +986,108 @@ class Scene:
         return self._emit("shadowp", tuple(pts), (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)),
                           [_plane_facet(pts)], boxlike=True)
 
-    def _round_facets(self, x, y, z, prof, k=8):
-        """Facets of the visible half of a round solid. prof: [(r, z), ...]."""
-        fs = []
-        angs = [-math.pi / 4 + math.pi * i / k for i in range(k + 1)]
-        for (ra, za), (rb, zb) in zip(prof, prof[1:]):
-            for a0, a1 in zip(angs, angs[1:]):
-                fs.append(_plane_facet([(x + ra * math.cos(a0), y + ra * math.sin(a0), za),
-                                        (x + ra * math.cos(a1), y + ra * math.sin(a1), za),
-                                        (x + rb * math.cos(a1), y + rb * math.sin(a1), zb),
-                                        (x + rb * math.cos(a0), y + rb * math.sin(a0), zb)]))
-        rt, zt = prof[-1]
-        fs.append(_plane_facet([(x + rt * math.cos(i * math.pi / 6), y + rt * math.sin(i * math.pi / 6), zt) for i in range(12)]))
-        return fs
+    def solid(self, rings, mat, top=None, bottom=None, soft=True, to_w=None, sub=3, small=False):
+        """A smooth body lofted through rings of points (lists of the same
+        length, bottom to top or along any line): a head, a cushion, a pine's
+        skirt. mat: one material, or a list with one per interval; top/bottom:
+        cap materials (None: open). soft=False keeps the faces flat. Rings:
+        smooth.disc() for round ones, people.rring() for rounded rectangles.
+        It sorts patch by patch and draws as one shape; small=True sorts it
+        as a single unit (a shoe, an ear: nothing passes between its parts)."""
+        mats = mat if isinstance(mat, list) else [mat] * (len(rings) - 1)
+        sd = smooth.Solid(rings, to_w or (lambda p: p), mats, top, bottom, soft, sub, small)
+        self._uid += 1
+        own = None if self._ol else self.new_outline("solid")    # on its own, it is its own figure
+        if own:
+            self._ol = own
+        sd.uid, sd.ol = self._uid, self._ol
+        for pid, fs in list(sd.patches.items()):
+            ids = list({i for f in fs for i in f[0]})
+            facet = _patch_facet(sd, ids)
+            if facet is None:                            # seen edge-on: nothing to draw
+                del sd.patches[pid]
+                continue
+            xs, ys, zs = zip(*(sd.W[i] for i in ids))
+            self._emit("patch", (sd, pid), (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)), [facet]).tf = [facet]
+        if own:
+            self._ol = None
+        return sd
 
-    def cylinder(self, x, y, z, r, h, mat, bands=(), n=28, cap=True):
+    def layer(self, part, over=(), under=(), front_under=()):
+        """Say how a solid or a tube layers with others it wraps or touches,
+        where a thin shell is too close for the depth test to be sure: a shirt
+        over the hips, a cap over the head. front_under: solids that come out
+        through its front (a face through a hijab) but lie under the rest."""
+        me = self._rid(part)
+        for o in over:
+            self._rules[(me, None, self._rid(o))] = 1
+        for o in under:
+            self._rules[(me, None, self._rid(o))] = -1
+        for o in front_under:
+            for pid in part.patches:
+                self._rules[(me, pid, self._rid(o))] = -1 if pid[1] in _FRONT and pid[0] in (0, 1, 2) else 1
+
+    def _rid(self, part):
+        """A part's key in the layering rules (0: it has none)."""
+        if isinstance(part, smooth.Solid):
+            return part.uid
+        if part.rid == 0:
+            self._uid += 1
+            part.rid = self._uid
+        return part.rid
+
+    def _rule(self, a, b):
+        """+1 / -1 when a layering rule says unit a is in front of / behind b."""
+        a, b = a.items[0], b.items[0]
+        ra, pa = (a.data[0].uid, a.data[1]) if a.kind == "patch" else (a.rid, None)
+        rb, pb = (b.data[0].uid, b.data[1]) if b.kind == "patch" else (b.rid, None)
+        if not ra or not rb:
+            return 0
+        g = self._rules.get
+        r = g((ra, None, rb)) or g((ra, pa, rb))
+        if r:
+            return r
+        r = g((rb, None, ra)) or g((rb, pb, ra))
+        return -r if r else 0
+
+    def drum(self, x, y, z, axis, prof, mat, top=None, bands=(), rings=(), spokes=None):
+        """A round body on an axis ('x', 'y' or 'z') from the centre of its
+        near end (x, y, z): a wheel, a pot, a pipe, a tank. prof: a list of
+        (distance along the axis, radius). top: the far end's colour (None:
+        open). bands: (from, to, mat) along the axis; rings: (fraction of the
+        radius, mat) discs on the end; spokes: (count, fraction, mat, width)."""
+        k = "xyz".index(axis)
+        a, b = [i for i in range(3) if i != k]
+        c = (x, y, z)
+
+        def at(s, r, t):
+            q = [0.0, 0.0, 0.0]
+            q[k] = c[k] + s; q[a] = c[a] + r * math.cos(t); q[b] = c[b] + r * math.sin(t)
+            return tuple(q)
+        fs = []
+        angs = [-math.pi / 4 + math.pi * i / 8 for i in range(9)]
+        for (s0, r0), (s1, r1) in zip(prof, prof[1:]):
+            for t0, t1 in zip(angs, angs[1:]):
+                fs.append(_plane_facet([at(s0, r0, t0), at(s0, r0, t1), at(s1, r1, t1), at(s1, r1, t0)]))
+        s1, r1 = prof[-1]
+        fs.append(_plane_facet([at(s1, r1, i * math.pi / 8) for i in range(16)]))
+        R = max(r for s, r in prof)
+        lo = [c[i] - R for i in range(3)]; hi = [c[i] + R for i in range(3)]
+        lo[k], hi[k] = c[k] + prof[0][0], c[k] + s1
+        return self._emit("drum", (c, k, tuple(prof), tuple(bands), (mat, top), tuple(rings), spokes),
+                          (lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]), fs)
+
+    def cylinder(self, x, y, z, r, h, mat, bands=(), n=None, cap=True):
         """Vertical cylinder centred at (x,y). bands=[(z0, z1, mat), ...] paints
         stripes (chimney bands, pipe rings) in world z."""
-        return self._emit("cyl", (x, y, z, r, h, mat, n, 0, tuple(bands), cap), (x - r, x + r, y - r, y + r, z, z + h),
-                          self._round_facets(x, y, z, [(r, z), (r, z + h)]))
+        top = next((m for b0, b1, m in bands if b0 < z + h - 1e-6 <= b1 + 1e-9), mat)
+        return self.drum(x, y, z, "z", [(0.0, r), (h, r)], mat, top if cap else None, [(b0 - z, b1 - z, m) for b0, b1, m in bands])
 
-    def tower(self, x, y, z, r0, r1, h, mat, bands=(), n=28):
+    def tower(self, x, y, z, r0, r1, h, mat, bands=(), n=None):
         """Cooling tower: r0 at the base, waist 0.86*r1 at 2/3 h, lip r1, hollow top."""
-        R = max(r0, r1)
-        return self._emit("cyl", (x, y, z, r0, h, mat, n, r1, tuple(bands), True), (x - R, x + R, y - R, y + R, z, z + h),
-                          self._round_facets(x, y, z, [(r0, z), (r1 * 0.86, z + h * 0.66), (r1, z + h)]))
+        w, m = r1 * 0.86, 0.66
+        rad = lambda t: math.sqrt(w * w + (r0 * r0 - w * w) * ((m - t) / m) ** 2) if t < m else math.sqrt(w * w + (r1 * r1 - w * w) * ((t - m) / (1 - m)) ** 2)
+        return self.drum(x, y, z, "z", [(h * i / 9, rad(i / 9)) for i in range(10)], mat, mat, [(b0 - z, b1 - z, bm) for b0, b1, bm in bands])
 
     def cloud(self, x, y, z, r, mat="white", opacity=0.95):
         """Steam/smoke puff of overlapping circles, outlined as one shape."""
@@ -965,13 +1142,12 @@ class Scene:
         U, V = _LEGACY_AXES[side]
         self._put_mark((x, y, z), U, V, side, shapes, on)
 
-    def _put_mark(self, A, U, V, side, shapes, on, clip=False):
-        """side: 'r', 'l', 't', or the face's world normal (shaded like the face).
-        clip: keep the marks inside the face they sit on (polys only)."""
+    def _put_mark(self, A, U, V, side, shapes, on):
+        """side: 'r', 'l', 't', or the face's world normal (shaded like the face)."""
         it = on or self._find_face(A, side, U, V) or self._last
         if it is None:
             it = self._emit("none", None, (A[0], A[0], A[1], A[1], A[2], A[2]), [])
-        it.marks.append((tuple(A), tuple(U), tuple(V), side, shapes, clip))
+        it.marks.append((tuple(A), tuple(U), tuple(V), side, shapes))
 
     def mark(self, on, face, shapes):
         """Details on one face of a box (or the top of a tile), in the face's
@@ -989,6 +1165,22 @@ class Scene:
         if side is None:
             return                                  # that face is turned away
         self._put_mark(T.pt(*A), T.vec(*U), T.vec(*V), side, shapes, on)
+
+    def mark_disc(self, on, shapes):
+        """Details on the end of a drum that faces the viewer: a runs left to
+        right and b up from its centre."""
+        c, k, prof = on.data[:3]
+        A = list(c); A[k] += prof[-1][0]
+        U, V, side = {0: ((0, -1, 0), (0, 0, 1), "r"), 1: ((1, 0, 0), (0, 0, 1), "l"), 2: ((1, 0, 0), (0, 1, 0), "t")}[k]
+        self._put_mark(A, U, V, side, shapes, on)
+
+    def paint(self, sd, face, shapes):
+        """Details on a curved solid, in the coordinates it was built in:
+        'front'/'back' take (y, z), 'left'/'right' (x, z), 'top' (x, y).
+        Shapes follow the surface and stop where it turns away."""
+        n = FACE_NORMALS[face]
+        ax = next(i for i in range(3) if n[i])
+        sd.paint(ax, n[ax], _prims(shapes, 1.0))
 
     # ── objects: build once in their own space, then place ───────────────
     def place(self, model, x=0, y=0, z=0, rot=0, mirror=False, scale=1.0, name=None, **kw):
@@ -1070,6 +1262,7 @@ class Scene:
                 a.sbb = None
         succ = [[] for _ in range(n)]
         indeg = [0] * n
+        uid = [a.items[0].data[0].uid if a.items[0].kind == "patch" and len(a.items) == 1 else 0 for a in A]
         idx = sorted((i for i in range(n) if A[i].sbb), key=lambda i: A[i].sbb[0])
         pairs = exact = 0
         for p in range(len(idx)):
@@ -1078,7 +1271,17 @@ class Scene:
                 j = idx[q]; aj = A[j]; sj = aj.sbb
                 if sj[0] >= si[2]:
                     break
-                if sj[1] >= si[3] or si[1] >= sj[3]:
+                if sj[1] >= si[3] or si[1] >= sj[3] or (uid[i] and uid[i] == uid[j]):
+                    continue                             # (patches of one solid never cover each other)
+                r = self._rule(ai, aj)
+                if r:
+                    if _compare(ai, aj, early=True) is None:
+                        continue
+                    pairs += 1
+                    if r < 0:
+                        succ[i].append(j); indeg[j] += 1
+                    else:
+                        succ[j].append(i); indeg[i] += 1
                     continue
                 r = _behind(ai.bb, aj.bb)
                 if ai.boxlike and aj.boxlike:
@@ -1104,26 +1307,49 @@ class Scene:
                     succ[i].append(j); indeg[j] += 1
                 else:
                     succ[j].append(i); indeg[i] += 1
-        heap = [(A[i].seq, i) for i in range(n) if indeg[i] == 0]
-        heapq.heapify(heap)
+        # paint back to front, keeping each solid in one piece where the order allows:
+        # finish the solid at hand, else take what can be finished at once, else start a partial one
         done, out, cycles = [False] * n, [], 0
+        singles, ready, left = [], {}, {}
+        for i in range(n):
+            if uid[i]:
+                left[uid[i]] = left.get(uid[i], 0) + 1
+
+        def free(i):
+            if uid[i]:
+                heapq.heappush(ready.setdefault(uid[i], []), (A[i].seq, i))
+            else:
+                heapq.heappush(singles, (A[i].seq, i))
+        for i in range(n):
+            if indeg[i] == 0:
+                free(i)
+        cur = 0
         self.cycle_units = []
         while len(out) < n:
-            if not heap:   # cyclic overlap: release the furthest-back unit
+            if not singles and not any(ready.values()):  # cyclic overlap: release the furthest-back unit
                 cycles += 1
                 k = min((i for i in range(n) if not done[i]),
                         key=lambda i: (indeg[i], A[i].bb[1] + A[i].bb[3] + A[i].bb[5], A[i].seq))
                 indeg[k] = 0
-                heap.append((A[k].seq, k))
+                free(k)
                 self.cycle_units.append(A[k])
-            _, i = heapq.heappop(heap)
+            if cur and ready.get(cur):
+                h = ready[cur]
+            else:
+                pick = [(q[0][0] + (0 if len(q) == left[v] else _PARTIAL), q[0][1], q) for v, q in ready.items() if q]
+                if singles:
+                    pick.append((singles[0][0], singles[0][1], singles))
+                h = min(pick)[2]
+            _, i = heapq.heappop(h)
             if done[i]:
                 continue
-            done[i] = True; out.append(A[i])
+            done[i] = True; out.append(A[i]); cur = uid[i]
+            if cur:
+                left[cur] -= 1
             for j in succ[i]:
                 indeg[j] -= 1
                 if indeg[j] == 0 and not done[j]:
-                    heapq.heappush(heap, (A[j].seq, j))
+                    free(j)
         self.stats = {"units": n, "pairs": pairs, "exact_tests": exact, "cycles": cycles}
         return out
 
@@ -1146,6 +1372,16 @@ class Scene:
         return bad
 
     # ── rendering ────────────────────────────────────────────────────────
+    # Two passes. _compile() turns the sorted units into paths once, with
+    # colours still named (a material plus the way its surface looks);
+    # _render(theme) only fills the colours in, so both themes, and both GIFs,
+    # come from one layout.
+    #
+    # An op is (path, fill, fill opacity, stroke, stroke width, stroke opacity)
+    #   fill    None, ("c", material, weights, softness) or ("g", gradient id)
+    #   stroke  None, "k" / "i" (outer / inner ink), "=" (the fill's own colour,
+    #           closing hairline gaps), or a colour like a fill's, with an
+    #           optional last factor that darkens it
     def _c(self, m):
         pal = self._pal
         if m is None:
@@ -1158,245 +1394,104 @@ class Scene:
             return pal[m[1:]]
         return pal[m]
 
-    def _pts(self, pts):
-        j, sd = self.sketch, self.seed
-        out = []
-        for (a, b) in pts:
-            if j:
-                da, db = _jit(a, b, sd, j); out.append((a + da, b + db))
+    def _paint(self, f):
+        """A fill or stroke description -> an SVG colour, for this theme."""
+        got = self._paints.get(f)
+        if got is None:
+            if f[0] == "g":
+                got = "url(#g%d)" % f[1]
             else:
-                out.append((a, b))
-        return out
+                m, w, soft = f[1], f[2], f[3]
+                got = self._c(m)
+                if w is not None and not (isinstance(m, str) and m[0] in "!#_"):
+                    k = sum(a * b for a, b in zip(w, self._light))
+                    got = shade(got, 1 + (k - 1) * soft)
+                if len(f) > 4:
+                    got = shade(got, f[4])
+            self._paints[f] = got
+        return got
 
-    def _face_svg(self, pts, fill, op=1, stroke=True):
-        q = " ".join("%.1f,%.1f" % t for t in self._pts(pts))
-        st = ' class="k"' if stroke else ""          # .k = the ink outline, defined once in <style>
-        return '<polygon points="%s" fill="%s"%s%s/>' % (q, fill, st, "" if op == 1 else ' fill-opacity="%.2f"' % op)
+    def _px(self, wpts):
+        """World points -> pixels, growing the drawing's bounds."""
+        return [self.p(*q) for q in wpts]
 
-    def _face(self, it, k, wpts, fill, op=1, stroke=True):
-        """One face from world points. Outside an outline group: filled and
-        fully bordered. Inside one: filled, then bordered only along the
-        stretches of its edges that are the group's silhouette."""
-        if it.ol is None or not stroke:
-            if it.ol in self._softol:
-                q = " ".join("%.1f,%.1f" % self.p(*t) for t in wpts)
-                return '<polygon points="%s" fill="%s" stroke="%s" stroke-width="0.6"/>' % (q, fill, fill)
-            return self._face_svg([self.p(*q) for q in wpts], fill, op, stroke)
-        soft_grp = it.ol in self._softol
-        scr = [self.p(*q) for q in wpts] if soft_grp else self._pts([self.p(*q) for q in wpts])
-        opa = "" if op == 1 else ' fill-opacity="%.2f"' % op
-        seam = (' stroke="%s" stroke-width="0.7"' % fill) if op == 1 else ""      # close anti-aliasing gaps
-        out = ['<polygon points="%s" fill="%s"%s%s/>' % (_pl(scr), fill, seam, opa)]
-        n = len(scr)
-        if it.ol in self._softol:
-            runs = self._contours(it, _plane_facet(wpts), [_S(*q) for q in wpts], skip={(id(it), k)})
-            self._late.append(_runs_svg(runs, scr, self._hard_style(it.ol), self._soft_style(fill, it.ol)))
-            return "".join(out)
-        for i, t0, t1 in self._silhouette(it, k, wpts):
-            (ax, ay), (bx, by) = scr[i], scr[(i + 1) % n]
-            out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="k"/>'
-                       % (ax + (bx - ax) * t0, ay + (by - ay) * t0, ax + (bx - ax) * t1, ay + (by - ay) * t1))
-        return "".join(out)
+    def _grow(self, pts):
+        bb = self._bb
+        for x, y in pts:
+            if x < bb[0]: bb[0] = x
+            if y < bb[1]: bb[1] = y
+            if x > bb[2]: bb[2] = x
+            if y > bb[3]: bb[3] = y
+        return pts
 
-    def _soft_style(self, fill, ol=None):
-        return ' stroke="%s" stroke-width="%.2f"' % (shade(fill, 0.66), self.stroke * 0.62 * self._olw.get(ol, 1.0))
+    def _op(self, d, fill=None, op=1, stroke=None, width=None, sop=1):
+        if d:
+            self._ops.append((d, fill, op, stroke, width, sop))
 
-    def _hard_style(self, ol):
-        w = self._olw.get(ol)
-        return ' class="k"' if w is None else ' class="k" stroke-width="%.2f"' % (self.stroke * w)
-
-    def _contours(self, it, me, poly, skip=(), own=()):
-        """For a soft outline group (a person): stretches (edge, t0, t1, cls) of
-        a shape's edges that need a line. cls 2: the outer silhouette (ink);
-        cls 1: the shape passes in front of another part of the same group
-        (a thin line in a darker shade of its own colour). Where the group
-        continues at the same depth (hair into forehead, shirt into sleeve)
-        there is no line at all. `own`: convex pieces of the same shape (a
-        tube's other segments): no line inside them."""
-        n = len(poly)
-        if me is None:
-            return [(i, 0.0, 1.0, 2) for i in range(n)]
-        others = [f for key, f in self._group_faces(it.ol) if key not in skip]
-        eps = 1.4 / self.u
-        tol = 0.1
-        out = []
-        for i in range(n):
-            (ax, ay), (bx, by) = poly[i], poly[(i + 1) % n]
-            L = math.hypot(bx - ax, by - ay)
-            if L < 1e-9:
-                continue
-            nx, ny = (by - ay) / L, -(bx - ax) / L
-            mx, my = (ax + bx) / 2 + nx * eps, (ay + by) / 2 + ny * eps
-            if _inside(me.poly, mx, my):
-                nx, ny = -nx, -ny
-            N = max(2, int(L * self.u / 3))
-            cl = []
-            for j in range(N):
-                t = (j + 0.5) / N
-                qx, qy = ax + (bx - ax) * t + nx * eps, ay + (by - ay) * t + ny * eps
-                cls = 2
-                if any(_inside(p, qx, qy) for p in own):
-                    cls = 0
-                else:
-                    ex, ey = qx - nx * eps, qy - ny * eps          # on the edge itself
-                    d0 = me.depth(ex, ey)
-                    for f in others:
-                        b = f.bb
-                        if b[0] <= qx <= b[2] and b[1] <= qy <= b[3] and _inside(f.poly, qx, qy):
-                            if abs(f.depth(ex, ey) - d0) < tol:
-                                cls = 0
-                                break
-                            cls = 1
-                cl.append(cls)
-            # a lone sample that flips class is noise at a corner, not a change of contour
-            if N >= 3:
-                for j in range(N):
-                    prv = cl[j - 1] if j > 0 else cl[j + 1]
-                    nxt = cl[j + 1] if j < N - 1 else cl[j - 1]
-                    if cl[j] != prv and prv == nxt:
-                        cl[j] = prv
-            run, rc = None, 0
-            for j in range(N + 1):
-                cls = cl[j] if j < N else -1
-                if run is not None and cls != rc:
-                    if rc > 0:
-                        out.append((i, run, j / N, rc))
-                    run = None
-                if run is None and cls > 0:
-                    run, rc = j / N, cls
-        return out
-
-    def _group_faces(self, ol):
-        if self._olfaces is None:
-            self._olfaces = {}
-            for it2 in self._items:
-                if it2.ol is None:
-                    continue
-                if it2.kind == "box":
-                    wfs = [wp[1] for wp in _box_faces(it2.data)]
-                elif it2.kind == "tile":
-                    x, y, z, w, dd = it2.data[:5]
-                    wfs = [[(x, y, z), (x + w, y, z), (x + w, y + dd, z), (x, y + dd, z)]]
-                elif it2.kind == "poly":
-                    wfs = [it2.data[0]]
-                elif it2.kind == "tube":
-                    for k2, f in enumerate(it2.tf):
-                        self._olfaces.setdefault(it2.ol, []).append(((id(it2), 1000 + k2), f))
-                    continue
-                else:
-                    continue
-                for k2, wp in enumerate(wfs):
-                    f = _plane_facet(wp)
-                    if f is not None:
-                        self._olfaces.setdefault(it2.ol, []).append(((id(it2), k2), f))
-        return self._olfaces.get(ol, [])
-
-    def _silhouette(self, it, k, wpts):
-        """Stretches (edge index, t0, t1) of a face's edges where the shape
-        meets the outside: just across the edge there is no face of the same
-        outline group continuing the surface (same depth at the edge)."""
-        me = _plane_facet(wpts)
-        poly = [_S(*q) for q in wpts]
-        n = len(poly)
-        if me is None:
-            return [(i, 0.0, 1.0) for i in range(n)]
-        others = [f for key, f in self._group_faces(it.ol) if key != (id(it), k)]
-        eps = 1.4 / self.u
-        out = []
-        for i in range(n):
-            (ax, ay), (bx, by) = poly[i], poly[(i + 1) % n]
-            L = math.hypot(bx - ax, by - ay)
-            if L < 1e-9:
-                continue
-            nx, ny = (by - ay) / L, -(bx - ax) / L
-            mx, my = (ax + bx) / 2 + nx * eps, (ay + by) / 2 + ny * eps
-            if _inside(me.poly, mx, my):
-                nx, ny = -nx, -ny
-            N = max(3, int(L * self.u / 3))
-            run = None
-            for j in range(N):
-                t = (j + 0.5) / N
-                qx, qy = ax + (bx - ax) * t + nx * eps, ay + (by - ay) * t + ny * eps
-                d0 = me.depth(qx, qy)
-                cont = False
-                for f in others:
-                    b = f.bb
-                    if b[0] <= qx <= b[2] and b[1] <= qy <= b[3] and _inside(f.poly, qx, qy) and abs(f.depth(qx, qy) - d0) < 0.12:
-                        cont = True
-                        break
-                if not cont:
-                    run = (j / N if run is None else run[0], (j + 1) / N)
-                elif run is not None:
-                    out.append((i,) + run); run = None
-            if run is not None:
-                out.append((i,) + run)
-        return out
-
-    def _render(self, theme, grid_overlay=False):
-        pal = PALETTES[theme]
-        self._pal, self._ink, self._iop = pal, pal["_ink"], pal["_ink_op"]
-        st, sl, sr = pal["_shade"]
+    def _compile(self):
+        if self._ops is not None:
+            return
+        self._ops, self._grads, self._gid = [], [], {}
         self._bb = [1e9, 1e9, -1e9, -1e9]
         self._olfaces = None
-        self._clipn = 0
+        runs, parts = [], {}                             # a run of patches of one curved solid is one drawing
+        for it in (it for g in self._order() for it in g.items):
+            if it.kind != "patch":
+                runs.append((it, None)); continue
+            if not (runs and runs[-1][1] and runs[-1][0].data[0] is it.data[0]):
+                runs.append((it, []))
+                parts[it.data[0].uid] = parts.get(it.data[0].uid, 0) + 1
+            runs[-1][1].append(it.data[1])
+        for it, pids in runs:
+            if pids:
+                self._draw_solid(it.data[0], pids, it, parts[it.data[0].uid] > 1)
+            else:
+                getattr(self, "_draw_" + it.kind)(it, it.data)
+
+    def _render(self, theme, grid_overlay=False):
+        self._compile()
+        pal = PALETTES[theme]
+        self._pal = pal
+        st, sl, sr = pal["_shade"]
+        self._light = (sr, sl, st, sl * 0.97, sr * 0.94, sr * 0.86)
+        self._paints = {}
         o = []
-        P = self.p
-        self._late = []                 # a person's contour lines go on top of the paint on its face
-        for g in self._order():
-            for it in g.items:
-                kind, d = it.kind, it.data
-                self._late = []
-                if kind == "box":
-                    x, y, z, w, dd, h, mat, top, faces, op = d
-                    c = self._c(mat); ct = self._c(top) or c
-                    for k_, wp in enumerate(_box_faces(d)):
-                        fill = shade(ct, st) if wp[0] == "t" else shade(c, sl if wp[0] == "l" else sr)
-                        o.append(self._face(it, k_, wp[1], fill, op))
-                elif kind == "tile":
-                    x, y, z, w, dd, mat, strk, op = d
-                    o.append(self._face(it, 0, [(x, y, z), (x + w, y, z), (x + w, y + dd, z), (x, y + dd, z)], self._c(mat), op, strk))
-                elif kind == "shadow":
-                    x, y, z, w, dd = d
-                    q = " ".join("%.1f,%.1f" % P(*t) for t in [(x, y, z), (x + w, y, z), (x + w, y + dd, z), (x, y + dd, z)])
-                    o.append('<polygon points="%s" fill="%s" fill-opacity="%.2f"/>' % (q, pal["_shadow"], pal["_shadow_op"]))
-                elif kind == "line":
-                    pts, mat, width, dash, op = d
-                    col = self._c(mat); aop = self._iop if mat == "_ink" else 1
-                    q = " ".join("%.1f,%.1f" % P(*t) for t in pts)
-                    o.append('<polyline points="%s" fill="none" stroke="%s" stroke-opacity="%.2f" stroke-width="%.2f"%s/>'
-                             % (q, col, aop * op, width or self.stroke, ' stroke-dasharray="%s"' % dash if dash else ""))
-                elif kind == "poly":
-                    pts, mat, strk, op = d
-                    kk = _normal_shade(pts, st, sl, sr)
-                    if it.ol in self._softol:
-                        kk = 1 + (kk - 1) * 0.7
-                    o.append(self._face(it, 0, pts, shade(self._c(mat), kk), op, strk))
-                elif kind == "cyl":
-                    o.append(self._cyl(*d))
-                elif kind == "cloud":
-                    o.append(self._cloud(*d))
-                elif kind == "tube":
-                    o.append(self._tube_svg(it, d))
-                elif kind == "shadowp":
-                    q = " ".join("%.1f,%.1f" % P(*t) for t in d)
-                    o.append('<polygon points="%s" fill="%s" fill-opacity="%.2f"/>' % (q, pal["_shadow"], pal["_shadow_op"]))
-                for m in it.marks:
-                    side = m[3]
-                    sk = _shade_n(side, st, sl, sr) if isinstance(side, tuple) else {"r": sr, "l": sl, "t": st}[side]
-                    if isinstance(side, tuple) and it.ol in self._softol:
-                        sk = 1 + (sk - 1) * 0.7
-                    svg = self._marks(*m[:5], shade_k=sk)
-                    if len(m) > 5 and m[5] and kind == "poly":
-                        self._clipn += 1
-                        cid = "c%d" % self._clipn
-                        q = _pl([self.p(*t) for t in d[0]] if it.ol in self._softol else self._pts([self.p(*t) for t in d[0]]))
-                        svg = '<clipPath id="%s"><polygon points="%s"/></clipPath><g clip-path="url(#%s)">%s</g>' % (cid, q, cid, svg)
-                    o.append(svg)
-                o.extend(self._late)
+        if self._grads:
+            o.append("<defs>")
+            for k, (p0, p1, stops, mat, soft) in enumerate(self._grads):
+                cols = [self._paint(("c", mat, w, soft)) for w in stops]
+                o.append('<linearGradient id="g%d" gradientUnits="userSpaceOnUse" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f">' % (k, *p0, *p1)
+                         + "".join('<stop offset="%s" stop-color="%s"/>' % (smooth._n(i / (len(cols) - 1)), c) for i, c in enumerate(cols))
+                         + "</linearGradient>")
+            o.append("</defs>")
+        ink = 0
+        for d, fill, op, stroke, width, sop in self._ops:
+            if stroke in ("k", "i") and fill is None and sop == 1:      # ink lines that follow each other share one path
+                key = (stroke, width)
+                if ink == key:
+                    o[-1] = o[-1][:-3] + d + '"/>'
+                    continue
+                o.append('<path class="%s"%s d="%s"/>' % (stroke, "" if width is None else ' style="stroke-width:%s"' % smooth._n(width), d))
+                ink = key
+                continue
+            ink = 0
+            if fill == "raw":
+                o.append(d); continue
+            a = ' fill="%s"' % (self._paint(fill) if fill else "none")
+            if op == "shadow":
+                op = pal["_shadow_op"]
+            if op != 1:
+                a += ' fill-opacity="%s"' % smooth._n(op)
+            if stroke == "=":
+                a += ' stroke="%s" stroke-width="%s"' % (self._paint(fill), smooth._n(width or 0.5))
+            elif stroke is not None:
+                a += ' stroke="%s" stroke-width="%s"' % (self._paint(stroke), smooth._n(width))
+                if sop != 1:
+                    a += ' stroke-opacity="%s"' % smooth._n(sop)
+            o.append("<path%s d=\"%s\"/>" % (a, d))
         if grid_overlay:
             o.append(self._grid_svg())
-        bb, self._bb = self._bb, None
-        pd = self.pad + self.stroke
+        bb, pd = self._bb, self.pad + self.stroke
         view = (math.floor(bb[0] - pd), math.floor(bb[1] - pd), math.ceil(bb[2] - bb[0] + 2 * pd), math.ceil(bb[3] - bb[1] + 2 * pd))
         return "".join(o), view
 
@@ -1406,9 +1501,115 @@ class Scene:
 
     def _style(self, theme):
         pal = PALETTES[theme]
-        return ".k{stroke:%s;stroke-opacity:%.2f;stroke-width:%.2f}" % (pal["_ink"], pal["_ink_op"], self.stroke)
+        return (".k,.i{fill:none;stroke:%s;stroke-opacity:%.2f;stroke-width:%.2f}.i{stroke-opacity:%.2f;stroke-width:%.2f}"
+                % (pal["_ink"], pal["_ink_op"], self.stroke, pal["_ink_op"] * 0.6, self.stroke * 0.6))
 
-    def _marks(self, A, U, V, side, shapes, shade_k=1.0):
+    # flat things ─────────────────────────────────────────────────────────
+    def _draw_none(self, it, d):
+        self._item_marks(it)
+
+    def _draw_box(self, it, d):
+        x, y, z, w, dd, h, mat, top, faces, op = d
+        fs = _box_faces(d)
+        for side, wp in fs:
+            f = ("c", (top or mat) if side == "t" else mat, _SIDE_W[side], 1.0)
+            self._op(smooth.straight(self._px(wp)), f, op, "=" if op == 1 else None)
+        self._item_marks(it)
+        if it.ol is not None:
+            self._silhouette_ops(it, [wp for _, wp in fs])
+            return
+        at, rings = {}, []
+        for _, wp in fs:
+            ks = []
+            for q in self._px(wp):
+                k = (round(q[0], 3), round(q[1], 3)); at[k] = q; ks.append(k)
+            rings.append(ks if smooth.area2(ks) > 0 else ks[::-1])
+        seen, inner = set(), []
+        for r in rings:
+            for a, b in zip(r, r[1:] + r[:1]):
+                if (b, a) in seen:
+                    inner.append((a, b))
+                seen.add((a, b))
+        # the box's own corners get a lighter line than its outline
+        self._op("".join(smooth.straight(e, False) for e in inner), stroke="i")
+        self._op("".join(smooth.straight(lp) for lp in smooth.loops(rings)), stroke="k")
+
+    def _draw_tile(self, it, d):
+        x, y, z, w, dd, mat, strk, op = d
+        wp = [(x, y, z), (x + w, y, z), (x + w, y + dd, z), (x, y + dd, z)]
+        path = smooth.straight(self._px(wp))
+        self._op(path, ("c", mat, None, 1.0), op)
+        self._item_marks(it)
+        if strk:
+            if it.ol is not None:
+                self._silhouette_ops(it, [wp])
+            else:
+                self._op(path, stroke="k")
+
+    def _draw_poly(self, it, d):
+        pts, mat, strk, op = d
+        path = smooth.straight(self._px(pts))
+        self._op(path, ("c", mat, smooth.cube(_normal(pts)), 1.0), op, "=" if op == 1 else None)
+        self._item_marks(it)
+        if strk:
+            if it.ol is not None:
+                self._silhouette_ops(it, [pts])
+            else:
+                self._op(path, stroke="k")
+
+    def _draw_line(self, it, d):
+        pts, mat, width, dash, op = d
+        q = self._px(pts)
+        path = smooth.straight(q, False)
+        if dash:                                         # dashes as real pieces: every renderer agrees on them
+            path = _dashes(q, [float(v) for v in str(dash).replace(",", " ").split()])
+        if mat == "_ink" and op == 1:
+            self._op(path, stroke="k", width=width)
+        else:
+            self._op(path, stroke=("c", mat, None, 1.0), width=width or self.stroke, sop=op)
+        self._item_marks(it)
+
+    def _draw_shadow(self, it, d):
+        x, y, z, w, dd = d
+        self._shadow_op(smooth.straight(self._px([(x, y, z), (x + w, y, z), (x + w, y + dd, z), (x, y + dd, z)])))
+
+    def _draw_shadowp(self, it, d):
+        self._shadow_op(smooth.curve(self._px(d), True))
+
+    def _shadow_op(self, path):
+        self._op(path, ("c", "_shadow", None, 1.0), "shadow")
+
+    def _draw_cloud(self, it, d):
+        x, y, z, r, mat, op = d
+        cx, cy = self.p(x, y, z)
+        R = r * self.u
+        circ = [(cx - R * 0.75, cy + R * 0.15, R * 0.62), (cx + R * 0.7, cy + R * 0.2, R * 0.66),
+                (cx - R * 0.1, cy - R * 0.3, R * 0.85), (cx + R * 0.15, cy + R * 0.3, R * 0.6)]
+        for a, b, rr in circ:
+            self._grow([(a - rr, b - rr), (a + rr, b + rr)])
+        f = lambda k, dx=0.0, dy=0.0: "".join(_circle(a + dx * rr, b + dy * rr, rr * k) for a, b, rr in circ)
+        self._op(f(1.0), ("c", mat, (0, 0.55, 0.45, 0, 0, 0), 1.0), op)
+        self._op(f(0.72, -0.14, -0.2), ("c", mat, W_T, 1.0), op * 0.8)
+        run = []
+        for a, b, rr in circ:                            # one soft line round the union of the puffs
+            pts = [(a + rr * math.cos(t * math.pi / 24), b + rr * math.sin(t * math.pi / 24)) for t in range(49)]
+            cur = []
+            for q in pts:
+                if any((q[0] - a2) ** 2 + (q[1] - b2) ** 2 < (r2 - 0.2) ** 2 for a2, b2, r2 in circ if (a2, b2) != (a, b)):
+                    if len(cur) > 1:
+                        run.append(cur)
+                    cur = []
+                else:
+                    cur.append(q)
+            if len(cur) > 1:
+                run.append(cur)
+        self._op("".join(smooth.curve(q) for q in run), stroke=("c", mat, W_L, 1.0, 0.72), width=self.stroke * 0.6, sop=op)
+
+    def _item_marks(self, it):
+        for A, U, V, side, shapes in it.marks:
+            self._marks(A, U, V, _SIDE_W[side] if isinstance(side, str) else smooth.cube(side), shapes)
+
+    def _marks(self, A, U, V, w, shapes):
         ax, ay, az = A
         ux, uy, uz = U
         vx, vy, vz = V
@@ -1416,224 +1617,433 @@ class Scene:
         def P(a, b):
             return self.p(ax + a * ux + b * vx, ay + a * uy + b * vy, az + a * uz + b * vz)
 
-        def col(m):
-            if m in ("_face", "_ink"):
-                return self._pal[m]
-            if isinstance(m, str) and (m.startswith("!") or m.startswith("#")):
-                return self._c(m)
-            return shade(self._c(m), shade_k)
+        def oval(a, b, ra, rb):
+            return smooth.curve([P(a + ra * math.cos(t * math.pi / 14), b + rb * math.sin(t * math.pi / 14)) for t in range(28)], True)
 
-        def ell_pts(a, b, ra, rb, n=18):
-            return [P(a + ra * math.cos(t * 2 * math.pi / n), b + rb * math.sin(t * 2 * math.pi / n)) for t in range(n)]
-
-        out = []
         for s in shapes:
             k = s[0]
             if k == "rect":
-                _, a, b, w, h, m, *op = s
-                q = [P(a, b), P(a + w, b), P(a + w, b + h), P(a, b + h)]
-                out.append('<polygon points="%s" fill="%s"%s/>' % (_pl(q), col(m), ' fill-opacity="%.2f"' % op[0] if op else ""))
+                _, a, b, wd, h, m, *op = s
+                self._op(smooth.straight([P(a, b), P(a + wd, b), P(a + wd, b + h), P(a, b + h)]), ("c", m, w, 1.0), op[0] if op else 1)
             elif k == "poly":
                 _, pts, m, *op = s
-                out.append('<polygon points="%s" fill="%s"%s/>' % (_pl([P(a, b) for a, b in pts]), col(m), ' fill-opacity="%.2f"' % op[0] if op else ""))
-            elif k == "spoly":
-                _, pts, m = s[:3]
-                c_ = col(m)
-                out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-width="0.7"/>' % (_pl([P(a, b) for a, b in pts]), c_, c_))
+                self._op(smooth.straight([P(a, b) for a, b in pts]), ("c", m, w, 1.0), op[0] if op else 1)
+            elif k == "blob":                            # a closed curve through its points
+                _, pts, m, *op = s
+                q = [P(a, b) for a, b in pts]
+                self._op(smooth.curve(_loop_spline(q), True), ("c", m, w, 1.0), op[0] if op else 1)
             elif k == "line":
-                _, pts, m, w = s
-                out.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="%.2f"/>' % (_pl([P(a, b) for a, b in pts]), col(m), w))
+                _, pts, m, wd = s
+                self._op(smooth.straight([P(a, b) for a, b in pts], False), stroke=("c", m, w, 1.0), width=wd)
             elif k == "ell":
                 _, a, b, ra, rb, m, *op = s
-                out.append('<polygon points="%s" fill="%s"%s/>' % (_pl(ell_pts(a, b, ra, rb)), col(m), ' fill-opacity="%.2f"' % op[0] if op else ""))
+                self._op(oval(a, b, ra, rb), ("c", m, w, 1.0), op[0] if op else 1)
             elif k == "ring":
-                _, a, b, ra, rb, m, w = s
-                out.append('<polygon points="%s" fill="none" stroke="%s" stroke-width="%.2f"/>' % (_pl(ell_pts(a, b, ra, rb, 24)), col(m), w))
+                _, a, b, ra, rb, m, wd = s
+                self._op(oval(a, b, ra, rb), stroke=("c", m, w, 1.0), width=wd)
             elif k == "arc":
-                _, a, b, w, dep, m, wd = s
-                p0, pm, p1 = P(a - w / 2, b), P(a, b - dep * 2), P(a + w / 2, b)
-                out.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="none" stroke="%s" stroke-width="%.2f"/>' % (*p0, *pm, *p1, col(m), wd))
-        return "".join(out)
+                _, a, b, wd, dep, m, lw = s
+                q = [P(a - wd / 2 + wd * i / 10, b - 4 * dep * (i / 10) * (1 - i / 10)) for i in range(11)]
+                self._op(smooth.curve(q), stroke=("c", m, w, 1.0), width=lw)
 
-    def _cyl(self, x, y, z, r, h, mat, n, r1, bands, cap):
-        st, sl, sr = self._pal["_shade"]
-        ink, iop, sw = self._ink, self._iop, self.stroke
-        base = self._c(mat)
-        tower = bool(r1)
-        prof = [(r, z), (r1 * 0.86, z + h * 0.66), (r1, z + h)] if tower else [(r, z), (r, z + h)]
-        zs = sorted(set([q[1] for q in prof] + [b for b0, b1, _ in bands for b in (b0, b1) if z < b < z + h]))
+    # curved things ───────────────────────────────────────────────────────
+    def _grad_fill(self, sd, mat):
+        """The fill that shades a curved solid in one of its colours."""
+        if isinstance(mat, str) and mat[0] in "!#_":
+            return ("c", mat, None, 1.0)
+        key = (sd.uid, mat)
+        got = self._gid.get(key)
+        if got is None:
+            p0, p1, stops = sd.gradient(_FIT_LIGHT)
+            u, soft = self.u, _SOFT if sd.ol in self._softol else 1.0
+            if p0 is None:
+                got = ("c", mat, stops[0], soft)
+            else:
+                got = ("g", len(self._grads))
+                self._grads.append(((p0[0] * u, p0[1] * u), (p1[0] * u, p1[1] * u), stops, mat, soft))
+            self._gid[key] = got
+        return got
 
-        def rad(zz):
-            for (ra, za), (rb, zb) in zip(prof, prof[1:]):
-                if za <= zz <= zb:
-                    return ra + (rb - ra) * (zz - za) / (zb - za)
-            return prof[-1][0]
+    def _draw_solid(self, sd, pids, it, split):
+        """One uninterrupted stretch of a solid's patches. Most solids come out
+        in one piece. When something else sorts in between (split), the first
+        piece draws the whole solid under an id and the later ones show that
+        same drawing again through a clip a hair wider than their patches, so
+        the joint between two pieces can never show."""
+        u, S, D = self.u, sd.S, sd.D
+        soft = _SOFT if it.ol in self._softol else 1.0
+        px = lambda lp: [(S[i][0] * u, S[i][1] * u) for i in lp]
+        if sd.drawn:
+            self._nclip += 1
+            d = "".join(smooth.curve(smooth.widen(px(lp), 0.6), True) for lp in smooth.loops([f[0] for p in pids for f in sd.patches[p]]))
+            self._op('<clipPath id="c%d"><path d="%s"/></clipPath><use href="#s%d" clip-path="url(#c%d)"/>' % (self._nclip, d, sd.uid, self._nclip), "raw")
+        else:
+            sd.drawn = True
+            if split:
+                self._op('<g id="s%d">' % sd.uid, "raw")
+            mats = {}
+            for f in sd.polys:
+                mats.setdefault(f[2], []).append(f)
+            for mat, fs in mats.items():
+                if sd.soft:
+                    self._op("".join(smooth.curve(self._grow(px(lp)), True) for lp in smooth.loops([f[0] for f in fs])),
+                             self._grad_fill(sd, mat), 1, "=")
+                else:
+                    for f in fs:
+                        self._op(smooth.straight(self._grow(px(f[0]))), ("c", mat, smooth.cube(f[1]), soft), 1, "=")
+            for m in sd.marks:
+                q = [[(a * u, b * u) for a, b in map(smooth.scr, lp)] for lp in m[1]]
+                if m[0] == "line":
+                    self._op("".join(smooth.curve(r) for r in q), stroke=("c", m[2], smooth.cube(m[4]), soft), width=m[3])
+                else:
+                    xs = [a for r in q for a, b in r]
+                    big = sd.soft and max(xs) - min(xs) > 5
+                    self._op("".join(smooth.curve(r, True, tol=0.05) for r in q),
+                             self._grad_fill(sd, m[2]) if big else ("c", m[2], smooth.cube(m[4]), soft), m[3])
+            if split:
+                self._op("</g>", "raw")
+        # the line round it: ink on the figure's outside, a thin shade line over the figure itself
+        group = self._group_faces(it.ol)
+        polys = [f for p in pids for f in sd.patches[p]]
+        if sd.edges is None:                             # every edge of every visible face: one that runs both ways is a seam
+            sd.edges = {e for fs in sd.patches.values() for f in fs for e in zip(f[0], f[0][1:] + f[0][:1])}
+        for mat in dict.fromkeys(f[2] for f in polys):
+            fs = [f for f in polys if f[2] == mat]
+            mine = {(sd.uid, f[3]) for f in fs}
+            others = [f for key, f in group if key not in mine]
+            for lp in smooth.loops([f[0] for f in fs]):
+                seam = [(b, a) in sd.edges for a, b in zip(lp, lp[1:] + lp[:1])]
+                if not all(seam):
+                    self._line_ops(self._classify([(S[i][0], S[i][1], D[i]) for i in lp], others, seam=seam), ("c", mat, W_L, _SOFT, 0.64), it.ol)
 
-        def mat_at(zz):
-            for b0, b1, m in bands:
-                if b0 <= zz < b1:
-                    return self._c(m)
-            return base
+    def _line_ops(self, runs, soft_col, ol):
+        w = self._olw.get(ol, 1.0)
+        for cls, pts, closed in runs:
+            d = smooth.curve(pts, closed, tol=0.12)
+            if cls == 2:
+                self._op(d, stroke="k", width=None if w == 1.0 else self.stroke * w)
+            else:
+                self._op(d, stroke=soft_col, width=self.stroke * 0.6 * w)
 
-        out = []
-        n = max(8, min(n, 2 * round(max(r, r1) * self.u * 0.45)))     # detail follows the drawn size
-        m = n // 2
-        angs = [-math.pi / 4 + math.pi * i / m for i in range(m + 1)]
-        for za, zb in zip(zs, zs[1:]):
-            c = mat_at((za + zb) / 2)
-            ra, rb = rad(za), rad(zb)
-            for i in range(m):
-                a0, a1 = angs[i], angs[i + 1]
-                am = (a0 + a1) / 2
-                k = sl + (sr - sl) * ((math.cos(am) - math.sin(am)) / 2 + 0.5)
-                col = shade(c, k)
-                q = [self.p(x + ra * math.cos(a0), y + ra * math.sin(a0), za), self.p(x + ra * math.cos(a1), y + ra * math.sin(a1), za),
-                     self.p(x + rb * math.cos(a1), y + rb * math.sin(a1), zb), self.p(x + rb * math.cos(a0), y + rb * math.sin(a0), zb)]
-                out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-width="0.6"/>' % (_pl(q), col, col))
-            if za != z and any(abs(za - b) < 1e-9 for b0, b1, _ in bands for b in (b0, b1)):
-                out.append('<polyline points="%s" fill="none" stroke="%s" stroke-opacity="%.2f" stroke-width="%.2f"/>'
-                           % (_pl([self.p(x + ra * math.cos(a), y + ra * math.sin(a), za) for a in angs]), ink, iop * 0.6, sw * 0.6))
-        for a in (angs[0], angs[-1]):
-            out.append('<polyline points="%s" fill="none" stroke="%s" stroke-opacity="%.2f" stroke-width="%.2f"/>'
-                       % (_pl([self.p(x + rr * math.cos(a), y + rr * math.sin(a), zz) for rr, zz in prof]), ink, iop, sw))
-        out.append('<polyline points="%s" fill="none" stroke="%s" stroke-opacity="%.2f" stroke-width="%.2f"/>'
-                   % (_pl([self.p(x + r * math.cos(a), y + r * math.sin(a), z) for a in angs]), ink, iop, sw))
-        if cap:
-            rt = prof[-1][0]; zt = z + h
-            ring = [self.p(x + rt * math.cos(i * 2 * math.pi / n), y + rt * math.sin(i * 2 * math.pi / n), zt) for i in range(n)]
-            out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-opacity="%.2f" stroke-width="%.2f"/>'
-                       % (_pl(ring), shade(mat_at(zt - 1e-6), st), ink, iop, sw))
-            if tower:
-                ri = rt * 0.82
-                inner = [self.p(x + ri * math.cos(i * 2 * math.pi / n), y + ri * math.sin(i * 2 * math.pi / n), zt) for i in range(n)]
-                out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-opacity="%.2f" stroke-width="%.2f"/>'
-                           % (_pl(inner), shade(base, 0.55), ink, iop * 0.6, sw * 0.7))
-        return "".join(out)
-
-    def _cloud(self, x, y, z, r, mat, op):
-        cx, cy = self.p(x, y, z)
-        R = r * self.u
-        circ = [(cx - R * 0.75, cy + R * 0.15, R * 0.62), (cx + R * 0.7, cy + R * 0.2, R * 0.66),
-                (cx - R * 0.1, cy - R * 0.3, R * 0.85), (cx + R * 0.15, cy + R * 0.3, R * 0.6)]
-        bb = self._bb
-        for a, b, rr in circ:
-            bb[0] = min(bb[0], a - rr); bb[1] = min(bb[1], b - rr); bb[2] = max(bb[2], a + rr); bb[3] = max(bb[3], b + rr)
-        c = self._c(mat); st = self._pal["_shade"][0]
-        out = ['<circle cx="%.1f" cy="%.1f" r="%.1f" fill="none" stroke="%s" stroke-opacity="%.2f" stroke-width="%.2f"/>'
-               % (a, b, rr, self._ink, self._iop * op, self.stroke * 2) for a, b, rr in circ]
-        out += ['<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="%.2f"/>' % (a, b, rr, shade(c, st), op) for a, b, rr in circ]
-        out.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity="%.2f"/>' % (cx + R * 0.15, cy + R * 0.25, R * 0.45, shade(c, 0.94), op * 0.6))
-        return "".join(out)
-
-    def _tube_svg(self, it, segs):
-        st, sl, sr = self._pal["_shade"]
+    def _classify(self, loop, others, own=(), mine=0, seam=None):
+        """Which stretches of a closed outline need a line. loop: (x, y, depth)
+        wound counter-clockwise at unit 1. Looking just outside each stretch:
+        nothing of the same figure there -> ink (2); a part of it further back
+        -> a thin line (1); a part at the same depth, or in front -> none. own:
+        (index, polygon) of the same shape's other pieces; mine: this one's index.
+        seam: which edges of the loop run inside one surface (never a line).
+        Returns [(class, pixel points, closed)]."""
         u = self.u
-        bb = self._bb
-        parts = []
-        for k, sg in enumerate(segs):
-            A, ra, B, rb, mat, ea, eb = sg[:7]
-            hull = it.tf[k].poly
-            for x, y in hull:
-                X, Y = x * u, y * u
-                if X < bb[0]: bb[0] = X
-                if Y < bb[1]: bb[1] = Y
-                if X > bb[2]: bb[2] = X
-                if Y > bb[3]: bb[3] = Y
-            parts.append(((sum(A) + sum(B)) / 2, k, sg, hull))
-        parts.sort(key=lambda q: (q[0], q[1]))
-        out = []
-        for _, k, sg, hull in parts:
-            A, ra, B, rb, mat, ea, eb = sg[:7]
-            c = self._c(mat)
-            base, dark, light = shade(c, sl), shade(c, sr), shade(c, st)
-            px = [(x * u, y * u) for x, y in hull]
-            out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-width="0.6"/>' % (_pl(px), base, base))
-            a2, b2 = _S(*A), _S(*B)
-            dx, dy = b2[0] - a2[0], b2[1] - a2[1]
-            L = math.hypot(dx, dy)
-            if L > 1e-6:
-                m = (-dy / L, dx / L)
-                if m[0] + 0.35 * m[1] < 0:
-                    m = (-m[0], -m[1])
-            else:
-                m = (0.944, 0.33)
-            R = min(ra, rb) * 1.2247
-            o2 = (a2[0], a2[1])
-            dk = _halfplane(hull, o2, m, 0.12 * R)
-            if len(dk) >= 3:
-                out.append('<polygon points="%s" fill="%s"/>' % (_pl([(x * u, y * u) for x, y in dk]), dark))
-            lt = _halfplane(hull, o2, (-m[0], -m[1]), 0.5 * R)
-            if len(lt) >= 3:
-                out.append('<polygon points="%s" fill="%s"/>' % (_pl([(x * u, y * u) for x, y in lt]), light))
-            for P, Q, r, e in ((B, A, rb, eb), (A, B, ra, ea)):
-                if e not in ("h", "o") or r <= 0:
-                    continue
-                d = _unit3((P[0] - Q[0], P[1] - Q[1], P[2] - Q[2]))
-                e1, e2 = _perp_basis(d)
-                faces = d[0] + d[1] + d[2] > 0
-                ring = []
-                for i in range(25):
-                    t = 2 * math.pi * i / 24
-                    v = (math.cos(t) * e1[0] + math.sin(t) * e2[0], math.cos(t) * e1[1] + math.sin(t) * e2[1],
-                         math.cos(t) * e1[2] + math.sin(t) * e2[2])
-                    ring.append(((P[0] + r * v[0], P[1] + r * v[1], P[2] + r * v[2]), v[0] + v[1] + v[2]))
-                if faces and e == "o":
-                    out.append('<polygon points="%s" fill="%s"/>' % (_pl([self.p(*q) for q, _ in ring[:-1]]), shade(c, 0.5)))
-                    out.append('<polyline points="%s" fill="none"%s/>' % (_pl([self.p(*q) for q, _ in ring]), self._soft_style(base, it.ol)))
-                elif not faces:
-                    run = []
-                    for q, vis in ring:
-                        if vis > 0:
-                            run.append(self.p(*q))
-                        elif len(run) > 1:
-                            out.append('<polyline points="%s" fill="none"%s/>' % (_pl(run), self._soft_style(base, it.ol))); run = []
-                        else:
-                            run = []
-                    if len(run) > 1:
-                        out.append('<polyline points="%s" fill="none"%s/>' % (_pl(run), self._soft_style(base, it.ol)))
-        # the outline: ink round the silhouette, soft where it passes over its own figure
-        soft_grp = it.ol in self._softol
-        for k, sg in enumerate(segs):
-            hull = it.tf[k].poly
-            own = [it.tf[j].poly for j in range(len(segs)) if j != k]
-            if soft_grp:
-                runs = self._contours(it, it.tf[k], hull, skip={(id(it), 1000 + j) for j in range(len(segs))}, own=own)
-            else:
-                runs = []
-                for i, t0, t1, cls in self._contours_plain(hull, own):
-                    runs.append((i, t0, t1, cls))
-            base = shade(self._c(sg[4]), sl)
-            out.append(_runs_svg(runs, [(x * u, y * u) for x, y in hull], self._hard_style(it.ol) + ' stroke-linecap="butt"',
-                                 self._soft_style(base, it.ol) + ' stroke-linecap="butt"'))
-        return "".join(out)
-
-    def _contours_plain(self, poly, own):
-        """Edges of one tube segment that are not inside its other segments."""
-        out = []
-        n = len(poly)
-        eps = 1.4 / self.u
-        cx = sum(p[0] for p in poly) / n; cy = sum(p[1] for p in poly) / n
+        eps, step, tol = 1.3 / u, 2.0 / u, 0.11
+        xs = [p[0] for p in loop]; ys = [p[1] for p in loop]
+        x0, y0, x1, y1 = min(xs) - eps, min(ys) - eps, max(xs) + eps, max(ys) + eps
+        near = [f for f in others if f.bb[0] <= x1 and f.bb[2] >= x0 and f.bb[1] <= y1 and f.bb[3] >= y0]
+        P, sm = [], []
+        n = len(loop)
         for i in range(n):
-            (ax, ay), (bx, by) = poly[i], poly[(i + 1) % n]
-            L = math.hypot(bx - ax, by - ay)
-            if L < 1e-9:
-                continue
-            nx, ny = (by - ay) / L, -(bx - ax) / L
-            if (ax - cx) * nx + (ay - cy) * ny < 0:
-                nx, ny = -nx, -ny
-            N = max(2, int(L * self.u / 3))
-            run = None
-            for j in range(N + 1):
-                ok = False
-                if j < N:
-                    t = (j + 0.5) / N
-                    qx, qy = ax + (bx - ax) * t + nx * eps, ay + (by - ay) * t + ny * eps
-                    ok = not any(_inside(p, qx, qy) for p in own)
-                if ok and run is None:
-                    run = j / N
-                elif not ok and run is not None:
-                    out.append((i, run, j / N, 2)); run = None
+            a, b = loop[i], loop[(i + 1) % n]
+            k = max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / step))
+            sm += [seam is not None and seam[i]] * k
+            P += [(a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k, a[2] + (b[2] - a[2]) * j / k) for j in range(k)]
+        n = len(P)
+        cl, ln = [], []
+        for i in range(n):
+            a, b = P[i], P[(i + 1) % n]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            l = math.hypot(dx, dy)
+            ln.append(l)
+            if sm[i]:
+                cl.append(-1); continue
+            if l * u < 0.25:                             # too short to have a direction of its own
+                a, b = P[i - 1], P[(i + 2) % n]
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                l = math.hypot(dx, dy) or 1e-9
+            mx, my, d0 = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2
+            qx, qy = mx + dy / l * eps, my - dx / l * eps
+            if any(smooth.within(p, mx, my) > (1e-3 if j < mine else -1e-3) / u for j, p in own):
+                cl.append(-1); continue
+            top = None
+            for f in near:
+                bb = f.bb
+                if bb[0] <= qx <= bb[2] and bb[1] <= qy <= bb[3] and smooth.inside(f.poly, qx, qy):
+                    d = f.depth(mx, my)
+                    if abs(d - d0) < tol:                # the surface runs on here
+                        top = d0
+                        break
+                    if top is None or d > top:
+                        top = d
+            cl.append(2 if top is None else 1 if top < d0 - tol else 0)
+        # a stretch shorter than 3 px between two of another kind is noise, not a contour
+        for _ in range(3):
+            if len(set(cl)) < 2:
+                break
+            s = next(i for i in range(n) if cl[i] != cl[i - 1])
+            runs, i = [], 0
+            while i < n:
+                j = i
+                L = 0.0
+                while j < n and cl[(s + j) % n] == cl[(s + i) % n]:
+                    L += ln[(s + j) % n]; j += 1
+                runs.append((i, j, L)); i = j
+            i, j, L = min(runs, key=lambda r: 1e9 if cl[(s + r[0]) % n] < 0 else r[2])
+            if L * u >= 3.0 or cl[(s + i) % n] < 0:
+                break
+            before = cl[(s + i - 1) % n]; after = cl[(s + j) % n]
+            for k in range(i, j):
+                cl[(s + k) % n] = before if before == after else max(before, after)
+        px = [(a * u, b * u) for a, b, _ in P]
+        if len(set(cl)) == 1:
+            return [(cl[0], px, True)] if cl[0] > 0 else []
+        s = next(i for i in range(n) if cl[i] != cl[i - 1])
+        out, i = [], 0
+        while i < n:
+            c = cl[(s + i) % n]
+            j = i
+            while j < n and cl[(s + j) % n] == c:
+                j += 1
+            if c > 0:
+                out.append((c, [px[(s + k) % n] for k in range(i, j + 1)], False))
+            i = j
         return out
+
+    def _group_faces(self, ol):
+        if self._olfaces is None:
+            self._olfaces = {}
+            for it2 in self._items:
+                if it2.ol is None:
+                    continue
+                lst = self._olfaces.setdefault(it2.ol, [])
+                if it2.kind == "patch":
+                    lst.append(((it2.data[0].uid, it2.data[1]), it2.tf[0]))
+                    continue
+                if it2.kind == "tube":
+                    lst += [((id(it2), 1000 + k2), f) for k2, f in enumerate(it2.tf)]
+                    continue
+                if it2.kind == "box":
+                    wfs = [wp[1] for wp in _box_faces(it2.data)]
+                elif it2.kind == "tile":
+                    x, y, z, w, dd = it2.data[:5]
+                    wfs = [[(x, y, z), (x + w, y, z), (x + w, y + dd, z), (x, y + dd, z)]]
+                elif it2.kind == "poly":
+                    wfs = [it2.data[0]]
+                else:
+                    continue
+                lst += [((id(it2), k2), f) for k2, f in enumerate(map(_plane_facet, wfs)) if f is not None]
+        return self._olfaces.get(ol, [])
+
+    def _silhouette_ops(self, it, faces):
+        """Ink only where a flat part's edge is the outline of its group."""
+        group = self._group_faces(it.ol)
+        for k, wp in enumerate(faces):
+            lp = [_S(*q) + (q[0] + q[1] + q[2],) for q in wp]
+            if smooth.area2([p[:2] for p in lp]) < 0:
+                lp.reverse()
+            self._line_ops([r for r in self._classify(lp, [f for key, f in group if key != (id(it), k)]) if r[0] == 2], None, it.ol)
+
+    def _draw_tube(self, it, segs):
+        """A limb: every colour is one shape, shaded by the same shape drawn
+        again, slimmer and nudged towards the light, so the light runs on
+        smoothly through a bent knee or elbow."""
+        u = self.u
+        n = len(segs)
+        soft = _SOFT if it.ol in self._softol else 1.0
+        P2 = [(_S(*sg[0]), _S(*sg[2])) for sg in segs]
+        dirs = []
+        for a, b in P2:
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            l = math.hypot(dx, dy)
+            dirs.append((dx / l, dy / l) if l > 1e-6 else None)
+        joined = [i > 0 and math.dist(segs[i - 1][2], segs[i][0]) < 1e-6 for i in range(n)] + [False]
+
+        def lean(i, j):
+            """Towards the light, square to the limb at the joint of segments i and j."""
+            t = [dirs[k] for k in (i, j) if 0 <= k < n and dirs[k]]
+            if not t:
+                return _LIGHT2
+            tx, ty = sum(q[0] for q in t), sum(q[1] for q in t)
+            l = math.hypot(tx, ty)
+            if l < 0.2:
+                return _LIGHT2
+            tx, ty = tx / l, ty / l
+            c = _LIGHT2[0] * tx + _LIGHT2[1] * ty
+            return (_LIGHT2[0] - c * tx, _LIGHT2[1] - c * ty)
+
+        ends, pieces, round_ = [], [], []
+        for i, sg in enumerate(segs):
+            A, ra, B, rb, mat, ea, eb = sg[:7]
+            same = lambda k: 0 <= k < n and segs[k][4] == mat
+            if ea == "f" and joined[i] and same(i - 1) and abs(segs[i - 1][3] - ra) < 1e-6:
+                ea = "r"
+            if eb == "f" and joined[i + 1] and same(i + 1) and abs(segs[i + 1][1] - rb) < 1e-6:
+                eb = "r"
+            round_.append(ea == "r" and eb == "r")
+            ends.append((_tube_end(A, ra, B, ea, 28), P2[i][0], lean(i - 1 if joined[i] else i, i),
+                         _tube_end(B, rb, A, eb, 28), P2[i][1], lean(i, i + 1 if joined[i + 1] else i)))
+            if pieces and joined[i] and segs[i - 1][4] == mat and segs[i - 1][6] in "rf":
+                pieces[-1].append(i)
+            else:
+                pieces.append([i])
+        pieces.sort(key=lambda p: sum(sum(segs[i][0]) + sum(segs[i][2]) for i in p) / len(p))
+        for idx in pieces:
+            mat = segs[idx[0]][4]
+            R = max(max(segs[i][1], segs[i][3]) for i in idx) * 1.2247 * u
+            m = 2 if R < 2.4 else 3 if R < 5 else 4 if R < 9 else 6
+            for q in range(m + 1):
+                t = q / m
+                k = 1 - 0.74 * t                         # how slim this layer is, and how far it leans
+                lift = (1 - k) * 0.92 * 1.2247
+                d = []
+                for i in idx:
+                    pa, ca, la, pb, cb, lb = ends[i]
+                    ra, rb = segs[i][1] * lift, segs[i][3] * lift
+                    if round_[i]:                        # two circles and their tangents: exact, and a third of the bytes
+                        e = _capsule((ca[0] + la[0] * ra) * u, (ca[1] + la[1] * ra) * u, segs[i][1] * 1.2247449 * k * u,
+                                     (cb[0] + lb[0] * rb) * u, (cb[1] + lb[1] * rb) * u, segs[i][3] * 1.2247449 * k * u)
+                        if q == 0:
+                            self._grow([(x * u, y * u) for x, y in pa + pb])
+                        d.append(e)
+                        continue
+                    h = smooth.hull([(ca[0] + (x - ca[0]) * k + la[0] * ra, ca[1] + (y - ca[1]) * k + la[1] * ra) for x, y in pa]
+                                    + [(cb[0] + (x - cb[0]) * k + lb[0] * rb, cb[1] + (y - cb[1]) * k + lb[1] * rb) for x, y in pb])
+                    h = [(x * u, y * u) for x, y in h]
+                    if q == 0:
+                        self._grow(h)
+                    d.append(smooth.curve(h, True))
+                w = smooth.mixw(W_R, W_L, min(1.0, 0.3 + t * 1.05)) if t < 0.67 else smooth.mixw(W_L, W_T, (t - 0.67) * 1.6)
+                self._op("".join(d), ("c", mat, w, soft), 1, "=" if q == 0 else None)
+            for i in idx:
+                A, ra, B, rb, _, ea, eb = segs[i][:7]
+                for P, Q, r, e in ((B, A, rb, eb), (A, B, ra, ea)):
+                    if e in ("h", "o") and r > 0:
+                        self._hem(P, Q, r, e, mat, soft, it.ol)
+        # the line round it
+        others = [f for key, f in self._group_faces(it.ol) if key[0] != id(it)] if it.ol is not None else []
+        runs = []
+        for i, sg in enumerate(segs):
+            own = [(j, it.tf[j].poly) for j in range(n) if j != i]
+            runs += [(c, sg[4], pts, closed) for c, pts, closed in self._classify([(x, y, it.tf[i].depth(x, y)) for x, y in it.tf[i].poly], others, own, i)]
+        for c, mat, pts, closed in _stitch(runs):
+            self._line_ops([(c, pts, closed)], ("c", mat, W_L, soft, 0.64), it.ol)
+
+    def _hem(self, P, Q, r, e, mat, soft, ol):
+        """The end of a sleeve or trouser leg: its rim, dark inside when open."""
+        d = _unit3((P[0] - Q[0], P[1] - Q[1], P[2] - Q[2]))
+        e1, e2 = _perp_basis(d)
+        ring = []
+        for i in range(33):
+            t = math.pi * i / 16
+            v = tuple(math.cos(t) * e1[k] + math.sin(t) * e2[k] for k in range(3))
+            ring.append((self.p(P[0] + r * v[0], P[1] + r * v[1], P[2] + r * v[2]), v[0] + v[1] + v[2] > 0))
+        line, width = ("c", mat, W_L, soft, 0.68), self.stroke * 0.55 * self._olw.get(ol, 1.0)
+        if d[0] + d[1] + d[2] > 0:
+            if e == "o":
+                path = smooth.curve([q for q, _ in ring[:-1]], True)
+                self._op(path, ("c", mat, W_R, soft, 0.6), 1)
+                self._op(path, stroke=line, width=width)
+            return
+        s = next((i for i in range(32) if ring[i][1] and not ring[i - 1 if i else 31][1]), 0)
+        run = []
+        for i in range(33):
+            q, vis = ring[(s + i) % 32]
+            if not vis:
+                break
+            run.append(q)
+        if len(run) > 1:
+            self._op(smooth.curve(run), stroke=line, width=width)
+
+    def _draw_drum(self, it, d):
+        """Any round body on a straight axis: cylinders, towers, wheels, pots."""
+        c, axis, prof, bands, caps, rings, spokes = d
+        u, k = self.u, axis
+        a, b = [i for i in range(3) if i != k]
+
+        def at(s, r, t):
+            q = [0.0, 0.0, 0.0]
+            q[k] = c[k] + s; q[a] = c[a] + r * math.cos(t); q[b] = c[b] + r * math.sin(t)
+            return q
+
+        N = 40
+        ring = lambda s, r: [self.p(*at(s, r, 2 * math.pi * i / N)) for i in range(N)]
+        R = max(r for s, r in prof)
+        # the light round the side, sampled across the drawn width
+        mid = self.p(*at(prof[0][0], 0, 0))
+        ax2 = [0.0, 0.0, 0.0]; ax2[k] = 1.0
+        ex, ey = _S(*ax2); l = math.hypot(ex, ey); nx, ny = -ey / l, ex / l
+        rows = []
+        for i in range(72):
+            t = 2 * math.pi * i / 72
+            v = [0.0, 0.0, 0.0]; v[a], v[b] = math.cos(t), math.sin(t)
+            if v[0] + v[1] + v[2] > 0:
+                sx, sy = _S(*v)
+                rows.append((sx * nx + sy * ny, smooth.cube(v)))
+        rows.sort()
+        half = max(abs(rows[0][0]), abs(rows[-1][0]))
+        stops = [min(rows, key=lambda q: abs(q[0] - half * (2 * i / 6 - 1)))[1] for i in range(7)]
+        p0 = (mid[0] - nx * half * R * u, mid[1] - ny * half * R * u); p1 = (mid[0] + nx * half * R * u, mid[1] + ny * half * R * u)
+
+        def fill(mat):
+            key = (id(it), mat)
+            if key not in self._gid:
+                self._gid[key] = ("g", len(self._grads))
+                self._grads.append((p0, p1, stops, mat, 1.0))
+            return self._gid[key]
+
+        cuts = sorted(set([s for s, r in prof] + [s for b0, b1, _ in bands for s in (b0, b1) if prof[0][0] < s < prof[-1][0]]))
+
+        def rad(s):
+            for (s0, r0), (s1, r1) in zip(prof, prof[1:]):
+                if s0 - 1e-9 <= s <= s1 + 1e-9:
+                    return r0 + (r1 - r0) * (s - s0) / ((s1 - s0) or 1)
+            return prof[-1][1]
+
+        base = caps[0]
+        body = []
+        for s0, s1 in zip(cuts, cuts[1:]):               # bottom to top: each band covers the back rim of the one before
+            m = next((bm for b0, b1, bm in bands if b0 - 1e-9 <= (s0 + s1) / 2 < b1), base)
+            h = smooth.hull(ring(s0, rad(s0)) + ring(s1, rad(s1)))
+            body += h
+            self._op(smooth.curve(h, True), fill(m), 1, "=")
+        edges = []
+        for b0, b1, _ in bands:
+            for s in (b0, b1):
+                if prof[0][0] + 1e-6 < s < prof[-1][0] - 1e-6:
+                    r = rad(s)
+                    q = [self.p(*at(s, r, 2 * math.pi * i / N)) for i in range(N)]
+                    vis = [math.cos(2 * math.pi * i / N) + math.sin(2 * math.pi * i / N) >= -1e-9 for i in range(N)]
+                    st = next(i for i in range(N) if vis[i] and not vis[i - 1])
+                    run = [q[(st + i) % N] for i in range(N) if vis[(st + i) % N]]
+                    edges.append(smooth.curve(run))
+        self._op("".join(edges), stroke="i")
+        s1, r1 = prof[-1]
+        w = [0.0] * 6; w[k] = 1.0; w = tuple(w)
+        if len(prof) > 2:                                # a waisted tower: its outline is not one convex curve
+            sides = [[], []]
+            for s in (prof[0][0] + (prof[-1][0] - prof[0][0]) * i / 14 for i in range(15)):
+                m_ = self.p(*at(s, 0, 0)); r = rad(s) * half * u
+                for z, sg in ((0, -1), (1, 1)):
+                    sides[z].append((m_[0] + sg * nx * r, m_[1] + sg * ny * r))
+            rim = ring(prof[0][0], prof[0][1])
+            low = sorted((q for i, q in enumerate(rim) if math.cos(2 * math.pi * i / N) + math.sin(2 * math.pi * i / N) >= -1e-9), key=lambda q: q[0])
+            self._op(smooth.curve(sides[0]) + smooth.curve(sides[1]) + smooth.curve(low), stroke="k")
+            if caps[1] is not None:
+                self._op(smooth.curve(ring(s1, r1), True), ("c", caps[1], w, 1.0), 1)
+                self._op(smooth.curve(ring(s1, r1 * 0.84), True), ("c", base, W_R, 1.0, 0.7), 1)
+                self._op(smooth.curve(ring(s1, r1), True), stroke="k")
+            return
+        if caps[1] is not None:
+            top = smooth.curve(ring(s1, r1), True)
+            self._op(top, ("c", caps[1], w, 1.0), 1)
+            for fr, m in rings:                          # a tyre's hub, a pot's rim: discs on the end
+                self._op(smooth.curve(ring(s1, r1 * fr), True), ("c", m, w, 1.0), 1)
+            if spokes:
+                n, fr, m, wd = spokes
+                for i in range(n):
+                    t = math.pi * i / n + math.pi / 8
+                    self._op(smooth.straight([self.p(*at(s1, r1 * fr, t)), self.p(*at(s1, r1 * fr, t + math.pi))], False),
+                             stroke=("c", m, w, 1.0), width=wd)
+            self._item_marks(it)
+            self._op(top, stroke="i")
+        self._op(smooth.curve(smooth.hull(ring(prof[0][0], prof[0][1]) + ring(s1, r1)), True), stroke="k")
 
     def plan_svg(self, u=30):
         """A top-down plan for arranging the scene: every placed object's
@@ -1770,13 +2180,11 @@ def _pl(q):
     return " ".join("%.1f,%.1f" % t for t in q)
 
 
-def _normal_shade(pts, st, sl, sr):
-    (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = pts[0], pts[1], pts[2]
-    ux, uy, uz = x1 - x0, y1 - y0, z1 - z0
-    vx, vy, vz = x2 - x0, y2 - y0, z2 - z0
-    nx, ny, nz = abs(uy * vz - uz * vy), abs(uz * vx - ux * vz), abs(ux * vy - uy * vx)
-    t = nx + ny + nz or 1
-    return (sr * nx + sl * ny + st * nz) / t
+def _normal(pts):
+    """A planar polygon's normal, on the side that looks at the viewer."""
+    m = len(pts)
+    n = smooth._nrm(pts[0], pts[m // 4 or 1], pts[m // 2], pts[3 * m // 4]) if m > 3 else smooth._nrm(pts[0], pts[1], pts[2], pts[0])
+    return n if n[0] + n[1] + n[2] > 0 else (-n[0], -n[1], -n[2])
 
 
 def _wrap(body, view, theme, title, desc, background, style=""):
@@ -1793,7 +2201,7 @@ def _esc(t):
 
 
 # ══ the character rig: people.py ════════════════════════════════════════
-from people import FACINGS, TW, TD, draw as _draw_person  # noqa: E402
+from people import FACINGS, TW, TD, _prims, draw as _draw_person  # noqa: E402
 
 
 # ── output helpers ───────────────────────────────────────────────────────

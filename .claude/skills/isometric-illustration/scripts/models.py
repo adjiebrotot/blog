@@ -9,6 +9,10 @@ Conventions for every model here (and for new ones):
     rot=90 turns the front to +y, 180 to -x (back in view), 270 to -y.
   * Parts only touch, never pass through each other (fuse with m.group()
     only for contents inside see-through boxes).
+  * Round things are round: wheels, pots and posts are m.drum (or m.cylinder),
+    soft bodies m.solid (a loft through rings), balls and bent rods m.tube;
+    m.paint(solid, face, shapes) draws on a curved surface. Boxes are for
+    things that are boxes.
   * Borders follow the form, not the construction: parts that make one soft
     or continuous thing (a crown of leaves, a cushion, a draped cloth) go
     inside `with m.outline():` so only their outer silhouette is inked.
@@ -19,6 +23,9 @@ Conventions for every model here (and for new ones):
 The docstring of each model gives its footprint (x by y by height) and anchors.
 """
 import math
+
+from smooth import disc
+from people import rring
 
 GOODS = ["coral", "gold", "teal", "sky", "rose", "green", "amber", "purple", "red"]
 
@@ -31,23 +38,17 @@ def around(m, it, fn, faces=("front", "left", "back", "right")):
 
 
 def wheel(m, cx, cz, r, y0, y1, tire="navy", hub="metal", spokes=False):
-    """A round wheel: an octagonal prism on an axle along y from y0 to y1,
-    centred at (cx, cz). Only the faces turned to the viewer are drawn, so
-    it stays right however the object is rotated."""
-    ang = [math.pi / 8 + i * math.pi / 4 for i in range(8)]
-    ring = [(cx + r * math.cos(a), cz + r * math.sin(a)) for a in ang]
-    mid = (cx, (y0 + y1) / 2, cz)
-    for y in (y0, y1):
-        m.poly([(x, y, z) for x, z in ring], tire, inside=mid, snap=False)
-    for (xa, za), (xb, zb) in zip(ring, ring[1:] + ring[:1]):
-        m.poly([(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za)], ("~", tire, 0.9), inside=mid, snap=False)
-    rh = r * (0.5 if not spokes else 0.82)
-    hubring = [(cx + rh * math.cos(a), cz + rh * math.sin(a)) for a in ang]
-    for y, dy in ((y0, -0.004), (y1, 0.004)):
-        m.poly([(x, y + dy, z) for x, z in hubring], hub, inside=mid, snap=False)
-        if spokes:
-            for a in ang[::2]:
-                m.line([(cx - rh * math.cos(a), y + dy * 2, cz - rh * math.sin(a)), (cx + rh * math.cos(a), y + dy * 2, cz + rh * math.sin(a))], "steel", 1.0)
+    """A round wheel on an axle along y from y0 to y1, centred at (cx, cz).
+    The hub shows on whichever side faces the viewer after the object turns."""
+    f = 0.5 if not spokes else 0.82
+    rings = ((f, hub), (f * 0.45, ("~", hub, 0.82))) if not spokes else ((f, hub),)
+    m.drum(cx, y0, cz, "y", [(0, r), (y1 - y0, r)], ("~", tire, 1.1), top=tire, rings=rings,
+           spokes=(4, f, "steel", 1.0) if spokes else None)
+
+
+def puffs(m, balls, mat):
+    """Balls ((x, y, z, r), ...) fused into one soft shape: a crown of leaves, a bush."""
+    return m.tube([((x, y, z), r, (x, y, z), r, mat, "r", "r") for x, y, z, r in balls])
 
 
 def wheel_part(m, r=0.36, width=0.12, tire="navy", hub="metal", spokes=False):
@@ -102,12 +103,11 @@ def chair(m, seat=0.6, mat="wood", cushion=None):
 
 
 def stool(m, seat=0.55, mat="wood"):
-    """Square stool. 0.45 x 0.45 x seat. Anchor: 'seat' (facing +x)."""
+    """Stool with a round seat. 0.45 x 0.45 x seat. Anchor: 'seat' (facing +x)."""
     for x0, y0 in ((0.02, 0.02), (0.35, 0.02), (0.02, 0.35), (0.35, 0.35)):
         m.box(x0, y0, 0, 0.08, 0.08, seat - 0.06, mat)
     m.box(0.1, 0.1, 0.15, 0.25, 0.25, 0.04, ("~", mat, 0.9))       # foot rail board, between the legs
-    t = m.box(0, 0, seat - 0.06, 0.45, 0.45, 0.06, mat, top=("~", mat, 1.1))
-    m.mark(t, "top", [("ring", 0.225, 0.225, 0.12, 0.12, ("~", mat, 0.85), 0.8)])
+    m.drum(0.225, 0.225, seat - 0.06, "z", [(0, 0.25), (0.06, 0.25)], mat, top=("~", mat, 1.05), rings=((0.7, mat),))
     m.anchor("seat", 0.14, 0.225, seat, "+x", seat=seat)
 
 
@@ -367,44 +367,47 @@ def bin(m, color="teal"):
 def plant(m, size=1.0, pot="amber"):
     """Potted plant. 0.6 x 0.6 x 1.35 at size 1."""
     s = size
-    p = m.box(0, 0, 0, 0.6 * s, 0.6 * s, 0.45 * s, pot)
-    around(m, p, lambda w, h, f: [("rect", 0, h - 0.08 * s, w, 0.08 * s, ("~", pot, 1.15))])
-    with m.outline():                                              # the leaves read as one bush
-        m.box(0.05 * s, 0.05 * s, 0.45 * s, 0.5 * s, 0.5 * s, 0.55 * s, "leaf")
-        m.box(0.15 * s, 0.15 * s, 1.0 * s, 0.3 * s, 0.3 * s, 0.3 * s, "leaf")
+    c = 0.3 * s
+    m.drum(c, c, 0, "z", [(0, 0.2 * s), (0.4 * s, 0.27 * s)], pot, top=("~", pot, 0.6))
+    m.drum(c, c, 0.36 * s, "z", [(0, 0.3 * s), (0.09 * s, 0.3 * s)], ("~", pot, 1.1), top=("~", pot, 1.1), rings=((0.82, ("~", "wood", 0.5)),))
+    puffs(m, [(c + 0.13 * s * math.cos(a), c + 0.13 * s * math.sin(a), 0.67 * s, 0.2 * s) for a in (0.5 + i * math.pi * 0.4 for i in range(5))]
+          + [(c + 0.07 * s * math.cos(a), c + 0.07 * s * math.sin(a), 0.93 * s, 0.18 * s) for a in (1.2 + i * math.pi * 2 / 3 for i in range(3))]
+          + [(c, c, 1.16 * s, 0.17 * s)], "leaf")
 
 
 # ── street ───────────────────────────────────────────────────────────────
 def tree(m, kind="round", size=1.0, leaf="leaf"):
-    """Voxel tree, trunk at (0.55, 0.55) x size. kind 'round' (2.1 tall) or
-    'pine' (2.4 tall). Every block is its own part, so people stand in front
-    of the trunk and behind the crown."""
+    """Tree, trunk at (0.55, 0.55) x size. kind 'round' (a puffy crown, 2.1
+    tall) or 'pine' (three skirts, 2.4 tall). Trunk and crown sort apart, so
+    people stand in front of the trunk and behind the crown."""
     s = size
     c = 0.55 * s
-    m.shadow(c - 0.5 * s, c - 0.5 * s, 1.0 * s, 1.0 * s)
-    dots = lambda w, h, f: [("rect", w * 0.18, h * 0.22, w * 0.22, h * 0.26, ("~", leaf, 0.85)),
-                            ("rect", w * 0.6, h * 0.55, w * 0.18, h * 0.2, ("~", leaf, 0.85))]
+    m.shadow_poly(disc(c, c, 0, 0.58 * s))
     if kind == "pine":
-        m.box(c - 0.12 * s, c - 0.12 * s, 0, 0.24 * s, 0.24 * s, 0.7 * s, "wood", snap=False)
-        for i, w in enumerate((1.1, 0.8, 0.5)):
-            b = m.box(c - w * s / 2, c - w * s / 2, (0.7 + i * 0.55) * s, w * s, w * s, 0.55 * s, leaf, snap=False)
-            around(m, b, lambda W, h, f: [("rect", 0, 0, W, h * 0.25, ("~", leaf, 0.85))])
+        m.drum(c, c, 0, "z", [(0, 0.13 * s), (0.6 * s, 0.11 * s)], "wood")
+        below = []
+        for i, (r, z0, h) in enumerate(((0.58, 0.55, 0.78), (0.47, 1.06, 0.72), (0.35, 1.54, 0.86))):
+            sd = m.solid([disc(c, c, (z0 + dz * h) * s, r * k * s, 28) for dz, k in ((0, 0.86), (0.07, 1.0), (0.16, 0.94), (0.6, 0.46), (0.97, 0.07), (1.0, 0.01))],
+                         leaf, top=leaf, sub=2)
+            m.layer(sd, over=below)
+            below = [sd]
     else:
-        m.box(c - 0.12 * s, c - 0.12 * s, 0, 0.24 * s, 0.24 * s, 0.8 * s, "wood", snap=False)
-        with m.outline():                                          # one crown, one border
-            b = m.box(c - 0.55 * s, c - 0.55 * s, 0.8 * s, 1.1 * s, 1.1 * s, 0.9 * s, leaf, snap=False)
-            around(m, b, dots)
-            m.box(c - 0.35 * s, c - 0.35 * s, 1.7 * s, 0.7 * s, 0.7 * s, 0.4 * s, leaf, snap=False)
+        m.drum(c, c, 0, "z", [(0, 0.15 * s), (0.25 * s, 0.11 * s), (0.95 * s, 0.10 * s)], "wood")
+        puffs(m, [(c + 0.27 * s * math.cos(a), c + 0.27 * s * math.sin(a), 1.12 * s, 0.30 * s) for a in (0.3 + i * math.pi * 0.4 for i in range(5))]
+              + [(c + 0.2 * s * math.cos(a), c + 0.2 * s * math.sin(a), 1.5 * s, 0.28 * s) for a in (0.9 + i * math.pi * 0.5 for i in range(4))]
+              + [(c, c, 1.8 * s, 0.29 * s)], leaf)
 
 
 def street_lamp(m, height=3.6):
     """Street lamp, the arm reaching +x. 0.9 x 0.3 x height+0.3."""
-    m.box(0, 0, 0, 0.3, 0.3, 0.12, "steel")
-    m.box(0.1, 0.1, 0.12, 0.1, 0.1, height - 0.12, "steel")
-    m.box(0.2, 0.11, height - 0.22, 0.35, 0.08, 0.06, "steel")
-    head = m.box(0.55, 0.0, height - 0.32, 0.4, 0.3, 0.3, "navy")
-    for f in ("front", "left", "back", "right"):
-        m.mark(head, f, [("rect", 0.05, 0.03, (0.3 if f in ("front", "back") else 0.4) - 0.1, 0.12, "!light_on")])
+    H = height
+    m.drum(0.15, 0.15, 0, "z", [(0, 0.17), (0.12, 0.15)], "steel", top="steel")
+    m.drum(0.15, 0.15, 0.12, "z", [(0, 0.06), (H - 0.6, 0.045)], "steel")
+    arc = [(0.15 + 0.38 * math.sin(a), 0.15, H - 0.48 + 0.38 * (1 - math.cos(a)) * 0.9) for a in (i * math.pi / 12 for i in range(7))]
+    m.tube([(a, 0.045, b, 0.045, "steel", "r", "r") for a, b in zip(arc, arc[1:])])
+    m.drum(0.72, 0.15, H - 0.42, "z", [(0, 0.13), (0.2, 0.19)], "!light_on", top="!light_on")
+    m.drum(0.72, 0.15, H - 0.22, "z", [(0, 0.22), (0.05, 0.22)], "steel", top="steel")
+    m.drum(0.72, 0.15, H - 0.17, "z", [(0, 0.17), (0.12, 0.07)], "steel", top="steel")
 
 
 def house(m, width=2.4, depth=2.0, height=1.5, roof="coral", wall="white", lit=True):
@@ -491,24 +494,30 @@ def car(m, color="sky", length=3.8, width=1.7):
     for cx in (0.9, L - 0.9):
         wheel(m, cx, 0.36, 0.36, -0.14, 0.0)
         wheel(m, cx, 0.36, 0.36, Wd, Wd + 0.14)
-    body = m.box(0, 0, 0.25, L, Wd, 0.75, color)
-    m.mark(body, "front", [("rect", 0.1, 0.0, Wd - 0.2, 0.14, "steel"), ("rect", 0.15, 0.38, 0.32, 0.16, "!light_on"),
-                           ("rect", Wd - 0.47, 0.38, 0.32, 0.16, "!light_on"), ("rect", 0.55, 0.3, Wd - 1.1, 0.24, "navy"),
-                           ("rect", Wd / 2 - 0.25, 0.04, 0.5, 0.12, "paper")])
-    m.mark(body, "back", [("rect", 0.1, 0.0, Wd - 0.2, 0.14, "steel"), ("rect", 0.12, 0.4, 0.3, 0.14, "red"),
-                          ("rect", Wd - 0.42, 0.4, 0.3, 0.14, "red"), ("rect", Wd / 2 - 0.25, 0.18, 0.5, 0.12, "paper")])
-    sidem = lambda w, h, f: [("line", [(w * 0.38, 0.05), (w * 0.38, h - 0.02)], ("~", color, 0.75), 1.0),
-                             ("line", [(w * 0.62, 0.05), (w * 0.62, h - 0.02)], ("~", color, 0.75), 1.0),
-                             ("rect", w * 0.42, h - 0.22, 0.14, 0.04, ("~", color, 0.7)), ("rect", w * 0.66, h - 0.22, 0.14, 0.04, ("~", color, 0.7)),
-                             ("rect", 0, 0.05, w, 0.08, ("~", color, 0.8))]
-    m.mark(body, "left", sidem(L, 0.75, "left"))
-    m.mark(body, "right", sidem(L, 0.75, "right"))
-    cab = m.box(L * 0.27, 0.1, 1.0, L * 0.47, Wd - 0.2, 0.6, color, top=("~", color, 1.08))
-    cw, cd = L * 0.47, Wd - 0.2
-    m.mark(cab, "front", [("rect", 0.06, 0.06, cd - 0.12, 0.46, "glass"), ("poly", [(0.25, 0.08), (0.4, 0.08), (0.6, 0.5), (0.45, 0.5)], "!paper", 0.3)])
-    m.mark(cab, "back", [("rect", 0.08, 0.08, cd - 0.16, 0.42, "glass")])
+    dk, dd = ("~", color, 0.75), ("~", color, 0.86)
+
+    def ring(z, x0, x1, inset, rf, rb):
+        cx, hw = (x0 + x1) / 2, Wd / 2 - inset
+        return rring((cx, Wd / 2, z), (1, 0, 0), (0, 1, 0), cx - x0, x1 - cx, hw, hw, (rf, rb, rb, rf), 1)
+    body = m.solid([ring(0.25, 0.08, L - 0.08, 0.05, 0.3, 0.25), ring(0.40, 0.0, L, 0.0, 0.34, 0.28), ring(0.80, 0.02, L - 0.02, 0.0, 0.36, 0.3),
+                    ring(0.94, 0.06, L - 0.10, 0.03, 0.4, 0.32), ring(1.0, 0.16, L - 0.24, 0.12, 0.4, 0.3)], color, top=color)
+    c0, c1 = L * 0.25, L * 0.76                                       # the cabin: windows up to the pillars, a roof
+    cab = m.solid([ring(0.99, c0 - 0.04, c1 + 0.16, 0.12, 0.3, 0.25), ring(1.40, c0 + 0.14, c1 - 0.16, 0.2, 0.3, 0.25),
+                   ring(1.55, c0 + 0.24, c1 - 0.30, 0.28, 0.3, 0.25), ring(1.6, c0 + 0.42, c1 - 0.5, 0.42, 0.2, 0.18)], color, top=color)
+    m.layer(cab, over=[body])
+    m.paint(body, "front", [("rect", 0.2, 0.25, Wd - 0.4, 0.13, "steel"), ("ell", 0.33, 0.68, 0.15, 0.09, "!light_on"),
+                            ("ell", Wd - 0.33, 0.68, 0.15, 0.09, "!light_on"), ("rect", 0.6, 0.6, Wd - 1.2, 0.16, "navy"),
+                            ("rect", Wd / 2 - 0.25, 0.42, 0.5, 0.12, "paper")])
+    m.paint(body, "back", [("rect", 0.2, 0.25, Wd - 0.4, 0.13, "steel"), ("rect", 0.16, 0.62, 0.3, 0.14, "red"),
+                           ("rect", Wd - 0.46, 0.62, 0.3, 0.14, "red"), ("rect", Wd / 2 - 0.25, 0.45, 0.5, 0.12, "paper")])
     for f in ("left", "right"):
-        m.mark(cab, f, [("rect", 0.08, 0.08, cw / 2 - 0.12, 0.44, "glass"), ("rect", cw / 2 + 0.04, 0.08, cw / 2 - 0.12, 0.44, "glass")])
+        m.paint(body, f, [("rect", 0.1, 0.28, L - 0.2, 0.07, dd)] + [("line", [(x, 0.36), (x, 0.92)], dk, 1.0) for x in (L * 0.36, L * 0.56, L * 0.74)]
+                + [("rect", L * x, 0.76, 0.15, 0.04, dk) for x in (0.4, 0.6)])
+        m.paint(cab, f, [("poly", [(c0 + 0.12, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.42), (c0 + 0.28, 1.42)], "glass"),
+                         ("poly", [(L * 0.545, 1.05), (c1 - 0.02, 1.05), (c1 - 0.24, 1.42), (L * 0.545, 1.42)], "glass")])
+    m.paint(cab, "front", [("poly", [(0.3, 1.05), (Wd - 0.3, 1.05), (Wd - 0.4, 1.44), (0.4, 1.44)], "glass"),
+                           ("poly", [(0.55, 1.05), (0.72, 1.05), (0.95, 1.44), (0.78, 1.44)], "!paper", 0.3)])
+    m.paint(cab, "back", [("poly", [(0.32, 1.08), (Wd - 0.32, 1.08), (Wd - 0.42, 1.42), (0.42, 1.42)], "glass")])
 
 
 def motorbike(m, color="red"):
@@ -657,21 +666,25 @@ def cash_stack(m, bundles=4, color="green"):
 
 def piggy_bank(m, color="rose"):
     """Piggy bank, snout to the front (+x), a coin slot on top. 1.1 x 0.6 x 0.9."""
-    for x0 in (0.12, 0.62):
-        for y0 in (0.06, 0.42):
-            m.box(x0, y0, 0, 0.14, 0.12, 0.16, ("~", color, 0.85))
-    body = m.box(0, 0, 0.16, 0.9, 0.6, 0.6, color, top=("~", color, 1.08))
-    m.mark(body, "front", [("ell", 0.17, 0.42, 0.04, 0.055, "_face"), ("ell", 0.43, 0.42, 0.04, 0.055, "_face"),
-                           ("ell", 0.18, 0.44, 0.013, 0.016, "#FFFFFF"), ("ell", 0.44, 0.44, 0.013, 0.016, "#FFFFFF"),
-                           ("ell", 0.1, 0.22, 0.05, 0.03, "blush", 0.8), ("ell", 0.5, 0.22, 0.05, 0.03, "blush", 0.8)])
-    m.mark(body, "top", [("rect", 0.35, 0.22, 0.22, 0.05, "_face")])
-    for f in ("left", "right"):
-        m.mark(body, f, [("arc", 0.45, 0.25, 0.3, 0.04, ("~", color, 0.75), 1.0)])
-    snout = m.box(0.9, 0.2, 0.3, 0.1, 0.2, 0.17, ("~", color, 1.12))
-    m.mark(snout, "front", [("ell", 0.06, 0.085, 0.025, 0.035, ("~", color, 0.6)), ("ell", 0.14, 0.085, 0.025, 0.035, ("~", color, 0.6))])
-    for y0 in (0.04, 0.44):
-        m.box(0.62, y0, 0.76, 0.14, 0.12, 0.12, ("~", color, 0.9))
-    m.box(-0.06, 0.26, 0.5, 0.06, 0.08, 0.1, ("~", color, 0.9))
+    dk = ("~", color, 0.86)
+    for x0 in (0.24, 0.66):
+        for y0 in (0.14, 0.46):
+            m.drum(x0, y0, 0, "z", [(0, 0.075), (0.26, 0.085)], dk)
+
+    def hoop(x, ry, rz, z=0.46, n=28):                                # a ring round the body's length
+        return [(x, 0.3 + ry * math.cos(2 * math.pi * i / n), z + rz * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    prof = [(math.pi * i / 10) for i in range(11)]
+    body = m.solid([hoop(0.45 - 0.45 * math.cos(a), max(0.01, 0.31 * math.sin(a) ** 0.8), max(0.01, 0.32 * math.sin(a) ** 0.8)) for a in prof],
+                   color, top=color, bottom=color, sub=2)
+    m.paint(body, "front", [("ell", 0.17, 0.56, 0.03, 0.042, "_face"), ("ell", 0.43, 0.56, 0.03, 0.042, "_face"),
+                            ("ell", 0.18, 0.575, 0.01, 0.013, "#FFFFFF"), ("ell", 0.44, 0.575, 0.01, 0.013, "#FFFFFF")])
+    m.paint(body, "top", [("line", [(0.32, 0.3), (0.56, 0.3)], "_face", 2.4)])
+    snout = m.drum(0.87, 0.3, 0.44, "x", [(0, 0.115), (0.13, 0.105)], ("~", color, 1.1), top=("~", color, 1.12))
+    m.mark_disc(snout, [("ell", -0.04, 0.0, 0.017, 0.03, ("~", color, 0.55)), ("ell", 0.04, 0.0, 0.017, 0.03, ("~", color, 0.55))])
+    for y0, dy in ((0.15, -0.05), (0.45, 0.05)):
+        m.tube([((0.63, y0, 0.735), 0.06, (0.67, y0 + dy, 0.87), 0.02, dk, "r", "r")])
+    tail = [(-0.01 - 0.03 * i, 0.3 + 0.035 * math.sin(i * 1.6), 0.52 + 0.035 * math.cos(i * 1.6)) for i in range(5)]
+    m.tube([(a, 0.018, b, 0.018, dk, "r", "r") for a, b in zip(tail, tail[1:])])
 
 
 MODELS = [bench, chair, stool, table, desk_set, counter, shelf, fridge, crate, trolley, food_cart, atm, bin, plant,
