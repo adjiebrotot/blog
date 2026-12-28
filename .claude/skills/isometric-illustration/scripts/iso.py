@@ -9,9 +9,9 @@ files are always the same drawing.
 GRID FIRST. Every scene lives on one isometric lattice:
   +x runs to the lower-right on screen, +y to the lower-left, +z up.
   1 unit = one grid cell (about knee height of a character).
-  box / tile / poly coordinates snap to the sub-grid (default 1/20 unit,
+  still box / tile / poly coordinates snap to the sub-grid (default 1/20 unit,
   so decimal measures like 0.6 or 1.35 stay exact),
-  every edge sits on a lattice line. Scene.svg(..., grid_overlay=True)
+  animations keep fractional coordinates. Scene.svg(..., grid_overlay=True)
   draws the lattice over the art (write_pair saves <name>-gridcheck.png).
 
 LAYERING. Every primitive is its own sortable unit, so a person's arm,
@@ -72,7 +72,6 @@ _SIDE_W = {"r": W_R, "l": W_L, "t": W_T}
 _FIT_LIGHT = (0.80, 0.97, 1.10, 0.94, 0.75, 0.69)     # the light a solid's gradient is fitted to (either theme's is close)
 _PARTIAL = 60                                         # how long (in units drawn) a solid waits until it can be painted whole
 _FRONT = {(0, False), (3, False), (3, True)}          # the patches of a horizontal rounded ring that face forward
-_LIGHT2 = (-0.8, -0.6)                                # towards the light on screen: the upper left
 _RIM = 1.7                                            # a figure's ink is drawn this many strokes wide; its parts cover the inner half
 _SOFT = 0.8                                           # people are shaded a little more softly than objects
 
@@ -287,8 +286,9 @@ def _capsule(ax, ay, ra, bx, by, rb):
     P = lambda x, y, r, a: (x + r * math.cos(a), y + r * math.sin(a))
     a0, a1 = P(ax, ay, ra, t + g), P(ax, ay, ra, t - g)
     b0, b1 = P(bx, by, rb, t + g), P(bx, by, rb, t - g)
-    x, y = a0                                            # see smooth.curve
-    out = "M" + smooth._join([n(x), n(y)])
+    start = [n(v) for v in a0]
+    out = "M" + smooth._join(start)
+    x, y = map(float, start)
     # each end in two arcs: one arc of about half a circle would lean on the last decimal of its radius
     for r, p in ((ra, P(ax, ay, ra, t + math.pi)), (ra, a1), (None, b1), (rb, P(bx, by, rb, t)), (rb, b0)):
         dx, dy = n(p[0] - x), n(p[1] - y)
@@ -651,7 +651,7 @@ def _open(sc, base, parent):
 
 
 def _close(sc, inst):
-    bbs = [it.bb for it in sc._items[inst.start:] if it.bb is not None and it.kind not in ("shadow",)]
+    bbs = [it.bb for it in sc._items[inst.start:] if it.bb is not None and it.kind not in ("shadow", "shadowp")]
     if bbs:
         inst.bb = [min(b[0] for b in bbs), max(b[1] for b in bbs), min(b[2] for b in bbs),
                    max(b[3] for b in bbs), min(b[4] for b in bbs), max(b[5] for b in bbs)]
@@ -845,7 +845,7 @@ class View:
 class Scene:
     def __init__(self, unit=28, stroke=None, snap=1 / 20, pad=16, background=False):
         self.u = unit
-        self.stroke = stroke or max(1.0, min(1.8, 0.9 + unit / 60))
+        self.stroke = stroke or max(0.9, min(1.8, 0.65 + unit / 60))
         self.snap, self.pad, self.background = snap, pad, background
         self.atoms, self._items, self._stack, self._seq, self._last = [], [], [], 0, None
         self._bb = None
@@ -994,8 +994,8 @@ class Scene:
         """3D polyline (rails, masts, handles, lattice members). Long lines
         that weave between objects should be split: see wire(). loose=True (a
         drop of rain): it passes each person wholly in front or behind.
-        opacity may be a list of (opacity, share of the length): the line is
-        drawn that many times over, each time shorter, so its ends fade."""
+        A list of (opacity, share of the length) describes a two-point
+        streak fading from the middle out to both tips."""
         xs, ys, zs = zip(*pts)
         hw = (width or self.stroke) / 2 / self.u
         fs = [_seg_facet(pts[i], pts[i + 1], hw) for i in range(len(pts) - 1)]
@@ -1535,8 +1535,8 @@ class Scene:
         """A fill or stroke description -> an SVG colour, for this theme."""
         got = self._paints.get(f)
         if got is None:
-            if f[0] == "g":
-                got = "url(#g%d)" % f[1]
+            if f[0] in ("g", "r", "f"):
+                got = "url(#%s%d)" % f
             else:
                 m, w, soft = f[1], f[2], f[3]
                 got = self._c(m)
@@ -1568,7 +1568,8 @@ class Scene:
     def _compile(self):
         if self._ops is not None:
             return
-        self._ops, self._grads, self._gid = [], [], {}
+        self._ops, self._grads, self._gid, self._radials = [], [], {}, {}
+        self._fades = {}
         self._bb = [1e9, 1e9, -1e9, -1e9]
         self._olfaces = None
         runs, parts = [], {}                             # a run of patches of one curved solid is one drawing
@@ -1606,12 +1607,37 @@ class Scene:
         self._light = (sr, sl, st, sl * 0.97, sr * 0.94, sr * 0.86)
         self._paints = {}
         o = []
-        if self._grads:
+        if self._grads or self._radials or self._fades:
             o.append("<defs>")
+            for (mat, vertical, layers), k in self._fades.items():
+                # Interpolate the accumulated opacity of the shorter strokes.
+                alpha, stops = 0, [(0, 0)]
+                for opacity, share in sorted(layers, key=lambda layer: -layer[1]):
+                    alpha += (1 - alpha) * opacity
+                    stops.append((0.5 - 0.45 * share, alpha))
+                stops += [(1 - t, a) for t, a in reversed(stops)]
+                o.append('<linearGradient id="f%d" x2="%d" y2="%d">' % (k, not vertical, vertical)
+                         + "".join('<stop offset="%s" stop-color="%s" stop-opacity="%s"/>'
+                                   % (smooth._n(t, 3), self._c(mat), smooth._n(a, 3)) for t, a in stops)
+                         + "</linearGradient>")
+            for (mat, soft), (_, k) in self._radials.items():
+                if mat == "_shadow":
+                    # A feathered contact shadow, shared by all footprints in the scene.
+                    o.append('<radialGradient id="r%d"><stop offset=".32" stop-color="%s"/>'
+                             '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>'
+                             % (k, pal[mat], pal[mat]))
+                else:
+                    cols = [self._paint(("c", mat, w, soft)) for w in (W_T, W_L, W_R)]
+                    o.append('<radialGradient id="r%d" cx=".42" cy=".42" fx=".24" fy=".22" r=".65">'
+                             '<stop offset="0" stop-color="%s"/><stop offset=".52" stop-color="%s"/>'
+                             '<stop offset="1" stop-color="%s"/></radialGradient>' % (k, *cols))
             for k, (p0, p1, stops, mat, soft) in enumerate(self._grads):
                 cols = [self._paint(("c", mat, w, soft)) for w in stops]
+                if len(set(cols)) == 1:
+                    self._paints[("g", k)] = cols[0]
+                    continue
                 o.append('<linearGradient id="g%d" gradientUnits="userSpaceOnUse" x1="%s" y1="%s" x2="%s" y2="%s">' % (k, *(smooth._n(v) for v in (*p0, *p1)))
-                         + "".join('<stop offset="%s" stop-color="%s"/>' % (smooth._n(i / (len(cols) - 1)), c) for i, c in enumerate(cols))
+                         + "".join('<stop offset="%s" stop-color="%s"/>' % (smooth._n(i / (len(cols) - 1), 3), c) for i, c in enumerate(cols))
                          + "</linearGradient>")
             o.append("</defs>")
         ink = 0
@@ -1621,7 +1647,7 @@ class Scene:
                 if ink == key:
                     o[-1] = o[-1][:-3] + d + '"/>'
                     continue
-                o.append('<path class="%s"%s d="%s"/>' % (stroke, "" if width is None else ' style="stroke-width:%s"' % smooth._n(width), d))
+                o.append('<path class="%s"%s d="%s"/>' % (stroke, "" if width is None else ' style="stroke-width:%s"' % smooth._n(width, 2), d))
                 ink = key
                 continue
             ink = 0
@@ -1631,13 +1657,15 @@ class Scene:
             if op == "shadow":
                 op = pal["_shadow_op"]
             if op != 1:
-                a += ' fill-opacity="%s"' % smooth._n(op)
+                a += ' fill-opacity="%s"' % smooth._n(op, 3)
             if stroke == "=":
-                a += ' stroke="%s" stroke-width="%s"' % (self._paint(fill), smooth._n(width or 0.5))
+                a += ' stroke="%s"' % self._paint(fill)
+                if width is not None:
+                    a += ' stroke-width="%s"' % smooth._n(width, 2)
             elif stroke is not None:
-                a += ' stroke="%s" stroke-width="%s"' % (self._paint(stroke), smooth._n(width))
+                a += ' stroke="%s" stroke-width="%s"' % (self._paint(stroke), smooth._n(width, 2))
                 if sop != 1:
-                    a += ' stroke-opacity="%s"' % smooth._n(sop)
+                    a += ' stroke-opacity="%s"' % smooth._n(sop, 3)
             o.append("<path%s d=\"%s\"/>" % (a, d))
         if grid_overlay:
             o.append(self._grid_svg())
@@ -1712,6 +1740,14 @@ class Scene:
         q = self._px(pts)
         if isinstance(op, list):
             (ax, ay), (bx, by) = q[0], q[-1]
+            dx, dy = abs(ax - bx), abs(ay - by)
+            # One shared gradient per profile. A line on a single axis has
+            # an empty SVG bounding box, so keep its individual strokes.
+            if min(dx, dy) > 0.1:
+                key = (mat, dy > dx, tuple((o, k) for o, k in op))
+                k = self._fades.setdefault(key, len(self._fades))
+                self._op(smooth.straight([q[0], q[-1]], False), stroke=("f", k), width=width or self.stroke)
+                return
             for o, k in op:
                 k = (1 - k) / 2
                 self._op(smooth.straight([(ax + (bx - ax) * k, ay + (by - ay) * k), (bx + (ax - bx) * k, by + (ay - by) * k)], False),
@@ -1731,7 +1767,7 @@ class Scene:
         self._shadow_op(smooth.straight(self._px([(x, y, z), (x + w, y, z), (x + w, y + dd, z), (x, y + dd, z)])))
 
     def _draw_shadowp(self, it, d):
-        self._shadow_op(smooth.curve(self._px(d), True))
+        self._op(smooth.curve(self._px(d), True), self._radial("_shadow"), "shadow")
 
     def _shadow_op(self, path):
         self._op(path, ("c", "_shadow", None, 1.0), "shadow")
@@ -2029,79 +2065,45 @@ class Scene:
         """A flat part of a figure only adds to the ink round the whole."""
         self._rim += [smooth.straight(self._px(wp)) for wp in faces]
 
+    def _radial(self, mat, soft=1.0):
+        """An object-relative gradient, reused across sizes and positions."""
+        if isinstance(mat, str) and mat.startswith(("!", "#")):
+            return ("c", mat, None, 1.0)
+        return self._radials.setdefault((mat, soft), ("r", len(self._radials)))
+
     def _draw_tube(self, it, segs):
-        """A limb: every colour is one shape, shaded by the same shape drawn
-        again, slimmer and nudged towards the light, so the light runs on
-        smoothly through a bent knee or elbow."""
+        """One continuous wash of light per piece, including across joints.
+        The bounding box stretches the gradient along a limb or around a ball."""
         u = self.u
         n = len(segs)
         soft = _SOFT if it.ol in self._softol else 1.0
-        P2 = [(_S(*sg[0]), _S(*sg[2])) for sg in segs]
-        dirs = []
-        for a, b in P2:
-            dx, dy = b[0] - a[0], b[1] - a[1]
-            l = math.hypot(dx, dy)
-            dirs.append((dx / l, dy / l) if l > 1e-6 else None)
         joined = [i > 0 and math.dist(segs[i - 1][2], segs[i][0]) < 1e-6 for i in range(n)] + [False]
-
-        def lean(i, j):
-            """Towards the light, square to the limb at the joint of segments i and j."""
-            t = [dirs[k] for k in (i, j) if 0 <= k < n and dirs[k]]
-            if not t:
-                return _LIGHT2
-            tx, ty = sum(q[0] for q in t), sum(q[1] for q in t)
-            l = math.hypot(tx, ty)
-            if l < 0.2:
-                return _LIGHT2
-            tx, ty = tx / l, ty / l
-            c = _LIGHT2[0] * tx + _LIGHT2[1] * ty
-            return (_LIGHT2[0] - c * tx, _LIGHT2[1] - c * ty)
-
-        ends, pieces, round_ = [], [], []
+        pieces, paths = [], []
         for i, sg in enumerate(segs):
             A, ra, B, rb, mat, ea, eb = sg[:7]
-            same = lambda k: 0 <= k < n and segs[k][4] == mat
-            if ea == "f" and joined[i] and same(i - 1) and abs(segs[i - 1][3] - ra) < 1e-6:
-                ea = "r"
-            if eb == "f" and joined[i + 1] and same(i + 1) and abs(segs[i + 1][1] - rb) < 1e-6:
-                eb = "r"
-            round_.append(ea == "r" and eb == "r")
-            ends.append((_tube_end(A, ra, B, ea, 28), P2[i][0], lean(i - 1 if joined[i] else i, i),
-                         _tube_end(B, rb, A, eb, 28), P2[i][1], lean(i, i + 1 if joined[i + 1] else i)))
-            if pieces and joined[i] and segs[i - 1][4] == mat and segs[i - 1][6] in "rf":
+            if joined[i] and segs[i - 1][4] == mat and segs[i - 1][6] in "rf":
                 pieces[-1].append(i)
             else:
                 pieces.append([i])
+            if ea == "f" and joined[i] and segs[i - 1][4] == mat and abs(segs[i - 1][3] - ra) < 1e-6:
+                ea = "r"
+            if eb == "f" and joined[i + 1] and segs[i + 1][4] == mat and abs(segs[i + 1][1] - rb) < 1e-6:
+                eb = "r"
+            if ea == eb == "r":
+                ax, ay = self.p(*A)
+                bx, by = self.p(*B)
+                ra, rb = ra * math.sqrt(1.5) * u, rb * math.sqrt(1.5) * u
+                self._grow([(ax - ra, ay - ra), (ax + ra, ay + ra), (bx - rb, by - rb), (bx + rb, by + rb)])
+                paths.append(_capsule(ax, ay, ra, bx, by, rb))
+            else:
+                hull = smooth.hull(_tube_end(A, ra, B, ea, 32) + _tube_end(B, rb, A, eb, 32))
+                paths.append(smooth.curve(self._grow([(x * u, y * u) for x, y in hull]), True))
         pieces.sort(key=lambda p: sum(sum(segs[i][0]) + sum(segs[i][2]) for i in p) / len(p))
         for idx in pieces:
             mat = segs[idx[0]][4]
-            R = max(max(segs[i][1], segs[i][3]) for i in idx) * 1.2247 * u
-            m = 2 if R < 2.4 else 3 if R < 5 else 4 if R < 9 else 6
-            for q in range(m + 1):
-                t = q / m
-                k = 1 - 0.74 * t                         # how slim this layer is, and how far it leans
-                lift = (1 - k) * 0.92 * 1.2247
-                d = []
-                for i in idx:
-                    pa, ca, la, pb, cb, lb = ends[i]
-                    ra, rb = segs[i][1] * lift, segs[i][3] * lift
-                    if round_[i]:                        # two circles and their tangents: exact, and a third of the bytes
-                        e = _capsule((ca[0] + la[0] * ra) * u, (ca[1] + la[1] * ra) * u, segs[i][1] * 1.2247449 * k * u,
-                                     (cb[0] + lb[0] * rb) * u, (cb[1] + lb[1] * rb) * u, segs[i][3] * 1.2247449 * k * u)
-                        if q == 0:
-                            self._grow([(x * u, y * u) for x, y in pa + pb])
-                        d.append(e)
-                        continue
-                    h = smooth.hull([(ca[0] + (x - ca[0]) * k + la[0] * ra, ca[1] + (y - ca[1]) * k + la[1] * ra) for x, y in pa]
-                                    + [(cb[0] + (x - cb[0]) * k + lb[0] * rb, cb[1] + (y - cb[1]) * k + lb[1] * rb) for x, y in pb])
-                    h = [(x * u, y * u) for x, y in h]
-                    if q == 0:
-                        self._grow(h)
-                    d.append(smooth.curve(h, True))
-                w = smooth.mixw(W_R, W_L, min(1.0, 0.3 + t * 1.05)) if t < 0.67 else smooth.mixw(W_L, W_T, (t - 0.67) * 1.6)
-                self._op("".join(d), ("c", mat, w, soft), 1, "=" if q == 0 else None)
-                if q == 0:
-                    self._rim += d
+            d = "".join(paths[i] for i in idx)
+            self._op(d, self._radial(mat, soft), 1, "=")
+            self._rim.append(d)
             for i in idx:
                 A, ra, B, rb, _, ea, eb = segs[i][:7]
                 for P, Q, r, e in ((B, A, rb, eb), (A, B, ra, ea)):
@@ -2369,7 +2371,7 @@ def _wrap(body, view, theme, title, desc, background, style=""):
     bg = ('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (vx, vy, vw, vh, PALETTES[theme]["_bg"])) if background else ""
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="%d %d %d %d" width="%d" height="%d" role="img" '
             'aria-labelledby="t d" data-theme="%s"><title id="t">%s</title><desc id="d">%s</desc><style>%s</style>'
-            '<g stroke-linejoin="round" stroke-linecap="round">%s%s</g></svg>'
+            '<g stroke-linejoin="round" stroke-linecap="round" stroke-width=".5">%s%s</g></svg>'
             % (vx, vy, vw, vh, vw, vh, theme, _esc(title), _esc(desc or title), style, bg, body))
 
 
@@ -2385,7 +2387,7 @@ from people import FACINGS, TW, TD, _prims, draw as _draw_person  # noqa: E402
 LAST_REPORT = {}      # filled by write_pair: layering stats and interpenetrating parts
 
 
-def write_pair(build, name, outdir, title="", desc="", preview=True, check=True, **scene_kw):
+def write_pair(build, name, outdir, title="", desc="", preview=True, check=True, view=None, **scene_kw):
     """build(scene). Writes <name>-dark.svg and <name>-light.svg (transparent),
     plus <name>-<theme>-preview.png on each theme's --bg and
     <name>-gridcheck.png (light art with the lattice over it). Prints the
@@ -2394,9 +2396,11 @@ def write_pair(build, name, outdir, title="", desc="", preview=True, check=True,
     paths = []
     sc = Scene(**scene_kw); build(sc)
     for theme in ("dark", "light"):
-        svg = sc.svg(theme, title=title or name, desc=desc)
+        svg = sc.svg(theme, title=title or name, desc=desc, view=view)
         fp = os.path.join(outdir, "%s-%s.svg" % (name, theme))
-        open(fp, "w").write(svg); paths.append(fp)
+        with open(fp, "w", encoding="utf-8") as f:
+            f.write(svg)
+        paths.append(fp)
         if preview:
             _png(svg, fp[:-4] + "-preview.png", PALETTES[theme]["_bg"], 2)
     if check:
@@ -2410,17 +2414,38 @@ def write_pair(build, name, outdir, title="", desc="", preview=True, check=True,
         for a in sc.cycle_units[:10]:
             print("  in a cycle:", a.items[0].tag or a.items[0].kind, [round(v, 2) for v in a.bb])
     if preview:
-        _png(sc.svg("light", grid_overlay=True), os.path.join(outdir, "%s-gridcheck.png" % name), PALETTES["light"]["_bg"], 2)
+        _png(sc.svg("light", grid_overlay=True, view=view), os.path.join(outdir, "%s-gridcheck.png" % name), PALETTES["light"]["_bg"], 2)
         _png(sc.plan_svg(), os.path.join(outdir, "%s-plan.png" % name), "#FFFFFF", 1.5)
     return paths
 
 
-def _png(svg, path, bg, scale):
+def rasterize(svg, bg, size=None, *, scale=1.0, supersample=2):
+    """Draw the vector art on an opaque ground, then filter once at the final size.
+    Read Cairo's native ARGB32 buffer directly to avoid a PNG round trip per frame.
+    """
+    from cairosvg.parser import Tree
+    from cairosvg.surface import PNGSurface
+    from PIL import Image
+
+    tree = Tree(bytestring=svg.encode())
+    if size is None:
+        size = tuple(max(1, round(float(tree[attr]) * scale)) for attr in ("width", "height"))
+    w, h = size
+    surface = PNGSurface(tree, None, 96, background_color=bg,
+                         output_width=w * supersample, output_height=h * supersample)
     try:
-        import cairosvg
-        cairosvg.svg2png(bytestring=svg.encode(), write_to=path, background_color=bg, scale=scale)
-    except Exception as e:
-        print("preview skipped:", e)
+        buf = surface.cairo
+        buf.flush()
+        order = "BGRX" if sys.byteorder == "little" else "XRGB"
+        im = Image.frombytes("RGB", (buf.get_width(), buf.get_height()), buf.get_data(),
+                             "raw", order, buf.get_stride())
+    finally:
+        surface.finish()
+    return im.resize(size, Image.Resampling.BICUBIC) if supersample > 1 else im
+
+
+def _png(svg, path, bg, scale):
+    rasterize(svg, bg, scale=scale).save(path)
 
 
 def write_gif(build_t, name, outdir, **kw):

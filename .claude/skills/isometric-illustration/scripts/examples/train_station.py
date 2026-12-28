@@ -14,6 +14,7 @@ DESC = ("Isometric station: a train at the platform, people walking both ways, a
         "a canopy and a departure board.")
 UNIT = 24
 FRAMES, FPS = 200, 50           # a 4 second loop
+SAMPLES = 3                    # integrate the fast window and door edges
 STILL_T = 0.45
 
 L = 16
@@ -180,6 +181,6 @@ def build(s, t=0.45):
 if __name__ == "__main__":
     from iso import write_gif, write_pair
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
-    print(write_pair(lambda s: build(s, STILL_T), "train-station-still", out, unit=UNIT, title=TITLE, desc=DESC))
+    print(write_pair(lambda s: build(s, STILL_T), "train-station-still", out, unit=UNIT, snap=None, title=TITLE, desc=DESC))
     if "--gif" in sys.argv:
-        print(write_gif(build, "train-station", out, frames=FRAMES, fps=FPS, unit=UNIT, title=TITLE))
+        print(write_gif(build, "train-station", out, frames=FRAMES, fps=FPS, samples=SAMPLES, unit=UNIT, title=TITLE))

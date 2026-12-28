@@ -1,116 +1,181 @@
+"""Render a looping scene as a GIF or an H.264 MP4 per theme.
+
+All samples share a fixed view. Each frame integrates a short exposure of
+real scene poses, including across the loop seam. Only the final RGB film
+is kept in shared memory, one theme at a time. GIF uses one palette for the
+loop, screen-locked dithering and transparent delta rectangles. MP4 uses
+FFmpeg's inter-frame compression and keeps the full range of shades.
+
+Run python3 gif.py <file.gif> to check a loop again.
 """
-gif.py - the animated version of a scene: a looping GIF per theme.
-
-  write_gif(build, name, outdir, frames=200, fps=50, unit=...)
-
-build(s, t) draws the scene at the phase t in [0, 1). What keeps it smooth:
-  * 50 frames a second. A GIF counts time in 1/100 s, so only 20, 25, 33.3 and
-    50 fps play evenly; anything else is moved to the nearest of those.
-  * every frame is the same drawing with things moved: no random wobble, and
-    positions keep their fractions of a pixel, so slow things glide;
-  * frames are drawn twice as large and reduced, so edges are soft and creep
-    along instead of crawling in steps;
-  * one palette for the whole film, chosen for its large soft surfaces. Shades
-    in between are mixed from two entries, only from two that look nearly the
-    same and in a pattern that is fixed to the canvas: no bands, no sparkle.
-What keeps it light: a pixel is stored only when its true colour has moved
-away from the one stored last (the rest of the frame is transparent and
-cropped away), so nothing toggles between two entries either.
-
-After writing, smoothness() looks at the frames themselves and prints the
-sudden changes: a part that jumps in front of another, someone who appears out
-of nowhere, a loop that does not close. Look at each one listed (it names the
-frame and the pixel) and fix it in the scene, unless it is something that
-really passes that fast. python3 gif.py <file.gif> prints the report again.
-"""
-import io, mmap, multiprocessing, os, struct
+import io, mmap, multiprocessing, os, shutil, struct, subprocess, zlib
 
 import numpy as np
 from PIL import Image
 
 TOL = 5                 # a change of colour smaller than this (of 255) is not worth a new pixel
 NEAR = 9                # only palette entries this close are mixed: further apart the dots would show
-FINER = 2               # frames are drawn this many times larger and then reduced, for soft, steady edges
 _JOB = {}               # what the worker processes share
 
 
-def _geometry(i):
-    import smooth
-    smooth.PLACES, smooth.TIGHT = 2, 0.25                # slow things must glide, and the size does not matter here
+def _phases(i, frames, samples):
+    """Midpoints across a half-frame shutter, centred on the requested instant."""
+    return [((i + 0.5 * ((k + 0.5) / samples - 0.5)) / frames) % 1 for k in range(samples)]
+
+
+def _geometry(t):
+    import iso, smooth
     j = _JOB
-    sc = j["Scene"](**j["kw"])
-    j["build"](sc, i / j["frames"])
-    out = {}
-    for th in j["themes"]:
-        body, view = sc._render(th)
-        out[th] = (body, sc._style(th))
+    sc = iso.Scene(**j["kw"])
+    with smooth.motion_precision():
+        j["build"](sc, t)
+        out = {}
+        for th in j["themes"]:
+            body, view = sc._render(th)
+            # The camera bounds are unknown until all poses have been built.
+            # Keep their paths compressed between the geometry and raster passes.
+            out[th] = (zlib.compress(body.encode(), 1), sc._style(th))
     return out, view
 
 
-def _raster(a):
-    import cairosvg
-    th, i = a
+def _raster(i):
+    import iso
     j = _JOB
-    body, style = j["bodies"][i][th]
-    svg = j["wrap"](body, j["view"], th, j["title"], "", False, style)
-    png = cairosvg.svg2png(bytestring=svg.encode(), background_color=j["bg"][th], scale=j["scale"] * FINER)
-    im = Image.open(io.BytesIO(png)).convert("RGB").reduce(FINER)
-    if i is None or "film" not in j:
-        return im.size
-    j["film"][i] = np.asarray(im)
+    th, n = j["theme"], j["samples"]
+    total = np.zeros_like(j["film"][i], dtype=np.uint16)
+    for k in range(i * n, (i + 1) * n):
+        body, style = j["bodies"][k][th]
+        svg = iso._wrap(zlib.decompress(body).decode(), j["view"], th, j["title"], "", False, style)
+        total += np.asarray(iso.rasterize(svg, iso.PALETTES[th]["_bg"], j["size"]))
+    j["film"][i] = (total + n // 2) // n
 
 
 def _map(fn, items):
-    """fn over items on every core (one after another where processes can't fork)."""
-    n = min(len(items), os.cpu_count() or 1)
+    """Limit simultaneous supersampled canvases on many-core machines."""
+    n = min(len(items), os.cpu_count() or 1, 8)
     if n < 2 or "fork" not in multiprocessing.get_all_start_methods():
         return [fn(i) for i in items]
     with multiprocessing.get_context("fork").Pool(n) as pool:
         return pool.map(fn, items, chunksize=max(1, len(items) // (n * 8)))
 
 
-def read(path):
-    """The frames of a GIF as one array (to run smoothness() on a finished file)."""
-    im = Image.open(path)
-    out = []
-    for i in range(im.n_frames):
-        im.seek(i)
-        out.append(np.asarray(im.convert("RGB")))
-    return np.stack(out)
+def read(path, out=None):
+    """Decode the frames readers actually see, optionally reusing the film buffer."""
+    with Image.open(path) as im:
+        if out is None:
+            out = np.empty((im.n_frames, im.height, im.width, 3), dtype=np.uint8)
+        for i in range(im.n_frames):
+            im.seek(i)
+            out[i] = np.asarray(im.convert("RGB"))
+    return out
+
+
+def has_mp4_encoder():
+    """Check before spending time building the scenes."""
+    if not shutil.which("ffmpeg"):
+        return False
+    encoders = subprocess.run(["ffmpeg", "-v", "error", "-encoders"], stdout=subprocess.PIPE)
+    return encoders.returncode == 0 and b"libx264" in encoders.stdout.split()
+
+
+def _mp4(film, path, fps):
+    """Feed RGB directly to FFmpeg without intermediate files or a second film."""
+    _, h, w, _ = film.shape
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", "%dx%d" % (w, h), "-framerate", str(fps), "-i", "-", "-an",
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow", "-crf", "15",
+           "-movflags", "+faststart", path]
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
+        for frame in film:
+            proc.stdin.write(frame)
+        proc.stdin.close()
+        if proc.wait():
+            raise subprocess.CalledProcessError(proc.returncode, cmd)
+
+
+def _read_mp4(path, film):
+    """Check the decoded output at its original cadence, reusing the RGB buffer."""
+    cmd = ["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
+        for frame in film:
+            if proc.stdout.readinto(frame) != frame.nbytes:
+                raise ValueError("Incomplete video frame in %s" % path)
+        if proc.stdout.read(1):
+            raise ValueError("Extra video frames in %s" % path)
+        if proc.wait():
+            raise subprocess.CalledProcessError(proc.returncode, cmd)
 
 
 def write_gif(build_t, name, outdir, frames=200, fps=50, title="", scale=2.0, width=1000, colors=255, themes=("dark", "light"),
               report=True, **scene_kw):
-    """Writes <name>-dark.gif and <name>-light.gif on one fixed canvas (big
-    enough for every frame), at most `width` pixels wide, on the theme's page
-    background. Returns their paths."""
-    import iso
-    os.makedirs(outdir, exist_ok=True)
-    delay = min((2, 3, 4, 5, 10), key=lambda d: abs(d - 100 / fps))
-    if abs(delay - 100 / fps) > 0.01:
-        print("  %g fps cannot be played evenly in a GIF: using %.3g" % (fps, 100 / delay))
-    _JOB.clear()
-    _JOB.update(Scene=iso.Scene, wrap=iso._wrap, build=build_t, frames=frames, kw=scene_kw, themes=themes, title=title or name,
-                bg={t: iso.PALETTES[t]["_bg"] for t in themes})
-    got = _map(_geometry, range(frames))
-    V = [v for _, v in got]
-    x0, y0 = min(v[0] for v in V), min(v[1] for v in V)
-    view = (x0, y0, max(v[0] + v[2] for v in V) - x0, max(v[1] + v[3] for v in V) - y0)
-    _JOB.update(bodies=[b for b, _ in got], view=view, scale=min(scale, width / view[2]))
-    w, h = _raster((themes[0], 0))
-    room = mmap.mmap(-1, frames * h * w * 3)             # every process draws its frames into the same memory
-    film = _JOB["film"] = np.frombuffer(room, np.uint8).reshape(frames, h, w, 3)
-    paths = []
-    for th in themes:
-        _map(_raster, [(th, i) for i in range(frames)])
-        fp = os.path.join(outdir, "%s-%s.gif" % (name, th))
-        size = _encode(film, fp, delay, colors)
-        print("%s: %d x %d, %d frames, %.3g fps, %.1f s, %d KB" % (fp, w, h, frames, 100 / delay, frames * delay / 100, size // 1024))
-        if report:                                       # both themes: a flaw may hide in one of them
-            smoothness(film)
-        paths.append(fp)
-    _JOB.clear()
+    """Compatibility entry point for a GIF pair."""
+    paths, _ = write_animation(build_t, name, outdir, frames=frames, fps=fps, title=title, scale=scale, width=width,
+                               colors=colors, themes=themes, report=report, formats=("gif",), **scene_kw)
     return paths
+
+
+def write_animation(build_t, name, outdir, frames=200, fps=50, title="", scale=2.0, width=1000, colors=255,
+                    themes=("dark", "light"), report=True, samples=2, formats=("gif",), **scene_kw):
+    """Return (paths, view) for the requested formats, sharing geometry and samples.
+    A GIF clock ticks in centiseconds. Resample the phase count when necessary
+    to keep the intended duration instead of playing the scene faster or slower.
+    """
+    if frames < 1 or fps <= 0 or width < 2 or scale <= 0 or not 1 <= samples <= 16:
+        raise ValueError("Need positive frames, fps and scale, width >= 2 and 1..16 samples")
+    if not themes:
+        raise ValueError("Choose at least one theme")
+    if not formats or set(formats) - {"mp4", "gif"}:
+        raise ValueError("Choose gif, mp4 or both")
+    if "mp4" in formats and not has_mp4_encoder():
+        raise RuntimeError("MP4 needs ffmpeg with libx264 on PATH")
+    if "gif" in formats:
+        if not 2 <= colors <= 255:
+            raise ValueError("GIF needs 2..255 colours plus transparency")
+        delay = max(2, round(100 / fps))
+        if abs(delay - 100 / fps) > 0.01:
+            frames = max(1, round(frames * 100 / (delay * fps)))
+            print("  %g fps cannot play evenly in GIF. Sampling the loop at %.3g fps." % (fps, 100 / delay))
+            fps = 100 / delay
+    os.makedirs(outdir, exist_ok=True)
+    scene_kw.setdefault("snap", None)     # a moving model or box must never stick to the placement grid
+    _JOB.update(build=build_t, kw=scene_kw, themes=themes, title=title or name, samples=samples)
+    try:
+        phases = [t for i in range(frames) for t in _phases(i, frames, samples)]
+        print("  Building %d frames with %d samples per frame" % (frames, samples), flush=True)
+        bodies, views = zip(*_map(_geometry, phases))
+        x, y = min(v[0] for v in views), min(v[1] for v in views)
+        view = (x, y, max(v[0] + v[2] for v in views) - x, max(v[1] + v[3] for v in views) - y)
+        scale = min(scale, width / view[2])
+        w, h = (max(1, round(d * scale)) for d in view[2:])
+        if "mp4" in formats:              # H.264 4:2:0 needs even dimensions
+            w, h = max(2, w - w % 2), max(2, h + h % 2)
+        room = mmap.mmap(-1, frames * h * w * 3)
+        film = np.frombuffer(room, np.uint8).reshape(frames, h, w, 3)
+        _JOB.update(bodies=bodies, view=view, size=(w, h), film=film)
+        paths = []
+        for th in themes:
+            print("  Rendering %s animation" % th, flush=True)
+            _JOB["theme"] = th
+            _map(_raster, range(frames))
+            # Finish both encodes before the decoders overwrite the shared buffer.
+            files = {fmt: os.path.join(outdir, "%s-%s.%s" % (name, th, fmt)) for fmt in formats}
+            if "mp4" in files:
+                _mp4(film, files["mp4"], fps)
+            if "gif" in files:
+                _encode(film, files["gif"], delay, colors)
+            for fmt, fp in files.items():
+                print("%s: %d x %d, %d frames, %.3g fps, %.2f s, %d KB" %
+                      (fp, w, h, frames, fps, frames / fps, os.path.getsize(fp) // 1024))
+                if report:
+                    if fmt == "gif":
+                        read(fp, film)
+                    else:
+                        _read_mp4(fp, film)
+                    smoothness(film)
+                paths.append(fp)
+        return paths, view
+    finally:
+        _JOB.clear()
 
 
 # ── the file ────────────────────────────────────────────────────────────────
@@ -128,7 +193,10 @@ def _colours(film):
     seen = np.zeros(1 << 24, bool)
     for f in film:
         seen[_key(f)] = True
-    n = np.zeros(1 << 24, np.float64)
+    # Count only colours in the film, avoiding a 128 MiB histogram per sample.
+    ks = np.flatnonzero(seen)
+    del seen
+    n = np.zeros(len(ks), np.float64)
     for f in film[::max(1, len(film) // 12)]:
         v = f.astype(np.int16)
         d = np.zeros(v.shape[:2], np.int16)              # the largest step to a pixel next to it
@@ -137,9 +205,9 @@ def _colours(film):
             lo, hi = (np.s_[:-1], np.s_[1:]) if ax == 0 else (np.s_[:, :-1], np.s_[:, 1:])
             d[lo] = np.maximum(d[lo], e)
             d[hi] = np.maximum(d[hi], e)
-        n += np.bincount(_key(f).ravel(), np.where(d < 10, 1.0, 0.08).ravel(), minlength=1 << 24)
-    ks = np.flatnonzero(seen)
-    return ks, n[ks] + 0.01
+        idx = np.searchsorted(ks, _key(f).ravel())
+        n += np.bincount(idx, np.where(d < 10, 1.0, 0.08).ravel(), minlength=len(ks))
+    return ks, n + 0.01
 
 
 def _nearest(c, pal):
@@ -163,7 +231,7 @@ def _palette(ks, n, first, colors):
     pts = np.stack([np.bincount(at, n * rgb[:, c]) / m for c in range(3)], 1).astype(np.float32)
     w = np.sqrt(m).astype(np.float32)
     fk, fn = np.unique(_key(first), return_counts=True)
-    fix = fk[np.argsort(-fn)[:8]]
+    fix = fk[np.argsort(-fn)[:min(colors, 8)]]
     fix = np.stack([fix >> 16, fix >> 8 & 255, fix & 255], 1).astype(np.float32)
     pal, d = list(fix), np.min(((pts[:, None] - fix[None]) ** 2).sum(2), 1)
     while len(pal) < min(colors, len(pts)):              # a first guess: always the colour that is served worst so far
@@ -279,6 +347,7 @@ def smoothness(film, cell=12, limit=26, show=8):
     change that is undone in the very next frame. Returns [(strength, frame,
     x, y, kind)], strongest first, and prints a line."""
     n, h, w, _ = film.shape
+    cell = min(cell, h, w)
     H, W = h // cell, w // cell
 
     def grey(i):

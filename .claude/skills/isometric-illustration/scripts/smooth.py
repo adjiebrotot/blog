@@ -18,6 +18,7 @@ Nothing here knows about themes: a shade is six weights (how much the surface
 looks towards +x, +y, +z, -x, -y, -z) that iso.py resolves per theme.
 """
 import math
+from contextlib import contextmanager
 
 C30 = math.cos(math.radians(30))
 W_R, W_L, W_T = (1.0, 0, 0, 0, 0, 0), (0, 1.0, 0, 0, 0, 0), (0, 0, 1.0, 0, 0, 0)
@@ -43,13 +44,25 @@ def mixw(a, b, t):
 
 
 # ── curves ───────────────────────────────────────────────────────────────
-TIGHT = 1.0              # factor on how far a fitted curve may lie off its points (a film needs less: see gif.py)
-PLACES = 1               # decimals of a coordinate: 0.05 px off at most, and a third less to download than with 2
+PLACES = 1               # tenths of a pixel keep the published SVG compact
+TIGHT = 0.6
 
 
-def _n(v):
+@contextmanager
+def motion_precision():
+    """Keep small movements subpixel, even in a single-process render."""
+    global PLACES, TIGHT
+    old = PLACES, TIGHT
+    PLACES, TIGHT = 2, 0.25
+    try:
+        yield
+    finally:
+        PLACES, TIGHT = old
+
+
+def _n(v, places=None):
     """A coordinate as short as SVG allows."""
-    s = "%.*f" % (PLACES, v)
+    s = "%.*f" % (places or PLACES, v)
     s = s.rstrip("0").rstrip(".")
     if s in ("-0", ""):
         return "0"
@@ -190,8 +203,9 @@ def curve(pts, closed=False, tol=0.09, corner=48.0):
         a = math.copysign(a, turn)
         c, s = math.cos(a), math.sin(a)
         T[i] = (u[0] * c - u[1] * s, u[0] * s + u[1] * c)
-    x, y = q[0][:2]      # the exact start, not the printed one: a shape repeated elsewhere then prints the same steps and compresses away
-    out = ["M" + _join([_n(x), _n(y)])]
+    start = [_n(v) for v in q[0][:2]]
+    out = ["M" + _join(start)]
+    x, y = map(float, start)     # shared edges must land on the same printed point from either side
     last = ""
     if closed:
         q, T = q + q[:1], T + T[:1]
@@ -242,14 +256,15 @@ def curve(pts, closed=False, tol=0.09, corner=48.0):
 
 def straight(pts, closed=True):
     """A path of straight edges (box faces, tiles, lines)."""
-    x, y = pts[0][:2]                                   # see curve
-    out = ["M" + _join([_n(x), _n(y)])]
-    first = True
+    start = [_n(v) for v in pts[0][:2]]
+    out = ["M" + _join(start)]
+    x, y = map(float, start)
+    last = ""
     for p in pts[1:]:
         a, b = _n(p[0] - x), _n(p[1] - y)
-        s = _join([a, b])
-        out.append(("l" if first else ("" if s[0] == "-" else " ")) + s)
-        first = False
+        cmd, s = ("v", b) if a == "0" else ("h", a) if b == "0" else ("l", _join([a, b]))
+        out.append((cmd if cmd != last else ("" if s[0] == "-" else " ")) + s)
+        last = cmd
         x += float(a); y += float(b)
     return "".join(out) + ("Z" if closed else "")
 

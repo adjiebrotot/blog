@@ -30,7 +30,8 @@ shows the one that matches.
 ## CSS (already in `assets/css/blog.css`)
 
 ```css
-.prose .iso-art img { width: 100%; border: 0; border-radius: 0; }
+.prose .iso-art img, .prose .iso-art video { width: 100%; height: auto; border: 0; border-radius: 0; }
+.iso-art video { display: block; }
 .iso-art .iso-light, .iso-art .iso-still { display: none; }
 :root.light .iso-art .iso-dark { display: none; }
 :root.light .iso-art .iso-light:not(.iso-still) { display: block; }
@@ -60,33 +61,33 @@ share_image: /assets/img/fx-ill-market.webp
 Then run `node _build/og.mjs` (it finds the card through `thumbnail:`) and set `image:` to
 the OG card as usual. Move the crop with `og_position:` if the subject sits off-centre.
 
-## GIFs
+## Animation
 
-GIFs are drawn at twice the size of the SVG, at most 1000 pixels wide, so they stay sharp on
-dense screens.
-GIF transparency is one bit, so anti-aliased edges would halo: `write_gif` flattens every
-frame on the theme's exact `--bg` (`#0F1728` dark, `#F0F4FF` light). Place a GIF only on the
-page ground, and give readers who prefer reduced motion the still SVG instead:
+Use `render.py ... --out <dir> --mp4 --publish` for the compact H.264 version. It prints
+the markup with the dimensions of the shared view. The video is silent. Its SVG poster
+also covers browsers that block autoplay. The media condition skips the video source
+when the reader requests reduced motion. The existing theme CSS selects the matching
+still. Put the same description in each `aria-label` and `alt`.
 
 ```html
 <figure class="iso-art">
-<img class="iso-dark iso-anim" src="/assets/img/tr-iso-station-dark.gif" alt="..." width="W" height="H" loading="lazy">
-<img class="iso-light iso-anim" src="/assets/img/tr-iso-station-light.gif" alt="..." width="W" height="H" loading="lazy">
+<video class="iso-dark iso-anim" autoplay muted loop playsinline loading="lazy" preload="none" poster="/assets/img/tr-iso-station-dark.svg" aria-label="..." width="W" height="H"><source src="/assets/img/tr-iso-station-dark.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"></video>
 <img class="iso-dark iso-still" src="/assets/img/tr-iso-station-dark.svg" alt="..." width="W" height="H" loading="lazy">
+<video class="iso-light iso-anim" autoplay muted loop playsinline loading="lazy" preload="none" poster="/assets/img/tr-iso-station-light.svg" aria-label="..." width="W" height="H"><source src="/assets/img/tr-iso-station-light.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"></video>
 <img class="iso-light iso-still" src="/assets/img/tr-iso-station-light.svg" alt="..." width="W" height="H" loading="lazy">
 </figure>
 ```
 
-The CSS hides the stills by default and swaps them in, one per theme, under
-`prefers-reduced-motion`.
+For GIF use `--gif --publish`. Each video becomes a lazy-loaded `img` with the same
+theme and `iso-anim` classes. Keep both `iso-still` images. Both animation formats are
+drawn on the theme's page ground (`#0F1728` dark, `#F0F4FF` light). Place them on that
+ground. The two SVGs keep their transparency.
 
 ## Budget
 
-- SVG: a busy scene is 150 to 300 KB raw and 35 to 60 KB gzipped (GitHub Pages compresses
-  SVG). The example station is 163 KB raw, 32 KB gzipped; the supermarket, with some 200
-  products, 568 KB raw and 73 KB gzipped. People cost 18 to 31 KB raw each (curly hair the
-  most) and every product a little, so trim product counts first if a scene is far heavier.
-- GIF: about 2 MB (the two animated examples are 1.9 to 2.1 MB per theme). Only pixels that
-  change cost anything, so if it is over, move fewer things, or lower `FRAMES` (keep 50 frames
-  a second) or the `width` in `write_gif` (800 saves about a quarter).
-- Card WebP: usually 60 to 150 KB.
+- The station light SVG is about 145 KB raw and 29 KB gzipped. Compare compressed sizes
+  when deciding which details to keep. The PNG previews and grid checks stay in scratch.
+- The renderer prints the encoded size for each theme. Use `--mp4 --gif` to compare.
+  GIF stores changed pixels in a shared palette. MP4 can also reuse moving regions.
+  Prefer `--width 800` over dropping frames when fast motion needs to stay readable.
+- The card WebP is usually 60 to 150 KB.

@@ -6,7 +6,7 @@ are the blog's `--bg` (`#0F1728` dark, `#F0F4FF` light), so the art sits in the 
 
 | role | light | dark | use for |
 |---|---|---|---|
-| `_bg` | #F0F4FF | #0F1728 | page ground (= `--bg`); GIF and card backdrop only |
+| `_bg` | #F0F4FF | #0F1728 | page ground (= `--bg`); animation and card backdrop only |
 | `_ink` | #14203A | #060A14 | outlines (= light `--ink-line`; dark is near-black so it reads as a drawing, not a wireframe) |
 | `ground` / `floor` / `panel` | #E3EAF7 / #FFFFFF / #DCE3F0 | #162033 / #1C2942 / #2C3A52 | floors, yards, slabs: one step off `--bg` |
 | `white` | #FFFFFF | #3A4B6B | buildings, trains, fridges. In dark it stays mid-value, never near-white |
