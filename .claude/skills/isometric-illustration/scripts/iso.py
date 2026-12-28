@@ -1232,13 +1232,14 @@ class Scene:
                tie=None, bottom="pants", skirt=None, shorts=False, shoe="shoe", eyes="dot", mouth="smile",
                brows=True, blush=False, glasses=None, beard=None, eye_color="iris", carry=None,
                carry_color="gold", hat=None, walk=0.0, sit=None, pose="down", arms=None, lean=None,
-               nod=None, air=None, holding=None, hold_color=None):
+               nod=None, air=None, holding=None, hold_color=None, gait=None, idle=None, beat=None):
         """A person. See references/characters.md for every option.
         (x, y, z) is the back corner of the standing footprint; z is the floor,
         or the seat top when sit=<seat height>. About 0.85 x 0.7 units on the
         floor and 2.5 units tall at h=1. pose: an arm pose (down, hold, phone,
         point, wave, cheer, hips, think) or a whole-body pose (run, jump,
-        squat, kneel, floor, lie, sleep); arms= overrides the arms of any pose."""
+        squat, kneel, floor, lie, sleep); arms= overrides the arms of any pose.
+        gait, idle and beat are phases for animation: see motion.py."""
         inst = _open(self, "person", None)
         inst.kind, inst.facing = "person", facing
         _draw_person(self, x, y, z, dict(facing=facing, h=h, skin=skin, hair=hair, hair_style=hair_style, top=top,
@@ -1246,7 +1247,8 @@ class Scene:
                                          shorts=shorts, shoe=shoe, eyes=eyes, mouth=mouth, brows=brows, blush=blush,
                                          glasses=glasses, beard=beard, eye_color=eye_color, carry=carry,
                                          carry_color=carry_color, hat=hat, walk=walk, sit=sit, pose=pose, arms=arms,
-                                         lean=lean, nod=nod, air=air, holding=holding, hold_color=hold_color))
+                                         lean=lean, nod=nod, air=air, holding=holding, hold_color=hold_color,
+                                         gait=gait, idle=idle, beat=beat))
         _close(self, inst)
         return inst
 
@@ -2215,8 +2217,8 @@ def write_pair(build, name, outdir, title="", desc="", preview=True, check=True,
     layering stats and any interpenetrating parts (fix those)."""
     os.makedirs(outdir, exist_ok=True)
     paths = []
+    sc = Scene(**scene_kw); build(sc)
     for theme in ("dark", "light"):
-        sc = Scene(**scene_kw); build(sc)
         svg = sc.svg(theme, title=title or name, desc=desc)
         fp = os.path.join(outdir, "%s-%s.svg" % (name, theme))
         open(fp, "w").write(svg); paths.append(fp)
@@ -2233,7 +2235,6 @@ def write_pair(build, name, outdir, title="", desc="", preview=True, check=True,
         for a in sc.cycle_units[:10]:
             print("  in a cycle:", a.items[0].tag or a.items[0].kind, [round(v, 2) for v in a.bb])
     if preview:
-        sc = Scene(**scene_kw); build(sc)
         _png(sc.svg("light", grid_overlay=True), os.path.join(outdir, "%s-gridcheck.png" % name), PALETTES["light"]["_bg"], 2)
         _png(sc.plan_svg(), os.path.join(outdir, "%s-plan.png" % name), "#FFFFFF", 1.5)
     return paths
@@ -2247,32 +2248,7 @@ def _png(svg, path, bg, scale):
         print("preview skipped:", e)
 
 
-def write_gif(build_t, name, outdir, frames=36, fps=12, title="", scale=1.25, colors=160, **scene_kw):
-    """build_t(scene, t), t in [0,1). Writes <name>-dark.gif and <name>-light.gif
-    on one fixed canvas (union of all frames), flattened on the theme --bg."""
-    import cairosvg
-    from PIL import Image
-    os.makedirs(outdir, exist_ok=True)
-    paths = []
-    for theme in ("dark", "light"):
-        bodies, U = [], [1e9, 1e9, -1e9, -1e9]
-        for i in range(frames):
-            sc = Scene(**scene_kw); build_t(sc, i / frames)
-            body, v = sc._render(theme)
-            bodies.append(body)
-            U = [min(U[0], v[0]), min(U[1], v[1]), max(U[2], v[0] + v[2]), max(U[3], v[1] + v[3])]
-        view = (U[0], U[1], U[2] - U[0], U[3] - U[1])
-        imgs = []
-        for body in bodies:
-            png = cairosvg.svg2png(bytestring=_wrap(body, view, theme, title or name, "", False, sc._style(theme)).encode(),
-                                   background_color=PALETTES[theme]["_bg"], scale=scale)
-            imgs.append(Image.open(io.BytesIO(png)).convert("RGB"))
-        strip = Image.new("RGB", (imgs[0].width, imgs[0].height * 3))
-        for k, im in enumerate(imgs[::max(1, frames // 3)][:3]):
-            strip.paste(im, (0, im.height * k))
-        pal_img = strip.quantize(colors=colors, method=Image.Quantize.MEDIANCUT)
-        q = [im.quantize(palette=pal_img, dither=Image.Dither.NONE) for im in imgs]
-        fp = os.path.join(outdir, "%s-%s.gif" % (name, theme))
-        q[0].save(fp, save_all=True, append_images=q[1:], duration=int(1000 / fps), loop=0, disposal=1)
-        paths.append(fp)
-    return paths
+def write_gif(build_t, name, outdir, **kw):
+    """build_t(scene, t), t in [0, 1). A looping GIF per theme: see gif.py."""
+    import gif
+    return gif.write_gif(build_t, name, outdir, **kw)

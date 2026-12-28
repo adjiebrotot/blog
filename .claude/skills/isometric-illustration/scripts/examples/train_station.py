@@ -1,11 +1,19 @@
-"""Animated GIF: a train passes through a station while people walk.
+"""Animated: a train passes through a station while people walk and wait.
 Grid: x -3..19 (track direction), y -4..5. Track at y -3..-0.6, platform
-y 0..4.4 (top z 0.6). Two walking lanes on the platform: y 0.85 heading +x
-(faces visible) and y 1.95 heading -x (backs visible), pillars at y 2.85,
-benches from y 3.3. Seamless loop: every motion is periodic in t in [0, 1)."""
-import sys, os, math; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from iso import write_gif, write_pair
+y 0..4.4 (top z 0.6), a walking lane at y 1.95, three information panels at
+y 2.7 and benches from y 3.3. The loop closes unseen: at t = 0 the train is
+in the tunnel, each walker starts over behind a panel, and what they walk
+in between is measured in their own strides, so no foot slides."""
+import sys, os; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from models import bench, bin as litter_bin, atm, tree
+from motion import stride
+
+TITLE = "Train passing a station"
+DESC = ("Isometric station: a train at the platform, people walking both ways, a woman reading on a bench, "
+        "a canopy and a departure board.")
+UNIT = 24
+FRAMES, FPS = 125, 25           # a 5 second loop
+STILL_T = 0.45
 
 L = 16
 X0, X1 = -1.0, L + 1.0          # the visible track window between the portals
@@ -90,7 +98,7 @@ def platform(s):
 
 def canopy(s):
     top = 4.9
-    for px in (1.0, 6.0, 11.0):
+    for px in (-0.1, 5.4, 11.4):
         s.box(px, 2.85, PZ + 0.1, 0.24, 0.24, top - PZ - 0.3, "steel")
         s.box(px - 0.1, 2.75, PZ, 0.44, 0.44, 0.1, "metal")
         s.box(px - 0.03, -0.4, top - 0.2, 0.3, 3.55, 0.2, "steel")   # cantilever beam
@@ -118,32 +126,46 @@ def props(s):
     return benches
 
 
+def panel(m, color="brand"):
+    """An information panel, its face to +x: 0.3 x 2.2 x 3.5, tall enough to hide someone walking behind it."""
+    b = m.box(0, 0, 0, 0.3, 2.2, 3.5, "steel", top="metal")
+    m.mark(b, "front", [("rect", 0.12, 0.45, 1.96, 2.35, "paper"), ("rect", 0.12, 2.92, 1.96, 0.42, color),
+                        ("rect", 0.3, 3.05, 0.9, 0.16, "!paper"), ("ell", 1.8, 3.13, 0.11, 0.11, "gold"),
+                        ("line", [(0.4, 0.8), (0.9, 1.3), (0.9, 2.0), (1.5, 2.45)], "coral", 2.2),
+                        ("line", [(0.35, 2.2), (1.2, 1.55), (1.85, 1.55)], "teal", 2.2),
+                        ("line", [(0.55, 1.75), (1.35, 0.9), (1.85, 0.9)], "gold", 2.2)]
+           + [("ell", x, y, 0.07, 0.07, "navy") for x, y in ((0.4, 0.8), (0.9, 1.78), (1.5, 2.45), (1.85, 1.55), (1.35, 0.9))])
+
+
+PANELS = (1.7, 8.4, 15.1)       # the middle of each panel (x)
+
+
 def people(s, t, benches):
     # a woman reading on a bench, a man waiting by the ticket machine
     s.person_at(benches[0].anchor("seat", 1), hair_style="bun", hair="hair2", top="teal", outfit="cardigan",
-                inner="paper", skin="skin2", eyes="happy", blush=True, holding="book")
+                inner="paper", skin="skin2", eyes="happy", blush=True, holding="book", idle=t)
     s.person(13.95, 3.5, PZ, facing="r", hair_style="sidepart", hair="hair1", top="navy", outfit="suit", inner="shirt",
-             tie="gold", skin="skin3", pose="phone")
-    walkers = [   # (lane y, facing, phase, look)
-        (0.85, "r", 0.0, dict(hair_style="spiky", hair="hair4", top="coral", outfit="shirt", skin="skin1", carry="suitcase", carry_color="sky")),
-        (0.85, "r", 0.5, dict(hair_style="cap", hat="red", hair="hair1", top="gold", outfit="tee", bottom="denim", skin="skin2")),
-        (1.95, "ul", 0.2, dict(hair_style="long", hair="hair3", top="pale", outfit="suit", inner="shirt", skin="skin3", carry="briefcase", carry_color="navy")),
-        (1.95, "ul", 0.7, dict(hair_style="hijab", hair="purple", top="green", outfit="tee", skin="skin1", carry="bag", carry_color="coral")),
-    ]
-    for k, (y, f, ph0, kw) in enumerate(walkers):
-        ph = (t + ph0) % 1
-        x = -0.6 + ph * 17 if f == "r" else 16.6 - ph * 17
-        s.person(x, y, PZ, facing=f, walk=math.sin(2 * math.pi * (8 * t + k * 0.25)), **kw)
+             tie="gold", skin="skin3", pose="phone", idle=t + 0.4, beat=2 * t)
+    behind = [x - 0.75 for x in PANELS]                             # seen from here, this is the lane right behind each panel
+    way = behind[1] - behind[0]
+    s.person_center(behind[0] + way * t, 1.95, PZ, facing="r", gait=way * t / stride(), hair_style="spiky", hair="hair4",
+                    top="coral", outfit="shirt", skin="skin1", carry="suitcase", carry_color="sky")
+    u = (t + 0.5) % 1                                               # half a loop later, so the two never share a panel
+    s.person_center(behind[2] - way * u, 1.95, PZ, facing="ul", gait=way * u / stride(), hair_style="long", hair="hair3",
+                    top="pale", outfit="suit", inner="shirt", skin="skin3", carry="briefcase", carry_color="navy")
 
 
 def build(s, t=0.45):
     track(s); portals(s); train(s, t); platform(s); canopy(s)
-    people(s, t, props(s))
+    benches = props(s)
+    for i, x in enumerate(PANELS):
+        s.place(panel, x + 1.1, 2.7, PZ, rot=90, color=("brand", "teal", "brand")[i])
+    people(s, t, benches)
 
 
 if __name__ == "__main__":
+    from iso import write_gif, write_pair
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
-    print(write_pair(lambda s: build(s, 0.45), "train-station-still", out, unit=24, title="Train at a station",
-                     desc="Isometric station: a train at the platform, people walking both ways, a woman reading on a bench, a canopy and a departure board."))
+    print(write_pair(lambda s: build(s, STILL_T), "train-station-still", out, unit=UNIT, title=TITLE, desc=DESC))
     if "--gif" in sys.argv:
-        print(write_gif(build, "train-station", out, frames=36, fps=12, unit=24, title="Train passing a station"))
+        print(write_gif(build, "train-station", out, frames=FRAMES, fps=FPS, unit=UNIT, title=TITLE))

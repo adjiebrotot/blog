@@ -24,6 +24,7 @@ The docstring of each model gives its footprint (x by y by height) and anchors.
 """
 import math
 
+from motion import steam as rising_steam
 from smooth import disc
 from people import rring
 
@@ -306,10 +307,10 @@ def trolley(m, items=("coral", "gold", "teal")):
     m.anchor("push", -0.86, 0.41, 0, "+x")
 
 
-def food_cart(m, length=2.6, color="coral", canopy=True):
+def food_cart(m, length=2.6, color="coral", canopy=True, steam=None):
     """Street food cart along y: a decorated customer side at +x, a big wheel
     on each long side, a glass case of food, a pot with steam and a striped
-    canopy. 1.2 x length x 3.5. Anchors: 'seller' (at the +y end, facing +x,
+    canopy. steam: a phase, to animate the pot's steam. 1.2 x length x 3.5. Anchors: 'seller' (at the +y end, facing +x,
     in view), 'seller_back' (behind it, at -x), 'customer' (facing -x)."""
     L, D = length, 1.2
     for lx, ly in ((0.1, 0.1), (D - 0.25, 0.1), (0.1, L - 0.25), (D - 0.25, L - 0.25)):
@@ -327,7 +328,10 @@ def food_cart(m, length=2.6, color="coral", canopy=True):
             m.box(0.3, L - 1.15 + i * 0.35, 1.68, 0.5, 0.28, 0.12, c, top=("~", c, 1.1))
         m.box(0.15, L - 1.25, 1.68, 0.85, 1.15, 0.55, "glass", top="glass", opacity=0.35)
     m.cylinder(0.55, 0.55, 1.6, 0.3, 0.35, "steel", bands=((1.85, 1.9, "metal"),))
-    m.cloud(0.55, 0.55, 2.45, 0.3, mat="white", opacity=0.85)
+    if steam is None:
+        m.cloud(0.55, 0.55, 2.45, 0.3, mat="white", opacity=0.85)
+    else:
+        rising_steam(m, 0.55, 0.55, 2.1, steam, r=0.27, rise=0.95)
     if canopy:
         for px, py in ((0, 0), (D - 0.1, 0), (0, L - 0.1), (D - 0.1, L - 0.1)):
             m.box(px, py, 1.6, 0.1, 0.1, 1.8, "wood")

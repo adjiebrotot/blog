@@ -30,6 +30,8 @@ forehead, sleeve into the shirt, thigh into the hips).
 import math
 from contextlib import contextmanager
 
+import motion
+
 # ── measures (h = 1) ────────────────────────────────────────────────────────
 TW, TD = 0.32, 0.60          # standing footprint of the torso (anchors, person_center)
 CF, CS = 0.16, 0.30          # body centre line
@@ -321,7 +323,17 @@ def _pose(o):
         arms = o["arms"]
     near, far = CS + HIP_S, CS - HIP_S
 
-    if whole == "stand":
+    gait, idle = o["gait"], o["idle"]
+    if whole == "stand" and gait is not None:   # walking: motion.py has the cycle
+        side, drop = motion.hips(gait)
+        P["dpel"] = (0.0, side, -drop)
+        P["lean"] = 0.035
+        for nr, sv, c in ((True, near + 0.005, gait), (False, far - 0.005, gait + 0.5)):
+            fx, fz, th = motion.foot(c)
+            P["legs"][nr] = dict(ankle=(CF + fx, sv, fz), pole=(1, 0, 0))
+            P["foot"][nr] = ((math.cos(th), 0, -math.sin(th)), (math.sin(th), 0, math.cos(th)))
+        P["swing"] = 0.95 * math.cos(2 * math.pi * (gait + 0.03))
+    elif whole == "stand":
         dx = 0.27 * walk
         reach = THIGH + SHIN - 0.012
         need = math.sqrt(max(0.0, reach * reach - dx * dx))
@@ -416,6 +428,15 @@ def _pose(o):
             P["nod"] = 0.2
             if arms == "down":
                 arms = "curl"
+    if idle is not None and gait is None and whole in ("stand", "sit", "floor", "kneel", "squat"):
+        a, b = math.sin(2 * math.pi * idle), math.cos(2 * math.pi * idle)       # weight from foot to foot, and a breath
+        f, s, z = P["dpel"]
+        P["dpel"] = (f, s + (0.014 * a if whole == "stand" else 0.0), z - (0.008 + 0.005 * b if whole == "stand" else 0.0))
+        P["lean"] += 0.010 * a
+        P["nod"] += 0.022 * b
+        P["breath"] = 0.5 - 0.5 * b
+        if 0.46 < idle % 1.0 < 0.50:
+            P["eyes"] = "closed"
     P["arms"] = arms
     P["whole"] = whole
     if o["lean"] is not None:
@@ -460,9 +481,22 @@ ARM_POSES = {
 ARMS = tuple(ARM_POSES)
 
 
-def _arm_target(arms, near, P, knees, swing):
+# What an arm does over one `beat`: (how far the wrist moves (f, s, z), how the
+# hand turns with it, how much later the far arm moves, in beats)
+BEATS = {
+    "wave": ((0.0, 0.10, -0.015), (0.0, 0.62, 0.0), 0.0),
+    "cheer": ((0.0, 0.03, 0.07), (0.0, 0.15, 0.0), 0.5),
+    "type": ((0.015, 0.0, 0.022), (0.0, 0.0, -0.12), 0.5),
+    "hold": ((0.0, 0.0, 0.02), (0.0, 0.0, 0.0), 0.0),
+    "phone": ((0.0, 0.012, 0.008), (0.0, 0.0, 0.0), 0.0),
+    "point": ((0.02, 0.0, 0.03), (0.0, 0.0, 0.08), 0.0),
+}
+
+
+def _arm_target(arms, near, P, knees, swing, beat=None):
     """(wrist, pole, hand dir, thumb dir, space) for one arm, written in the
-    NEAR arm's frame; the caller mirrors it for the far arm."""
+    NEAR arm's frame; the caller mirrors it for the far arm. beat: the phase
+    of the pose's own motion (BEATS)."""
     if arms not in ARM_POSES:
         raise ValueError("unknown arm pose %r (one of %s)" % (arms, ", ".join(ARMS)))
     if arms == "knees":                         # forearms resting on the knees
@@ -475,7 +509,11 @@ def _arm_target(arms, near, P, knees, swing):
             e = ARM_POSES[e]
     W, pole, hd, tv, space = e[:5]
     if len(e) > 5:
-        W = (W[0] + e[5] * swing * (1 if near else -1), W[1], W[2])
+        W = (W[0] + e[5] * swing * (1 if near else -1), W[1], W[2] + 0.03 * swing * swing)
+    if beat is not None and arms in BEATS and (near or isinstance(ARM_POSES[arms], tuple)):
+        dw, dh, late = BEATS[arms]
+        k = math.sin(2 * math.pi * (beat + (0.0 if near else late)))
+        W, hd = add(W, mul(dw, k)), add(hd, mul(dh, k))
     return W, pole, hd, tv, space
 
 
@@ -510,7 +548,7 @@ def draw(sc, x, y, z, o):
         for nr in (False, True):
             hands[nr] = _arm(rig, o, P, nr, U, knees)
         with rig.xf(U):
-            H = pitch(P["nod"], (HEAD_F, CS, HEAD_Z - 0.04)).after(move((HEAD_F + P["head_shift"], CS, HEAD_Z)))
+            H = pitch(P["nod"], (HEAD_F, CS, HEAD_Z - 0.04)).after(move((HEAD_F + P["head_shift"], CS, HEAD_Z + 0.008 * P.get("breath", 0.0))))
             kh = (k ** 0.5) / k if k < 1 else 1.0
             if kh != 1.0:
                 H = scale(kh, (HEAD_F, CS, HEAD_Z)).after(H)
@@ -587,15 +625,15 @@ def _shoe(rig, o, P, near, ankle):
     shoe = o["shoe"]
     dark = shoe in ("shoe", "navy", "pants", "steel", "maroon", "wood", "amber")
     sole_c = ("~", shoe, 0.55) if dark else "paper"
-    heel = add(sub(ankle, mul(d, 0.10)), mul(up, -0.095))          # back of the heel, on the sole
+    # built flat, heel at the origin, then tipped with the foot, so the sole stays a sole
+    X = Xf(tuple((d[i], side[i], up[i]) for i in range(3)), add(sub(ankle, mul(d, 0.10)), mul(up, -0.095)))
     # (x along the foot, half width, height, top corner radius): a round heel, the instep, a round toe
     prof = [(-0.012, 0.045, 0.085, 0.03), (0.03, 0.08, 0.122, 0.045), (0.12, 0.092, 0.128, 0.05), (0.23, 0.104, 0.112, 0.055),
             (0.33, 0.092, 0.082, 0.045), (0.395, 0.052, 0.05, 0.028)]
-    rings = [rring(add(heel, mul(d, x)), side, up, hw, hw, 0.0, h, (r, r, 0.0, 0.0), 1) for x, hw, h, r in prof]
-    faces = rig.solid(rings, shoe, top=shoe, bottom=shoe, part="shoe", small=True)
-    if abs(up[2]) > 0.9:
-        zs = heel[2] + 0.034
-        rig.cover(faces, lambda th: -9.0, lambda th: zs, sole_c, center=(heel[0], heel[1]))
+    rings = [rring((x, 0.0, 0.0), (0, 1, 0), (0, 0, 1), hw, hw, 0.0, h, (r, r, 0.0, 0.0), 1) for x, hw, h, r in prof]
+    with rig.xf(X):
+        faces = rig.solid(rings, shoe, top=shoe, bottom=shoe, part="shoe", small=True)
+        rig.cover(faces, lambda th: -9.0, lambda th: 0.034, sole_c)
 
 
 # ── torso, garments, neck ──────────────────────────────────────────────────
@@ -805,11 +843,13 @@ def _arm(rig, o, P, near, U, knees):
     sleeve = o["sleeve"] or (o["inner"] if outfit == "hivis" else top)
     cuff = o["inner"] if outfit in ("suit", "jacket") else None
     swing = P.get("swing", 0.0)
-    T, pole, hd, tv, space = _arm_target(P["arms"], near, P, knees, swing)
+    T, pole, hd, tv, space = _arm_target(P["arms"], near, P, knees, swing, o["beat"])
+    if P["arms"] in ("wave", "cheer") and o["h"] < 1:           # a child's head is bigger: reach round it
+        T = (T[0], T[1] + 1.1 * (o["h"] ** -0.5 - 1), T[2])
     if not near:
         T, pole, hd, tv = mirror(T), (pole[0], -pole[1], pole[2]), (hd[0], -hd[1], hd[2]), (tv[0], -tv[1], tv[2])
     sh0 = (CF, CS + (SH_S if near else -SH_S), SH_Z)
-    S = U(sh0)
+    S = U(add(sh0, (0.0, 0.0, 0.008 * P.get("breath", 0.0))))
     if space == "u":
         T, pole, hd, tv = U(T), U.vec(pole), U.vec(hd), U.vec(tv)
     E, Wr = ik(S, T, UPPER, FORE, pole)
