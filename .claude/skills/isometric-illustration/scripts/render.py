@@ -9,7 +9,8 @@ and is named <post prefix>-iso-<subject>.py. It defines:
   build(s)  or  build(s, t)   the drawing; t runs over [0, 1) when the scene is animated
   TITLE, DESC                 the SVG's <title> and <desc> (the post's alt text is separate)
   UNIT = 26                   pixels per grid unit (optional, default 26)
-  FRAMES = 36                 frames for --gif (optional; only for build(s, t))
+  FRAMES, FPS = 200, 50       frames in the loop and frames a second for --gif (optional; only for build(s, t))
+  STILL_T = 0.0               the moment the still picture shows (optional)
 
 Always writes to --out: <name>-dark.svg and <name>-light.svg, a preview PNG of each on its
 page background, <name>-pair.png (both themes side by side), <name>-plan.png (a top-down map
@@ -20,7 +21,7 @@ of every placed object, person and anchor on the grid, for arranging) and
   --card     writes assets/img/<name with -iso- as -ill->.webp: the light drawing on the page
              background at 1456x1092, for `thumbnail:`, `share_image:` and the OG card.
   --gif      also writes <name>-dark.gif and <name>-light.gif (published with --publish).
-Needs cairosvg and Pillow (pip install cairosvg pillow).
+Needs cairosvg and Pillow, and numpy for --gif (pip install cairosvg pillow numpy).
 """
 import argparse, importlib.util, inspect, io, re, shutil, sys
 from pathlib import Path
@@ -82,7 +83,7 @@ def main():
     if a.gif:
         if not animated:
             sys.exit("--gif needs build(s, t)")
-        gifs = iso.write_gif(mod.build, name, str(out), frames=getattr(mod, "FRAMES", 36), fps=getattr(mod, "FPS", 12),
+        gifs = iso.write_gif(mod.build, name, str(out), frames=getattr(mod, "FRAMES", 200), fps=getattr(mod, "FPS", 50),
                              title=getattr(mod, "TITLE", name), unit=unit)
         print("gifs:", *gifs)
 

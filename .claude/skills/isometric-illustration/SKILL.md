@@ -1,6 +1,6 @@
 ---
 name: isometric-illustration
-description: Draw an isometric illustration for a post on this blog in code, not with an image model. People (with detailed faces, clothes that sit on the body, and poses from walking to jumping, squatting, sitting and lying down) and the places and machines around them (a market, a station, an office, a food stall, a street, a power plant, a substation, a house, a city block) on a 30-degree grid, with ink outlines in the blog's palette and exact 3D layering, built object first (each object crafted on all sides from a library, then placed and turned in the scene) and published as a matched pair of SVGs for the dark and light themes (plus an optional looping GIF and a WebP card). Use when Adjie asks for an isometric picture, scene, diagram or animation, or when a post needs a picture of a place or a system with several people or objects, exact counts or layout, or a version for each theme. For one person doing one action, an editorial picture or drawn people on a photo, use editorial-illustration.
+description: Draw an isometric illustration for a post on this blog in code, not with an image model. People (with detailed faces, clothes that sit on the body, and poses from walking to jumping, squatting, sitting and lying down) and the places and machines around them (a market, a station, an office, a food stall, a street, a power plant, a substation, a house, a city block) on a 30-degree grid, with smooth curved shapes, soft shading and ink outlines in the blog's palette and exact 3D layering, built object first (each object crafted on all sides from a library, then placed and turned in the scene) and published as a matched pair of SVGs for the dark and light themes (plus an optional smooth looping GIF, 50 frames a second, and a WebP card). Use when Adjie asks for an isometric picture, scene, diagram or animation, or when a post needs a picture of a place or a system with several people or objects, exact counts or layout, or a version for each theme. For one person doing one action, an editorial picture or drawn people on a photo, use editorial-illustration.
 ---
 
 # Isometric illustration
@@ -12,7 +12,8 @@ stand or sit on the **anchors** objects offer (a seat, a counter, an ATM), and c
 between anchors. The parts of an object still sort one by one against everything around
 them, so a placed object sits *in* the scene instead of being pasted on top of it.
 
-`scripts/iso.py` is the engine, `scripts/models.py` the object library, `scripts/sheet.py`
+`scripts/iso.py` is the engine (`smooth.py` its curves and shading), `scripts/models.py` the
+object library, `scripts/motion.py` and `scripts/gif.py` the animation, `scripts/sheet.py`
 draws objects alone, and `scripts/render.py` draws a scene file
 `_illustrations/<prefix>-iso-<subject>.py` (Jekyll skips folders that start with `_`, so it
 stays in git, unpublished), checks it and publishes the pair. No API key, no cost, and the
@@ -40,14 +41,16 @@ brief -> the objects (library, or new ones checked on sheet.py) -> arrange on th
   measures for fine detail.
 - **Objects carry craft**: goods on shelves, doors, windows and sills, wheels, lights, seams,
   vents. Every face that can be turned into view gets 2 to 4 marks. A bare box is unfinished.
-- **Characters** are adults about 3.5 heads tall with rounded, tapered limbs, a faceted head
+- **Characters** are adults about 3.5 heads tall with rounded, tapered limbs, a smooth head
   with a painted face (eye whites, irises, lids, brows, a modelled nose, lips, ears), hair
   with volume, and clothes that sit on the body (sleeves with hems, a shirt over or tucked into
   the trousers, a hijab draped over the shoulders). Joints bend, so people can walk, run,
   jump, squat, kneel, sit on a seat or the floor, and lie down (`references/characters.md`).
   Vary skin, hair and outfit; use local dress where it fits (batik, hijab).
-- **Sketch finish:** an ink outline with a slight fixed wobble, three-tone shading (top
-  lightest, right darkest), no gradients, glows or textures.
+- **Smooth finish:** a clean ink outline (no wobble), curves that are real curves, and light
+  from the upper left. Flat faces take one of three tones (top lightest, right darkest); a
+  curved body (a head, a shirt, a car, a pot, a crown of leaves) takes one soft gradient that
+  follows its form, never visible facets. No glows, textures or gradients on flat faces.
 - **Borders follow the form, not the construction.** A thing modelled from several boxes but
   meant as one piece (a hijab, a head of hair, an arm, a tree's crown, a cushion) goes inside
   `with s.outline():` (`m.outline()` in an object): the ink runs only round its outer
@@ -55,7 +58,8 @@ brief -> the objects (library, or new ones checked on sheet.py) -> arrange on th
   shading. Hard, separate parts (bench slats, a car's cabin, shoes) keep their own borders.
   A person is one soft outline group (`outline(key, soft=True)`): ink on the outer
   silhouette only, a thin line in a darker shade of its own colour where one part passes in
-  front of another, and no line where hair, garments and skin meet.
+  front of another (it fades in with the distance between the two), and no line where hair,
+  garments and skin meet.
 - **Palette** = the blog's design tokens, by role name (`references/palette.md`).
 - **No text in the art.** Signs use bars and dots. One pair serves both languages.
 
@@ -104,7 +108,10 @@ matches (`references/blog-embed.md`).
    - `food_stall.py`: a small scene; a mirrored, turned cart; a seat turned to face it
    - `power_grid.py`: an object made in the scene file (`plant_building`), library power
      objects, wires from anchor to anchor
-   - `train_station.py`: an animated loop; scene-made train and canopy, library benches
+   - `rainy_stall.py`: an animated scene that stays in place: rain, steam, a waving child,
+     people who breathe and blink
+   - `train_station.py`: an animated loop with things that travel: a train out of a tunnel,
+     walkers whose feet stay put, scene-made canopy and panels, library benches
    - `characters.py`: every hair style, outfit, facing, arm pose, whole-body pose (run, jump,
      squat, kneel, floor, lie, sleep) and held thing
 4. **Render to the scratchpad:**
@@ -151,6 +158,8 @@ The author's part:
 1. **Nothing passes through anything**, inside an object or between objects. `render.py` and
    `sheet.py` list every pair of boxes that pass through each other, and `--publish` refuses
    while any remain. Touching is fine: a thing resting on another starts exactly at its top.
+   A thin shell round something (a glove on a hand, a cloth over a table) is settled with
+   `s.layer(shell, over=[body])`.
 2. **People keep clear**: about 0.05 from furniture, about 1 unit between people side by
    side; anchors already leave the right room. Walkers in an animation keep their own lane.
 3. **Cables use `s.wire(a, b, sag)`**, split into short pieces; lattice members may be single
@@ -158,8 +167,9 @@ The author's part:
 4. **`group()` only for contents inside something see-through** (goods behind glass, in a
    wire basket): a group sorts as one unit, so it stays small.
 5. **Cycles.** The report says how many cyclic overlaps were broken. 0 is normal; 1 to 3 where
-   a cable crosses a lattice member or a wheel meets a fender are harmless; more means parts
-   pass through each other somewhere (the report names them).
+   a cable crosses a lattice member, a wheel meets a fender or a sitting person's shirt meets
+   their thighs are harmless; many at once means parts pass through each other somewhere (the
+   report names them). In an animation they also flicker, so there they matter more.
 
 ## Composition: what reads
 
@@ -181,20 +191,55 @@ The author's part:
 
 ## Animation
 
-- Every motion is periodic in `t`: `x = a + ((t + phase) % 1) * span` and
-  `walk = sin(2 * pi * (n * t + phase))` with n a whole number.
-- Clip moving objects to a window and hide the ends in portals or buildings (`train()` in the
-  station example).
-- 24 to 36 frames at 12 fps; keep each GIF under about 1.5 MB. GIFs are flattened on the exact
-  `--bg`, so place them only on the page ground. Pair every GIF with the still SVG for readers
-  who prefer reduced motion (`references/blog-embed.md`).
+`build(s, t)` draws the scene at the moment `t` in [0, 1); `render.py --gif` turns it into one
+looping GIF per theme. `scripts/motion.py` has the movements, `scripts/gif.py` writes the file.
+
+- **Everything is a phase.** A phase is a number whose whole part does not matter, so the loop
+  closes when each phase rises by a whole number: `idle=t + 0.4`, `beat=4 * t`, `rain(s, area, t)`.
+  Give people different offsets, or they breathe in step.
+- **50 frames a second, 150 to 200 frames** (`FPS = 50`, `FRAMES = 150`: 3 seconds). A GIF
+  counts time in hundredths, so 20, 25 and 50 play evenly and 12, 24, 30 or 60 do not. At 25
+  whatever travels goes in visible steps.
+- **Small steps.** What has sharp or fine detail (a train's doors and windows) moves at most
+  about 5 pixels a frame, or it seems to glitter: give it more time or less way to go. Small
+  quick things need soft ends and a length of several steps, as the drops of `motion.rain` have
+  (`line(..., opacity=[(o, share), ...])` draws such a fading streak).
+- **A walker's feet stay on the floor** only if the gait follows the distance:
+  `d = 1.4 * seconds * t` and `s.person_center(x0 + d, y, z, facing="r", gait=d / stride())`
+  (`stride(h)` for another height). About 1.3 to 1.5 units a second is a calm walk. Never
+  animate `walk=` with a sine: that foot slides.
+- **Nobody appears or vanishes in view.** What travels starts and ends hidden: a train in a
+  tunnel, a walker behind a panel, a tree or a wall (the distance may then be any number of
+  strides). Two walkers never share a lane at the same moment.
+- **Everyone alive moves a little:** `idle=` for breathing, a shift of weight and a blink every
+  loop; `beat=` for the arms of `wave`, `cheer`, `type`, `hold`, `phone` and `point` (a wave is
+  about 0.75 s a swing). One or two people act, the rest only idle.
+- **Props and weather:** `food_cart(steam=t)`, `motion.steam`, `motion.rain` (drops are lines in
+  the scene, so they fall behind and in front of things; `floor=` gives a roof's height), and
+  `motion.ease` and `motion.pulse` for doors, lights and lids.
+- **Read the smoothness report**, of both themes. After writing, the frames are compared and every
+  sudden change is listed with its frame and pixel. `glitter` is the share of all change that
+  is undone one frame later: under 5% where people stand and rain falls, 20 to 25% while a train
+  full of windows passes. More than that in a calm scene means something flickers. A `jump` or a `flash` is almost always a paint order that
+  flips (two things too close, a cycle) or something that appears: crop those frames, fix the
+  scene, write again. The only ones that may stay are real, such as the gap between two train
+  cars passing a dark tunnel. Then watch 8 to 12 consecutive frames zoomed in on each person.
+- **Light:** a GIF stores only the pixels that change, so a still camera and a still background
+  keep 150 to 200 frames at 900 to 1000 pixels near 2 MB; do not go much over. GIFs are flattened on
+  the exact `--bg`, so place them only on the page ground. Pair every GIF with the still SVG for
+  readers who prefer reduced motion (`references/blog-embed.md`). Writing both themes takes
+  about a minute and a half; for a quick look call `iso.write_gif` with `frames=30,
+  themes=("dark",), width=400`.
 
 ## API (`scripts/iso.py`)
 
 Scene and objects draw with the same calls: `box` (returns a handle), `tile`, `shadow`,
 `shadow_poly`, `poly` (with `inside=` to draw only while facing the viewer), `line`, `wire`,
-`tube` (rounded, tapered segments: limbs, pipes, hoses, a ball), `cylinder` (with `bands`),
-`tower`, `cloud`, `mark(handle, face, shapes)` (`face_mark` is the older form by world
+`tube` (rounded, tapered segments: limbs, pipes, hoses, a ball; several balls in one call make
+one soft crown or bush), `cylinder` (with `bands`), `drum` (a round body on any axis with a
+profile: a wheel, a pot, a tank), `tower`, `solid` (a smooth body lofted through rings: a car,
+a cushion, a piggy bank), `paint(solid, face, shapes)` for details on a solid, `layer`,
+`cloud`, `mark(handle, face, shapes)` (`face_mark` is the older form by world
 coordinates), `outline` (one border round several parts; `new_outline()` gives a key to join
 parts made in different places; `soft=True` for the three line weights a person uses),
 `group`, `tag`. Scenes add `place`, `person`, `person_at`,
@@ -204,8 +249,8 @@ parts made in different places; `soft=True` for the three line weights a person 
 
 ## Requirements
 
-Python 3 with `cairosvg` and `Pillow` (`pip install cairosvg pillow` if missing). Nothing
-else: no network, no key.
+Python 3 with `cairosvg` and `Pillow`, and `numpy` for GIFs (`pip install cairosvg pillow numpy`
+if missing). Nothing else: no network, no key.
 
 `references/related-work.md` notes what other isometric skills and engines exist and why
 this one draws in code.

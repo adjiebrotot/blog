@@ -12,7 +12,7 @@ function.
 | measures | `CF, CS` (body centre line), hip, knee, shoulder, head heights, `HEAD` (the head's rings), outfit groups (`SHORT_SLEEVES`, `TUCKED`, `OPEN_FRONT`, `LONG_HEM`) | an outfit that is tucked, short-sleeved or long-hemmed |
 | helpers | vectors, `Xf` (affine maps: `move`, `pitch`, `scale`), `ik`, `rring`/`hring` (rounded rings), `head_dims`, `keys` | rarely |
 | `Rig` | `tube`, `chain`, `ball`, `solid`, `box`, `paint`, `cover` | rarely |
-| poses | `WHOLE` + `_pose()` (whole-body poses), `ARM_POSES` (arm poses, a table) | a pose |
+| poses | `WHOLE` + `_pose()` (whole-body poses, `gait`, `idle`), `ARM_POSES` (arm poses, a table), `BEATS` (how an arm pose moves) | a pose, a movement |
 | the person | `draw()`: builds the parts in order, pushes the pose frames | a new body part |
 | legs, shoes | `_leg`, `_shoe` | trousers, shoe shapes |
 | torso, garments | `_torso` (the trousers' seat, the top's shell, the skirt), `_outfit` (painted details), `_apron`, `_hood`, `_drape` | an outfit, a garment |
@@ -47,19 +47,19 @@ A new option for `Scene.person()` also goes in its signature and the dict it pas
 
 | call | draws | notes |
 |---|---|---|
-| `tube(segs)` | segments `(A, rA, B, rB, mat, endA, endB)` | rounded, tapered, three-tone; one sortable unit. Ends: `r` round, `f` flat seam (no line), `h` flat with a hem line, `o` an opening (hem line, dark inside when it faces the viewer) |
+| `tube(segs)` | segments `(A, rA, B, rB, mat, endA, endB)` | rounded, tapered, softly shaded; one sortable unit. Ends: `r` round, `f` flat seam (no line), `h` flat with a hem line, `o` an opening (hem line, dark inside when it faces the viewer) |
 | `chain([(p, r), ...], mat)` | a one-colour tube through points | hair locks, ponytails, a hood, the neck |
 | `ball(p, r, mat)` | a sphere | a bun, a curl, a hair tie, a wheel |
-| `solid(rings, mat, top=, bottom=)` | a loft through rings of points | faceted, shaded by normal. `mat` may be a list, one per band. Returns the faces, for `paint` and `cover` |
-| `hring(cf, cs, z, front, back, hw, rf, rb, m)` | a horizontal rounded ring | `m` 1 = chamfered (8 sides), 2 = rounder (12). `rring` is the same in any plane |
+| `solid(rings, mat, top=, bottom=)` | a smooth loft through rings of points | one shape, one gradient; the profile between rings is a spline. `mat` may be a list, one per band. `soft=False` keeps flat faces (a box, a strap), `small=True` sorts it as one unit (a shoe, an ear). `over=`, `under=`, `front_under=` name the solids it is wrapped round, where a thin shell is too close for the depth test. Returns the solid, for `paint` and `cover` |
+| `hring(cf, cs, z, front, back, hw, rf, rb, m)` | a horizontal rounded ring | corners are true arcs; `m` 2 sorts in finer patches than 1. `rring` is the same in any plane |
 | `head_dims(z)` | the head's ring at height z | build hair, hats and scarves from it plus a thickness, so they hug the head |
 | `box(c, ea, eb, ec, ha, hb, hc, mat)` | a cuboid on any axes | held things |
-| `paint(faces, chart, shapes)` | 2D shapes projected onto every facet that looks that way | charts: `front` (s, z), `back` (s, z), `side` (f, z), `top` (f, s), in the current frame's coordinates. Shapes as `Scene.face_mark` (`rect`, `poly`, `line`, `ell`, `ring`, `arc`). Clipped to each facet, so a pattern runs on round a curved surface; shapes off a facet are dropped |
-| `cover(faces, zlo, zhi, mat)` | the band `zlo(angle) < z < zhi(angle)` round a solid | hairlines, beards, a scarf's edge. `zlo`/`zhi` are functions of the angle round the vertical axis (0 = `+f`); build them with `keys((angle, z), ...)` |
+| `paint(solid, chart, shapes)` | 2D shapes projected onto the part of a solid that looks that way | charts: `front` (s, z), `back` (s, z), `side` (f, z), `top` (f, s), in the current frame's coordinates. Shapes as `Scene.face_mark` (`rect`, `poly`, `line`, `ell`, `ring`, `arc`). They follow the curve and stop where it turns away |
+| `cover(solid, zlo, zhi, mat)` | the band `zlo(angle) < z < zhi(angle)` round a solid | hairlines, beards, a scarf's edge. `zlo`/`zhi` are functions of the angle round the vertical axis (0 = `+f`); build them with `keys((angle, z), ...)` |
 | `ik(S, T, a, b, pole)` | the middle joint of a two-bone limb | the joint bends towards `pole` |
 
 Colours are palette names, tones `("~", name, k)` (k < 1 darker, > 1 lighter), or `"!name"`
-for paint that is not shaded by its facet (eye whites, hi-vis bands, a screen). Draw lips,
+for paint that is not shaded by its surface (eye whites, hi-vis bands, a screen). Draw lips,
 lids, creases in tones of the skin, not in new colours. Line widths in shapes are pixels at
 unit 34 and scale with the drawn size.
 
@@ -75,7 +75,8 @@ Body-space `z` starts at the person's `z`, which is the **seat top** when they s
 on a table is not at the table's height in `"b"`: put it in `"u"` at the height it has for a
 standing person (the hips drop 0.84 when sitting, so `"u"` z 1.37 lands on a 1.1 desk from a
 0.6 seat; `type` does this). `swing` moves the wrist along `f` with `walk`. Give the arms different jobs with
-`{"near": entry, "far": entry or "down"}`. Then add it to `pose` in `characters.md` and a
+`{"near": entry, "far": entry or "down"}`. If the pose can move, give it a row in `BEATS`: how far
+the wrist travels, how the hand turns with it, and how much later the far arm follows. Then add it to `pose` in `characters.md` and a
 person in `characters.py`, and check it (below).
 
 ### A whole-body pose
@@ -128,14 +129,23 @@ thing with `rig.box`, `rig.tube` or `rig.solid` between or below them.
   shoulder, the neck in the head). A shell may contain what it covers (the hair cap over the
   crown, the shirt over the trousers' waistband). Two solids that cross without one
   containing the other will sort wrongly: move one.
-- **A step of more than about 0.03 between two surfaces makes a line**; less reads as one
-  piece. Use that on purpose: the fringe overhangs to show its edge, the hijab's shell sits
+- **A step of more than about 0.05 between two surfaces makes a line**, in full strength from
+  0.2; less reads as one piece. Use that on purpose: the fringe overhangs to show its edge, the hijab's shell sits
   just behind the face.
-- **Facets cost file size.** Use `m=1` rings unless the part is the focus (heads use `m=2`
-  from the middle detail level), skip parts that are always hidden, and prefer `paint` to new
-  geometry for small things. A person is about 60 to 150 drawn parts.
-- **Paint goes under the contour lines.** The renderer draws a facet's fill, then its paint,
-  then its lines; do not work around that by drawing outlines as paint.
+- **Rings are cheap, parts are not.** A solid is one path however round it is, so shape it with
+  a few well placed rings (4 to 7) rather than with more solids. Skip parts that are always
+  hidden, and prefer `paint` to new geometry for small things. A person is about 60 to 150
+  sortable parts and 18 to 31 KB of SVG.
+- **Wrapped things say so.** A garment, a cap or a scarf round another solid passes `over=[...]`
+  (`Scene.layer`); without it the depth test decides patch by patch, and in an animation the
+  answer can flip.
+- **Paint goes under the contour lines.** The renderer draws the ink of the whole figure first,
+  as one wide stroke behind it, then each solid's fill, its paint and its thin lines on top; do
+  not work around that by drawing outlines as paint.
+- **A figure is painted in one go.** The sorter keeps a person's parts together and lets
+  something in between only where it really passes between them (a table edge, an armrest).
+  Things a person holds belong to the figure: draw them, handles and straps included, inside
+  `rig.sc.outline(rig.ol, soft=True)`, or they cut it in two.
 
 ## Checking a change
 
@@ -148,5 +158,8 @@ thing with `rig.box`, `rig.tube` or `rig.solid` between or below them.
    row and its neighbours, in both themes.
 3. **A scene at its real size** (`render.py scripts/examples/street_corner.py`, unit 20 to 26):
    small people should stay clean, not fuzzy.
-4. **When you only reorganise code**, render the character sheet before and after and
+4. **In motion**, if you touched a pose, the legs, the arms or the hair: write the GIF of
+   `scripts/examples/train_station.py` and `rainy_stall.py` (`render.py ... --gif`) and read the
+   smoothness report.
+5. **When you only reorganise code**, render the character sheet before and after and
    compare the SVGs: they should be byte-identical.
