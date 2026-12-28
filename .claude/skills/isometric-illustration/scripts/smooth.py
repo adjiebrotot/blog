@@ -43,9 +43,12 @@ def mixw(a, b, t):
 
 
 # ── curves ───────────────────────────────────────────────────────────────
+PLACES = 1               # decimals of a coordinate: 0.05 px off at most, and a third less to download than with 2
+
+
 def _n(v):
-    """A coordinate at 1/100 px, as short as SVG allows."""
-    s = "%.2f" % v
+    """A coordinate as short as SVG allows."""
+    s = "%.*f" % (PLACES, v)
     s = s.rstrip("0").rstrip(".")
     if s in ("-0", ""):
         return "0"
@@ -96,6 +99,13 @@ def _fit(q, i, j, ta, tb, tol):
         ex = b0 * ax + b1 * p1[0] + b2 * p2[0] + b3 * bx - q[k][0]; ey = b0 * ay + b1 * p1[1] + b2 * p2[1] + b3 * by - q[k][1]
         if ex * ex + ey * ey > t2:
             return None
+    for k in range(i, j):                               # and between the points, where a long edge must stay straight
+        t = (u[k - i] + u[k + 1 - i]) / (2 * L)
+        b0 = (1 - t) ** 3; b1 = 3 * t * (1 - t) ** 2; b2 = 3 * t * t * (1 - t); b3 = t ** 3
+        ex = b0 * ax + b1 * p1[0] + b2 * p2[0] + b3 * bx - q[k][0]; ey = b0 * ay + b1 * p1[1] + b2 * p2[1] + b3 * by - q[k][1]
+        dx = q[k + 1][0] - q[k][0]; dy = q[k + 1][1] - q[k][1]
+        if (ex * dy - ey * dx) ** 2 > 3 * t2 * (dx * dx + dy * dy):
+            return None
     return p1, p2
 
 
@@ -128,7 +138,7 @@ def _rdp(pts, tol):
 
 def curve(pts, closed=False, tol=0.09, corner=48.0):
     """An SVG path through pts (pixels): straight edges and real corners stay,
-    the rest becomes cubic Beziers. Relative commands, 1/100 px."""
+    the rest becomes cubic Beziers. Relative commands."""
     q = [pts[0]]
     for p in pts[1:]:
         if abs(p[0] - q[-1][0]) + abs(p[1] - q[-1][1]) > 0.02:
@@ -149,7 +159,7 @@ def curve(pts, closed=False, tol=0.09, corner=48.0):
         xs = [p[0] for p in q]; ys = [p[1] for p in q]
         tol = min(tol, 0.03 * (max(xs) - min(xs) + max(ys) - min(ys)) + 0.01)
         q = _rdp(q, tol * 0.6)
-    n = len(q)
+    n, sag = len(q), tol * 0.6                      # sag: how far the points can lie off an edge
     cc = math.cos(math.radians(corner))
     seg = n if closed else n - 1
     D, L = [], []
@@ -166,14 +176,19 @@ def curve(pts, closed=False, tol=0.09, corner=48.0):
         if u[0] * v[0] + u[1] * v[1] < cc:
             continue
         lu, lv = L[i - 1], L[i % seg]
-        if lu > 3 * lv or lv > 3 * lu:              # a straight run meets an arc: the arc leaves along it
-            T[i] = u if lu > lv else v
-            continue
-        # the circle through the three points: the nearer neighbour counts more
-        tx, ty = u[0] * lv + v[0] * lu, u[1] * lv + v[1] * lu
-        l = math.hypot(tx, ty) or 1e-9
-        T[i] = (tx / l, ty / l)
-    x, y = round(q[0][0], 2), round(q[0][1], 2)
+        # the turn is shared as on the circle through the three points, but no edge may bulge more
+        # than the points allow: a long one is straight, so the short one next to it takes the turn.
+        # (no thresholds here: in an animation a rule that flips would make the line twitch)
+        turn = math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1])
+        size, su = abs(turn), lu / (lu + lv)
+        if lu > lv:
+            a = min(size * su, max(4 * sag / lu, size * (1 - su)))
+        else:
+            a = size - min(size * (1 - su), max(4 * sag / lv, size * su))
+        a = math.copysign(a, turn)
+        c, s = math.cos(a), math.sin(a)
+        T[i] = (u[0] * c - u[1] * s, u[0] * s + u[1] * c)
+    x, y = q[0][:2]      # the exact start, not the printed one: a shape repeated elsewhere then prints the same steps and compresses away
     out = ["M" + _join([_n(x), _n(y)])]
     last = ""
     if closed:
@@ -225,7 +240,7 @@ def curve(pts, closed=False, tol=0.09, corner=48.0):
 
 def straight(pts, closed=True):
     """A path of straight edges (box faces, tiles, lines)."""
-    x, y = round(pts[0][0], 2), round(pts[0][1], 2)
+    x, y = pts[0][:2]                                   # see curve
     out = ["M" + _join([_n(x), _n(y)])]
     first = True
     for p in pts[1:]:
@@ -402,6 +417,24 @@ def dense(pts, step, closed):
     return out
 
 
+class Shape:
+    """Closed outlines that together bound a region (it may overlap itself)."""
+
+    def __init__(self, loops):
+        self.edges = [(a, b) for lp in loops for a, b in zip(lp, lp[1:] + lp[:1]) if a[1] != b[1]]
+
+    def covers(self, x, y):
+        w = 0
+        for (ax, ay), (bx, by) in self.edges:
+            if ay <= y < by:
+                if (bx - ax) * (y - ay) > (x - ax) * (by - ay):
+                    w += 1
+            elif by <= y < ay:
+                if (bx - ax) * (y - ay) < (x - ax) * (by - ay):
+                    w -= 1
+        return w != 0
+
+
 # ── lofts ────────────────────────────────────────────────────────────────
 def refine(rings, sub):
     """Spline the profile: sub fine rings per interval, through every ring."""
@@ -438,13 +471,14 @@ def refine(rings, sub):
 
 
 def widen(pts, e):
-    """A closed outline (counter-clockwise; holes clockwise) moved out by e."""
+    """A closed outline (counter-clockwise; holes clockwise) moved out, each
+    point by its own distance in e."""
     n, out = len(pts), []
     for i in range(n):
         (ax, ay), (x, y), (bx, by) = pts[i - 1], pts[i], pts[(i + 1) % n]
         dx, dy = bx - ax, by - ay
         l = math.hypot(dx, dy) or 1.0
-        out.append((x + dy / l * e, y - dx / l * e))
+        out.append((x + dy / l * e[i], y - dx / l * e[i]))
     return out
 
 

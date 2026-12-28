@@ -23,15 +23,15 @@ sides: `sheet.py person --kw pose="'squat'" --unit 80 --out <dir>`.
   side, z up) and solved with two-bone IK, so an arm or a leg can point anywhere: a stride, a
   knee raised to run, a forearm on a knee. The pelvis can drop and the upper body can lean;
   lying poses turn the whole body onto its back or side.
-- **Limbs are tubes** (`Scene.tube`): rounded, tapered segments with three-tone shading.
+- **Limbs are tubes** (`Scene.tube`): rounded, tapered segments with soft shading.
   Garments are segments of the same tube: a sleeve is wider than the arm and ends in a hem
   (with the dark inside showing when the opening faces the viewer), trousers break over the
   shoe, stripes run round the sleeve.
-- **Torso, head, hair, shoes and held things are faceted solids** (lofts of rounded rings),
-  so the shading reads as a curved surface. The shirt is its own shell over the trousers: an
+- **Torso, head, hair, shoes and held things are smooth solids** (lofts through a few rounded
+  rings), each drawn as one shape with one gradient that follows its form. The shirt is its own shell over the trousers: an
   untucked hem overhangs them and casts a shadow, a tucked shirt goes under a belt, a jacket
   hangs lower and wider.
-- **Details are painted on the facets** and clipped to each one, so a pattern runs on round a
+- **Details are painted on the solids** and follow the curve, so a pattern runs on round a
   curved torso and a hairline round a curved head: the face, the hairline and its shadow on
   the forehead, collars, buttons, pockets, batik, stripes, hi-vis bands.
 - **One body, one outline.** The whole person is one soft outline group: ink only on the
@@ -85,7 +85,10 @@ of `h`).
 | `air` | units | height of a `jump` (0.6) or a `run` (0.1) above the floor; the shadow stays on the floor |
 | `holding` | `box`, `tablet`, `laptop`, `book`, `clipboard`, `plate`, `cup` | with `pose="hold"`, on the lap when sitting, or with `arms="hold"`/`"knees"`. `hold_color` overrides the colour |
 | `carry` | `bag`, `basket`, `briefcase`, `suitcase` (rolled behind) | in the near hand while standing. `carry_color` sets the colour |
-| `walk` | -1 to 1 | stride phase (and the phase of `run`). Animate with `sin(2*pi*(n*t + phase))`, n a whole number |
+| `walk` | -1 to 1 | a still picture of a stride (and the phase of `run`). For an animation use `gait` |
+| `gait` | walk cycles so far | a walk whose planted foot stays put: heel, flat, roll off, with the hips and arms following. One cycle is `motion.stride(h)` = 1.3 x `h` units, so pass `distance / stride(h)`. In a still, 0 to 1 picks a moment of the step (0.05 and 0.55 are the widest) |
+| `idle` | a phase | standing or sitting: breath, a slow shift of weight, one blink per cycle (3 to 5 seconds) |
+| `beat` | a phase | the arms at work: `wave`, `cheer`, `type`, `hold`, `phone`, `point`. Any whole number of beats per loop |
 | `sit` | seat height (0.6 for an adult seat) | then `z` is the seat top. The thighs rest on the seat, the shins come down to the floor in front of it |
 
 ## Poses and space
@@ -118,7 +121,8 @@ shins.
 
 - Mix skin tones, hair styles and outfits; repeat a combination only on purpose (a uniform).
 - Give each person room: about 1 unit between people standing side by side.
-- In an animation each walker has a lane; walkers heading the other way use `ul` or `ur`.
+- In an animation each walker has a lane; walkers heading the other way use `ul` or `ur`. People
+  who do not walk get `idle=t + <their own offset>`.
 - Turn faces towards the action or the reader. A back view is for someone leaving, queuing,
   or looking at the same thing the reader looks at.
 - A person costs about 60 to 150 drawn parts (more at portrait size), so a scene of 10 to 15

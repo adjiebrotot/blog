@@ -293,8 +293,10 @@ def trolley(m, items=("coral", "gold", "teal")):
     for wx, wy in ((0.05, 0.04), (1.1, 0.04), (0.05, 0.66), (1.1, 0.66)):
         m.box(wx, wy, 0, 0.12, 0.12, 0.14, "navy")
     m.box(0, 0, 0.14, 1.25, 0.82, 0.06, "steel")
-    m.line([(0.1, 0.06, 0.2), (0.1, 0.06, 0.55)], "steel", 1.6)
-    m.line([(0.1, 0.76, 0.2), (0.1, 0.76, 0.55)], "steel", 1.6)
+    corners = [(0, 0), (1.25, 0), (1.25, 0.82), (0, 0.82)]
+    for (x0, y0), (x1, y1) in zip(corners, corners[1:] + corners[:1]):   # posts and rim: the basket is wire, so its far side shows too
+        m.line([(x0, y0, 0.2), (x0, y0, 1.17)], "steel", 1.6)
+        m.line([(x0, y0, 1.17), (x1, y1, 1.17)], "steel", 1.6)
     with m.group():                                                # goods inside a see-through basket
         for k, c in enumerate(items):
             m.box(0.15 + k * 0.33, 0.15 + (k % 2) * 0.2, 0.61, 0.3, 0.36, 0.3 + (k % 2) * 0.12, c)

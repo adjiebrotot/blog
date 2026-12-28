@@ -18,7 +18,7 @@ Footprint is x by y by height at rot=0 with default options; the front faces +x.
 |---|---|---|---|---|
 | `bench` | Slatted park bench | 0.6 x 1.8 x 1.2 | length=1.8, seat=0.6, mat='wood', leg='steel' | seat x2 |
 | `chair` | Chair | 0.6 x 0.6 x 1.2 | seat=0.6, mat='wood', cushion=None | seat |
-| `stool` | Square stool | 0.5 x 0.5 x 0.6 | seat=0.55, mat='wood' | seat |
+| `stool` | Stool with a round seat | 0.5 x 0.5 x 0.6 | seat=0.55, mat='wood' | seat |
 | `table` | Table | 0.9 x 1.4 x 1.1 | length=1.4, depth=0.9, height=1.1, mat='wood' | top |
 | `desk_set` | A desk with a chair, an open laptop, a lamp, a mug and papers | 1.5 x 1.6 x 1.7 | length=1.6, mat='wood', chair_mat='navy' | top, knee, seat |
 | `counter` | Shop counter along y | 0.9 x 2.5 x 1.8 | length=2.4, height=1.3, color='blue', top='paper', register=True | staff, customer x2 |
@@ -30,7 +30,7 @@ Footprint is x by y by height at rot=0 with default options; the front faces +x.
 | `atm` | ATM kiosk, screen to the front (+x) | 0.8 x 0.9 x 2.1 | color='brand' | user |
 | `bin` | Litter bin | 0.6 x 0.6 x 0.8 | color='teal' |  |
 | `plant` | Potted plant | 0.6 x 0.6 x 1.3 | size=1.0, pot='amber' |  |
-| `tree` | Voxel tree, trunk at (0.55, 0.55) x size | 1.1 x 1.1 x 2.1 | kind='round', size=1.0, leaf='leaf' |  |
+| `tree` | Tree with a puffy crown, trunk at (0.55, 0.55) x size | 1.1 x 1.1 x 2.1 | kind='round', size=1.0, leaf='leaf' |  |
 | `street_lamp` | Street lamp, the arm reaching +x | 1.0 x 0.3 x 3.6 | height=3.6 |  |
 | `house` | House with a gable roof, the door on the front (+x) | 2.4 x 2.6 x 2.8 | width=2.4, depth=2.0, height=1.5, roof='coral', wall='white', lit=True | door |
 | `shopfront` | Shop house: a glass shop front with goods and an awning on the front (+x), a sign band (bars, no text), windows and an air conditioner upstairs, a parapet | 3.3 x 3.3 x 6.2 | width=3.0, depth=2.6, floors=2, awning='coral', sign='brand', wall='white' | door, window |
@@ -98,8 +98,10 @@ def kiosk(m, color="brand"):
 4. **Borders follow the form.** Parts that make one soft or continuous thing (a crown of
    leaves, a cushion, a cloth) go inside `with m.outline():`, so the ink runs only round their
    outer silhouette. Separate hard parts keep their own borders.
-5. **Round things.** `m.cylinder` for upright drums, cans, poles; `wheel()` for wheels. A
-   polygon with `inside=<a point inside the solid>` is drawn only while it faces the viewer,
+5. **Round things.** `m.cylinder` for upright drums, cans, poles; `m.drum` for a round body with
+   a profile on any axis (a pot, a tank); `wheel()` for wheels; `puffs()` for leaves; `m.solid`
+   for a smooth body through a few rings (a car, a cushion), with `m.paint` for its details.
+   Never build a curve out of small boxes: it reads as pixels and costs more bytes. A polygon with `inside=<a point inside the solid>` is drawn only while it faces the viewer,
    for other prisms that turn with their object.
 6. **Anchors** for every spot a person or a cable uses: `m.anchor(name, x, y, z, facing,
    seat=<seat height>)`. A seat anchor is the centre of the sitter's torso at seat height;

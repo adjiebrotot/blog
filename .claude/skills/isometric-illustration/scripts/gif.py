@@ -8,16 +8,18 @@ build(s, t) draws the scene at the phase t in [0, 1). What keeps it smooth:
     50 fps play evenly; anything else is moved to the nearest of those.
   * every frame is the same drawing with things moved: no random wobble, and
     positions keep their fractions of a pixel, so slow things glide;
-  * one palette for the whole film, made from all of its frames, and no
-    dithering, so colours never flicker.
+  * one palette for the whole film, fitted to frames from all through it, and
+    no dithering, so colours never flicker.
 What keeps it light: a pixel is stored only when its colour really changes
 (the rest of the frame is transparent and cropped away).
 
 After writing, smoothness() looks at the frames themselves and prints the
-sudden changes: a part that jumps in front of another, a loop that does not
-close. Fix those in the scene; nothing should be listed.
+sudden changes: a part that jumps in front of another, someone who appears out
+of nowhere, a loop that does not close. Look at each one listed (it names the
+frame and the pixel) and fix it in the scene, unless it is something that
+really passes that fast. python3 gif.py <file.gif> prints the report again.
 """
-import io, math, multiprocessing, os, struct
+import io, multiprocessing, os, struct
 
 from PIL import Image, ImageChops, ImageFilter
 
@@ -26,6 +28,8 @@ _JOB = {}               # what the worker processes share
 
 
 def _geometry(i):
+    import smooth
+    smooth.PLACES = 2                                    # slow things must glide, and the size does not matter here
     j = _JOB
     sc = j["Scene"](**j["kw"])
     j["build"](sc, i / j["frames"])
@@ -65,7 +69,7 @@ def read(path):
     return out
 
 
-def write_gif(build_t, name, outdir, frames=100, fps=25, title="", scale=1.25, width=960, colors=255, themes=("dark", "light"),
+def write_gif(build_t, name, outdir, frames=100, fps=25, title="", scale=2.0, width=800, colors=255, themes=("dark", "light"),
               report=True, **scene_kw):
     """Writes <name>-dark.gif and <name>-light.gif on one fixed canvas (big
     enough for every frame), at most `width` pixels wide, on the theme's page
@@ -89,7 +93,7 @@ def write_gif(build_t, name, outdir, frames=100, fps=25, title="", scale=1.25, w
         fp = os.path.join(outdir, "%s-%s.gif" % (name, th))
         size = _encode(ims, fp, delay, colors)
         print("%s: %d x %d, %d frames, %.3g fps, %.1f s, %d KB" % (fp, *ims[0].size, frames, 100 / delay, frames * delay / 100, size // 1024))
-        if report and th == themes[0]:
+        if report:                                       # both themes: a flaw may hide in one of them
             smoothness(ims)
         paths.append(fp)
     _JOB.clear()

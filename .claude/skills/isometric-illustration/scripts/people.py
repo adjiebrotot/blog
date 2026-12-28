@@ -1,5 +1,5 @@
 """
-people.py - the character rig (v4) for iso.py. See ../references/characters.md.
+people.py - the character rig (v5) for iso.py. See ../references/characters.md.
 
 A person is built in BODY space and mapped to the world through a stack of
 transforms, so the same parts serve standing, walking, sitting, squatting,
@@ -14,13 +14,17 @@ kneeling, jumping and lying down:
 
 Parts:
   * limbs, neck, hands and hair locks are TUBES (Scene.tube): rounded, tapered,
-    with three-tone shading; joints are solved with two-bone IK, so a limb can
+    with soft shading; joints are solved with two-bone IK, so a limb can
     point anywhere;
   * torso, garments, head, hair volume, shoes and held things are SOLIDS:
-    lofts of rounded rings, faceted so the shading reads as a curved surface;
+    smooth lofts through a few rounded rings, each drawn as one shape with one
+    gradient;
   * details (face, hairline, collars, buttons, patterns) are PAINTED on the
-    facets from body-space charts and clipped to each facet, so a pattern runs
-    on across a curved torso and a hairline round a curved head.
+    solids from body-space charts and follow the curve, so a pattern runs on
+    across a curved torso and a hairline round a curved head.
+
+Motion is a phase: gait (a walk whose planted foot stays put), idle (breath,
+sway, a blink) and beat (the arms of a pose at work); see motion.py.
 
 The whole person is ONE soft outline group: ink only on the outer silhouette,
 a thin line in a darker shade of a part's own colour where it passes in front
@@ -248,10 +252,12 @@ class Rig:
         return sd
 
     def box(self, c, ea, eb, ec, ha, hb, hc, mat, r=0.015, part="box", top=None):
-        """A cuboid centred on c with half sizes along unit axes ea, eb, ec."""
+        """A cuboid centred on c with half sizes along unit axes ea, eb, ec.
+        A thin one (a plate, a book) sorts as one unit, or its top would be
+        painted over the ink of its own rim."""
         ec = unit(ec)
         rings = [rring(add(c, mul(ec, z)), ea, eb, ha, ha, hb, hb, (r, r, r, r), 1) for z in (-hc, hc)]
-        return self.solid(rings, mat, top=top or mat, bottom=mat, part=part, soft=False)
+        return self.solid(rings, mat, top=top or mat, bottom=mat, part=part, soft=False, small=min(ha, hb, hc) < 0.05)
 
     # painting ─────────────────────────────────────────────────────────────
     def paint(self, body, chart, shapes, lw=1.0):
@@ -962,11 +968,11 @@ def _hair(rig, o, hf):
     hl = ("~", hair, 1.22)
     hd = ("~", hair, 0.8)
     zlo, zhi = _hairline(style)
-    rig.cover(hf, zlo, zhi, hair)
     cp = st.get("cap", {})
     if cp is not None and lod >= 1:
-        # shadow cast by the fringe on the forehead
-        rig.cover(hf, lambda th: zlo(th) - 0.03, zlo, ("~", o["skin"], 0.84))
+        # shadow cast by the fringe on the forehead; it runs on under the hair, so no skin shows between them
+        rig.cover(hf, lambda th: zlo(th) - 0.03, lambda th: zlo(th) + 0.02, ("~", o["skin"], 0.84))
+    rig.cover(hf, zlo, zhi, hair)
     if st.get("own"):
         st["own"](rig, o, hf)                 # hats and scarves replace the hair cap
         return
@@ -1095,10 +1101,10 @@ def _hijab(rig, o, hf):
     rings.append([(p[0] * 0.7, p[1] * 0.7, HEAD_H + t) for p in rings[-1]])
     sf = rig.solid(rings, col, top=col, part="hijab", over=rig.drape, front_under=[hf])
     dk = ("~", col, 0.82)
-    rig.paint(sf, "side", [("line", [(0.12, 0.62), (0.02, 0.10)], dk, 0.8), ("line", [(-0.1, 0.66), (-0.2, 0.14)], dk, 0.8)])
+    rig.paint(sf, "side", [("line", [(-0.1, 0.66), (-0.2, 0.14)], dk, 0.8)])
     # the edge of the scarf framing the face
     zlo, _ = _hairline("hijab")
-    rig.cover(hf, lambda th: zlo(th) - 0.022, zlo, ("~", col, 0.86))
+    rig.cover(hf, lambda th: zlo(th) - 0.022, lambda th: zlo(th) + 0.008, ("~", col, 0.86))
 
 
 def _hat(rig, o):
@@ -1288,7 +1294,7 @@ def _held(rig, o, P, U, hands):
             for wf in (c[0] - 0.14, c[0] + 0.14):
                 rig.ball((wf, c[1], 0.04), 0.04, "navy", part="wheel")
             with rig.sc.tag(rig.tag + " handle"):
-                rig.sc.line([rig.W((c[0] + 0.12, c[1], 0.72)), rig.W(g)], "steel", 2 * rig.wk)
+                rig.sc.line([rig.W((c[0] + 0.12, c[1], 0.72)), rig.W(g)], "metal", 2.4 * rig.wk)
     if not held:
         return
     c = hc or {"box": "wood", "tablet": "navy", "book": "coral", "clipboard": "wood", "cup": "paper",
