@@ -12,7 +12,7 @@ from smooth import clip, disc
 TITLE = "A food stall in the rain"
 DESC = "Isometric food stall on a rainy night: steam rises from the pot, a seller holds a plate, customers wait and a girl waves."
 UNIT = 30
-FRAMES, FPS = 100, 25                    # a 4 second loop
+FRAMES, FPS = 150, 50                    # a 3 second loop
 
 
 def ground(s):
@@ -34,9 +34,9 @@ def build(s, t=0.1):
     s.person(1.9, 2.9, facing="r", hair_style="curly", hair="hair1", top="gold", outfit="hoodie", skin="skin3", idle=t + 0.55)
     s.person(0.6, 2.9, facing="r", hair_style="bob", hair="hair2", top="sky", outfit="tee", skin="skin1", idle=t + 0.8)
     s.person(7.9, 3.3, facing="l", h=0.72, hair_style="bun", hair="hair1", top="coral", outfit="dress", skin="skin2",
-             pose="wave", mouth="grin", blush=True, idle=t + 0.15, beat=6 * t)
+             pose="wave", mouth="grin", blush=True, idle=t + 0.15, beat=4 * t)
     under_roof = lambda x, y: 3.55 if 3.0 < x < 6.0 and 0.98 < y < 2.62 else 0.0
-    rain(s, (0.1, 0.1, 8.9, 5.9), t, drops=54, top=6.2, floor=under_roof)
+    rain(s, (0.1, 0.1, 8.9, 5.9), t, drops=44, top=6.2, falls=2, floor=under_roof)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ when each phase goes up by a whole number over the loop.
   person(idle=c)   standing or sitting: breathing, a slow shift of weight and
                    one blink per cycle (a cycle lasts about 3 to 4 seconds)
   person(beat=c)   the arms of a pose at work: a waving hand (one swing per
-                   cycle, about 0.6 s), a cheer, a nod to the phone
+                   cycle, about 0.75 s), a cheer, a nod to the phone
   ease, pulse, steam, rain   building blocks for props and weather
 """
 import math
@@ -99,26 +99,29 @@ def steam(m, x, y, z, t, r=0.28, rise=0.9, puffs=3, drift=0.12, mat="white", opa
             m.cloud(x + drift * math.sin(TAU * (p * 0.7 + i / puffs)), y, z + rise * p, r * (0.45 + 0.65 * p ** 0.7), mat=mat, opacity=o)
 
 
-def rain(s, area, t, drops=60, top=6.0, falls=4, length=0.5, slant=0.16, floor=None, mat="sky", width=1.3, opacity=0.6, splash=True, seed=5):
+def rain(s, area, t, drops=60, top=6.0, falls=3, length=1.1, slant=0.16, floor=None, mat="sky", width=1.3, opacity=0.6, splash=True, seed=5):
     """Falling rain over area (x0, y0, x1, y1), from height top to floor(x, y)
     (default 0; give the roof's height under a roof). t: the loop's phase, in
     which each drop falls a whole number of times, about `falls`. Every drop is
     a line in the scene, so it passes behind and in front of things; where it
-    lands a small ring opens and fades."""
+    lands a small ring opens and fades.
+    A drop is a long streak with soft ends. It must be several times longer
+    than the way it falls in one frame: short sharp ones look like glitter."""
     x0, y0, x1, y1 = area
     q = lambda i, k: ((i + 1) * k + seed * 0.3819) % 1.0                        # evenly scattered, the same in every frame
+    soft = 1 - (1 - opacity) ** (1 / 4)
     for i in range(drops):
         x, y = x0 + (x1 - x0) * q(i, 0.7548776662), y0 + (y1 - y0) * q(i, 0.5698402910)
         z0 = floor(x, y) if floor else 0.0
         n = falls + (i % 3 == 0) - (i % 5 == 0)
-        run = (top + length + 0.8 - z0)                                         # a little extra: the ring's time
+        run = (top + length + 1.2 - z0)                                         # a little extra: the ring's time
         d = ((t * n + q(i, 0.3247179572)) % 1.0) * run
         hi, lo = top - max(0.0, d - length), max(z0, top - d)
         if hi > z0 + 0.02 and top - lo > 0.02:
             at = lambda z: (x + slant * (z - z0), y - slant * (z - z0), z)      # leaning across the screen
-            s.line([at(hi), at(lo)], mat, width, opacity=opacity)
-        fade = (d - (top - z0)) / 0.8
+            s.line([at(hi), at(lo)], mat, width, opacity=[(soft, k) for k in (1.0, 0.76, 0.52, 0.28)], loose=True)
+        fade = (d - (top - z0)) / 1.2
         if splash and 0 < fade < 1:
-            r = 0.05 + 0.13 * ease(fade)
+            r = 0.04 + 0.15 * (1 - (1 - fade) ** 2)
             s.line([(x + r * math.cos(a), y + r * math.sin(a), z0 + 0.015) for a in (k * TAU / 14 for k in range(15))], mat, width * 0.7,
-                   opacity=opacity * (1 - fade))
+                   opacity=opacity * ease(fade / 0.2) * (1 - fade), loose=True)

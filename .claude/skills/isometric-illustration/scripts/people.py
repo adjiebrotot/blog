@@ -441,8 +441,9 @@ def _pose(o):
         P["lean"] += 0.010 * a
         P["nod"] += 0.022 * b
         P["breath"] = 0.5 - 0.5 * b
-        if 0.46 < idle % 1.0 < 0.50:
-            P["eyes"] = "closed"
+        b = (idle % 1.0 - 0.45) / 0.065
+        if 0 < b < 1:                                                           # a blink: the lids go down and up again
+            P["lids"] = math.sin(math.pi * b) ** 2
     P["arms"] = arms
     P["whole"] = whole
     if o["lean"] is not None:
@@ -535,6 +536,7 @@ def draw(sc, x, y, z, o):
     o["_whole"] = P["whole"]
     if P["eyes"] and o["eyes"] == "dot":
         o = dict(o, eyes=P["eyes"])
+    o["_lids"] = P.get("lids", 0.0)
     top, outfit = o["top"], o["outfit"]
     bottom = o["bottom"]
     skirt = o["skirt"] or (top if outfit == "dress" else None)
@@ -639,7 +641,8 @@ def _shoe(rig, o, P, near, ankle):
     rings = [rring((x, 0.0, 0.0), (0, 1, 0), (0, 0, 1), hw, hw, 0.0, h, (r, r, 0.0, 0.0), 1) for x, hw, h, r in prof]
     with rig.xf(X):
         faces = rig.solid(rings, shoe, top=shoe, bottom=shoe, part="shoe", small=True)
-        rig.cover(faces, lambda th: -9.0, lambda th: 0.034, sole_c)
+        if faces:
+            faces.band(-1.0, 0.034, sole_c)
 
 
 # ── torso, garments, neck ──────────────────────────────────────────────────
@@ -809,7 +812,7 @@ def _apron(rig, o):
     rig.body.append(af)
     rig.paint(af, "front", [("rect", CS - 0.1, 0.80, 0.2, 0.1, ("~", col, 0.86)),
                             ("line", [(CS - 0.1, 0.90), (CS + 0.1, 0.90)], ("~", col, 0.7), 0.8)])
-    with rig.sc.tag(rig.tag + " apron strap"):
+    with rig.sc.tag(rig.tag + " apron strap"), rig.sc.outline(rig.ol, soft=True):
         for sg in (-1, 1):
             rig.sc.line([rig.W((CF + 0.18, CS + sg * 0.15, 1.44)), rig.W((CF + 0.12, CS + sg * 0.12, 1.77))], col, 1.6 * rig.wk)
 
@@ -1200,8 +1203,12 @@ def _face(rig, o, hf):
         F.append(("poly", [(-0.10, 0.165), (-0.04, 0.205), (0.0, 0.195), (0.04, 0.205), (0.10, 0.165), (0.07, 0.165),
                            (0.0, 0.18), (-0.07, 0.165)], bc))
     dim = ("~", skin, 0.8)
+    lids = o["_lids"]
+    shut = 1 - 0.68 * lids
+    low = lambda b: ez - 0.012 + (b - ez + 0.012) * shut         # a height in the eye while the lids move
     for sg in (-1, 1):
         ex = sg * E
+        first = len(F)
         closed = eyes == "closed" or (eyes == "wink" and sg < 0)
         if eyes == "happy":
             F.append(("arc", ex, ez - 0.012, 0.115, -0.026, ink, 1.9 if lod else 1.6))
@@ -1218,6 +1225,10 @@ def _face(rig, o, hf):
             lid = [(ex - sg * 0.062, ez + 0.012), (ex - sg * 0.035, ez + 0.050), (ex + sg * 0.012, ez + 0.062),
                    (ex + sg * 0.055, ez + 0.036), (ex + sg * 0.074, ez + 0.022)]
             F.append(("line", lid, ink, 1.7))
+        if lids > 0 and not closed and eyes != "happy":          # flatter and wider, the glint going out, to a dark line
+            F[first:] = [("line", [(a, low(b)) for a, b in s[1]], *s[2:]) if s[0] == "line"
+                         else ("ell", s[1], low(s[2]), s[3] * (1 + 0.2 * lids), s[4] * shut, s[5]) if s[5] == ink
+                         else ("ell", s[1], low(s[2]), s[3] * (1.001 - lids), s[4] * shut * (1.001 - lids), s[5]) for s in F[first:]]
         if o["brows"]:
             up = 0.022 if mouth in ("o", "open", "grin") else 0.0
             bz = 0.462 if lod < 2 else 0.470
@@ -1279,7 +1290,7 @@ def _held(rig, o, P, U, hands):
             c = (g[0], g[1] + dep / 2 - 0.02, g[2] - 0.08 - hgt / 2)
             bf = rig.box(c, (1, 0, 0), (0, 1, 0), (0, 0, 1), w / 2, dep / 2, hgt / 2, col, r=0.03, part=carry)
             hcol = ("~", col, 0.65)
-            with rig.sc.tag(rig.tag + " handle"):
+            with rig.sc.tag(rig.tag + " handle"), rig.sc.outline(rig.ol, soft=True):
                 rig.sc.line([rig.W((c[0] - w / 2 + 0.07, c[1], c[2] + hgt / 2)), rig.W(add(g, (0, 0.0, 0.02))),
                              rig.W((c[0] + w / 2 - 0.07, c[1], c[2] + hgt / 2))], hcol, 1.6 * rig.wk)
             if carry == "briefcase":
@@ -1293,7 +1304,7 @@ def _held(rig, o, P, U, hands):
                                    ("line", [(c[0] + 0.09, 0.12), (c[0] + 0.09, 0.66)], ("~", col, 0.75), 1.0)])
             for wf in (c[0] - 0.14, c[0] + 0.14):
                 rig.ball((wf, c[1], 0.04), 0.04, "navy", part="wheel")
-            with rig.sc.tag(rig.tag + " handle"):
+            with rig.sc.tag(rig.tag + " handle"), rig.sc.outline(rig.ol, soft=True):
                 rig.sc.line([rig.W((c[0] + 0.12, c[1], 0.72)), rig.W(g)], "metal", 2.4 * rig.wk)
     if not held:
         return

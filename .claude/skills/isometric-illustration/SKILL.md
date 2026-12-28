@@ -1,6 +1,6 @@
 ---
 name: isometric-illustration
-description: Draw an isometric illustration for a post on this blog in code, not with an image model. People (with detailed faces, clothes that sit on the body, and poses from walking to jumping, squatting, sitting and lying down) and the places and machines around them (a market, a station, an office, a food stall, a street, a power plant, a substation, a house, a city block) on a 30-degree grid, with smooth curved shapes, soft shading and ink outlines in the blog's palette and exact 3D layering, built object first (each object crafted on all sides from a library, then placed and turned in the scene) and published as a matched pair of SVGs for the dark and light themes (plus an optional smooth looping GIF, 25 frames a second, and a WebP card). Use when Adjie asks for an isometric picture, scene, diagram or animation, or when a post needs a picture of a place or a system with several people or objects, exact counts or layout, or a version for each theme. For one person doing one action, an editorial picture or drawn people on a photo, use editorial-illustration.
+description: Draw an isometric illustration for a post on this blog in code, not with an image model. People (with detailed faces, clothes that sit on the body, and poses from walking to jumping, squatting, sitting and lying down) and the places and machines around them (a market, a station, an office, a food stall, a street, a power plant, a substation, a house, a city block) on a 30-degree grid, with smooth curved shapes, soft shading and ink outlines in the blog's palette and exact 3D layering, built object first (each object crafted on all sides from a library, then placed and turned in the scene) and published as a matched pair of SVGs for the dark and light themes (plus an optional smooth looping GIF, 50 frames a second, and a WebP card). Use when Adjie asks for an isometric picture, scene, diagram or animation, or when a post needs a picture of a place or a system with several people or objects, exact counts or layout, or a version for each theme. For one person doing one action, an editorial picture or drawn people on a photo, use editorial-illustration.
 ---
 
 # Isometric illustration
@@ -58,7 +58,8 @@ brief -> the objects (library, or new ones checked on sheet.py) -> arrange on th
   shading. Hard, separate parts (bench slats, a car's cabin, shoes) keep their own borders.
   A person is one soft outline group (`outline(key, soft=True)`): ink on the outer
   silhouette only, a thin line in a darker shade of its own colour where one part passes in
-  front of another, and no line where hair, garments and skin meet.
+  front of another (it fades in with the distance between the two), and no line where hair,
+  garments and skin meet.
 - **Palette** = the blog's design tokens, by role name (`references/palette.md`).
 - **No text in the art.** Signs use bars and dots. One pair serves both languages.
 
@@ -194,10 +195,15 @@ The author's part:
 looping GIF per theme. `scripts/motion.py` has the movements, `scripts/gif.py` writes the file.
 
 - **Everything is a phase.** A phase is a number whose whole part does not matter, so the loop
-  closes when each phase rises by a whole number: `idle=t + 0.4`, `beat=6 * t`, `rain(s, area, t)`.
+  closes when each phase rises by a whole number: `idle=t + 0.4`, `beat=4 * t`, `rain(s, area, t)`.
   Give people different offsets, or they breathe in step.
-- **25 frames a second, 100 to 125 frames** (`FPS = 25`, `FRAMES = 100`: 4 seconds). A GIF
-  counts time in hundredths, so 20, 25 and 50 play evenly and 12, 24 or 30 do not.
+- **50 frames a second, 150 to 200 frames** (`FPS = 50`, `FRAMES = 150`: 3 seconds). A GIF
+  counts time in hundredths, so 20, 25 and 50 play evenly and 12, 24, 30 or 60 do not. At 25
+  whatever travels goes in visible steps.
+- **Small steps.** What has sharp or fine detail (a train's doors and windows) moves at most
+  about 5 pixels a frame, or it seems to glitter: give it more time or less way to go. Small
+  quick things need soft ends and a length of several steps, as the drops of `motion.rain` have
+  (`line(..., opacity=[(o, share), ...])` draws such a fading streak).
 - **A walker's feet stay on the floor** only if the gait follows the distance:
   `d = 1.4 * seconds * t` and `s.person_center(x0 + d, y, z, facing="r", gait=d / stride())`
   (`stride(h)` for another height). About 1.3 to 1.5 units a second is a calm walk. Never
@@ -207,20 +213,23 @@ looping GIF per theme. `scripts/motion.py` has the movements, `scripts/gif.py` w
   strides). Two walkers never share a lane at the same moment.
 - **Everyone alive moves a little:** `idle=` for breathing, a shift of weight and a blink every
   loop; `beat=` for the arms of `wave`, `cheer`, `type`, `hold`, `phone` and `point` (a wave is
-  about 0.65 s a swing). One or two people act, the rest only idle.
+  about 0.75 s a swing). One or two people act, the rest only idle.
 - **Props and weather:** `food_cart(steam=t)`, `motion.steam`, `motion.rain` (drops are lines in
   the scene, so they fall behind and in front of things; `floor=` gives a roof's height), and
   `motion.ease` and `motion.pulse` for doors, lights and lids.
 - **Read the smoothness report**, of both themes. After writing, the frames are compared and every
-  sudden change is listed with its frame and pixel. A `jump` or a `flash` is almost always a paint order that
+  sudden change is listed with its frame and pixel. `glitter` is the share of all change that
+  is undone one frame later: under 5% where people stand and rain falls, 20 to 25% while a train
+  full of windows passes. More than that in a calm scene means something flickers. A `jump` or a `flash` is almost always a paint order that
   flips (two things too close, a cycle) or something that appears: crop those frames, fix the
   scene, write again. The only ones that may stay are real, such as the gap between two train
   cars passing a dark tunnel. Then watch 8 to 12 consecutive frames zoomed in on each person.
 - **Light:** a GIF stores only the pixels that change, so a still camera and a still background
-  keep 100 frames at 800 pixels near 1 MB. Keep each under about 1.5 MB. GIFs are flattened on
+  keep 150 to 200 frames at 900 to 1000 pixels near 2 MB; do not go much over. GIFs are flattened on
   the exact `--bg`, so place them only on the page ground. Pair every GIF with the still SVG for
   readers who prefer reduced motion (`references/blog-embed.md`). Writing both themes takes
-  about a minute; for a quick look call `iso.write_gif` with `themes=("dark",), width=400`.
+  about a minute and a half; for a quick look call `iso.write_gif` with `frames=30,
+  themes=("dark",), width=400`.
 
 ## API (`scripts/iso.py`)
 
@@ -240,8 +249,8 @@ parts made in different places; `soft=True` for the three line weights a person 
 
 ## Requirements
 
-Python 3 with `cairosvg` and `Pillow` (`pip install cairosvg pillow` if missing). Nothing
-else: no network, no key.
+Python 3 with `cairosvg` and `Pillow`, and `numpy` for GIFs (`pip install cairosvg pillow numpy`
+if missing). Nothing else: no network, no key.
 
 `references/related-work.md` notes what other isometric skills and engines exist and why
 this one draws in code.

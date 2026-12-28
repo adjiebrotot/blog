@@ -129,18 +129,23 @@ thing with `rig.box`, `rig.tube` or `rig.solid` between or below them.
   shoulder, the neck in the head). A shell may contain what it covers (the hair cap over the
   crown, the shirt over the trousers' waistband). Two solids that cross without one
   containing the other will sort wrongly: move one.
-- **A step of more than about 0.03 between two surfaces makes a line**; less reads as one
-  piece. Use that on purpose: the fringe overhangs to show its edge, the hijab's shell sits
+- **A step of more than about 0.05 between two surfaces makes a line**, in full strength from
+  0.2; less reads as one piece. Use that on purpose: the fringe overhangs to show its edge, the hijab's shell sits
   just behind the face.
 - **Rings are cheap, parts are not.** A solid is one path however round it is, so shape it with
   a few well placed rings (4 to 7) rather than with more solids. Skip parts that are always
   hidden, and prefer `paint` to new geometry for small things. A person is about 60 to 150
-  sortable parts and 16 to 28 KB of SVG.
+  sortable parts and 18 to 31 KB of SVG.
 - **Wrapped things say so.** A garment, a cap or a scarf round another solid passes `over=[...]`
   (`Scene.layer`); without it the depth test decides patch by patch, and in an animation the
   answer can flip.
-- **Paint goes under the contour lines.** The renderer draws a solid's fill, then its paint,
-  then its lines; do not work around that by drawing outlines as paint.
+- **Paint goes under the contour lines.** The renderer draws the ink of the whole figure first,
+  as one wide stroke behind it, then each solid's fill, its paint and its thin lines on top; do
+  not work around that by drawing outlines as paint.
+- **A figure is painted in one go.** The sorter keeps a person's parts together and lets
+  something in between only where it really passes between them (a table edge, an armrest).
+  Things a person holds belong to the figure: draw them, handles and straps included, inside
+  `rig.sc.outline(rig.ol, soft=True)`, or they cut it in two.
 
 ## Checking a change
 

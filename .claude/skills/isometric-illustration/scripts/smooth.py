@@ -43,6 +43,7 @@ def mixw(a, b, t):
 
 
 # ── curves ───────────────────────────────────────────────────────────────
+TIGHT = 1.0              # factor on how far a fitted curve may lie off its points (a film needs less: see gif.py)
 PLACES = 1               # decimals of a coordinate: 0.05 px off at most, and a third less to download than with 2
 
 
@@ -147,6 +148,7 @@ def curve(pts, closed=False, tol=0.09, corner=48.0):
         q.pop()
     if len(q) < 2:
         return ""
+    tol *= TIGHT
     if closed and len(q) > 3:
         # start at the point furthest from the first one, so both halves simplify evenly
         ax, ay = q[0]
@@ -417,24 +419,6 @@ def dense(pts, step, closed):
     return out
 
 
-class Shape:
-    """Closed outlines that together bound a region (it may overlap itself)."""
-
-    def __init__(self, loops):
-        self.edges = [(a, b) for lp in loops for a, b in zip(lp, lp[1:] + lp[:1]) if a[1] != b[1]]
-
-    def covers(self, x, y):
-        w = 0
-        for (ax, ay), (bx, by) in self.edges:
-            if ay <= y < by:
-                if (bx - ax) * (y - ay) > (x - ax) * (by - ay):
-                    w += 1
-            elif by <= y < ay:
-                if (bx - ax) * (y - ay) < (x - ax) * (by - ay):
-                    w -= 1
-        return w != 0
-
-
 # ── lofts ────────────────────────────────────────────────────────────────
 def refine(rings, sub):
     """Spline the profile: sub fine rings per interval, through every ring."""
@@ -690,11 +674,36 @@ class Solid:
                         ks.append(k)
                 pieces.append(ks); hit.append(f)
         if pieces:
+            self._poly([[at[k] for k in lp] for lp in loops(pieces)], hit, mat, opacity or 1, "cover")
+
+    def band(self, z0, z1, mat, opacity=None):
+        """Paint what lies between two heights, on a body built in any direction."""
+        pieces, at, hit = [], {}, []
+        for f in self.polys:
+            ps = [self.B[i] for i in f[0]]
+            for z, up in ((z0, 1), (z1, -1)):
+                out = []
+                for a, b in zip(ps, ps[1:] + ps[:1]):
+                    u, v = (a[2] - z) * up, (b[2] - z) * up
+                    if u >= 0:
+                        out.append(a)
+                    if (u < 0) != (v < 0):
+                        out.append(_lerp(a, b, u / (u - v)) if a < b else _lerp(b, a, v / (v - u)))
+                ps = out
+            ks = []
+            for p in ps:
+                k = (round(p[0], 6), round(p[1], 6), round(p[2], 6))
+                at[k] = p
+                if not ks or ks[-1] != k:
+                    ks.append(k)
+            if len(set(ks)) > 2:
+                pieces.append(ks); hit.append(f)
+        if pieces:
             self._poly([[at[k] for k in lp] for lp in loops(pieces)], hit, mat, opacity or 1)
 
-    def _poly(self, lps, hit, mat, op):
+    def _poly(self, lps, hit, mat, op, kind="poly"):
         if lps:
-            self.marks.append(("poly", [[self.to_w(p) for p in lp] for lp in lps], mat, op, hit[len(hit) // 2][1]))
+            self.marks.append((kind, [[self.to_w(p) for p in lp] for lp in lps], mat, op, hit[len(hit) // 2][1]))
 
     def _line(self, run, hit, s):
         if len(run) > 1:

@@ -62,7 +62,8 @@ the OG card as usual. Move the crop with `og_position:` if the subject sits off-
 
 ## GIFs
 
-GIFs are at most 800 pixels wide, wider than the text column, so they stay sharp there.
+GIFs are drawn at twice the size of the SVG, at most 1000 pixels wide, so they stay sharp on
+dense screens.
 GIF transparency is one bit, so anti-aliased edges would halo: `write_gif` flattens every
 frame on the theme's exact `--bg` (`#0F1728` dark, `#F0F4FF` light). Place a GIF only on the
 page ground, and give readers who prefer reduced motion the still SVG instead:
@@ -82,10 +83,10 @@ The CSS hides the stills by default and swaps them in, one per theme, under
 ## Budget
 
 - SVG: a busy scene is 150 to 300 KB raw and 35 to 60 KB gzipped (GitHub Pages compresses
-  SVG). The example station is 156 KB raw, 34 KB gzipped; the supermarket, with some 200
-  products, 548 KB raw and 74 KB gzipped. People cost 16 to 28 KB raw each (curly hair the
+  SVG). The example station is 163 KB raw, 32 KB gzipped; the supermarket, with some 200
+  products, 568 KB raw and 73 KB gzipped. People cost 18 to 31 KB raw each (curly hair the
   most) and every product a little, so trim product counts first if a scene is far heavier.
-- GIF: under about 1.5 MB (the two animated examples are about 1 MB per theme). Only pixels
-  that change cost anything, so move fewer things, or lower `FRAMES` (keep 25 frames a
-  second) or the `width` in `write_gif`, if it is over.
+- GIF: about 2 MB (the two animated examples are 1.9 to 2.1 MB per theme). Only pixels that
+  change cost anything, so if it is over, move fewer things, or lower `FRAMES` (keep 50 frames
+  a second) or the `width` in `write_gif` (800 saves about a quarter).
 - Card WebP: usually 60 to 150 KB.

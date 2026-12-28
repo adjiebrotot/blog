@@ -5,6 +5,7 @@ y 2.7 and benches from y 3.3. The loop closes unseen: at t = 0 the train is
 in the tunnel, each walker starts over behind a panel, and what they walk
 in between is measured in their own strides, so no foot slides."""
 import sys, os; sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from math import cos, pi, sin
 from models import bench, bin as litter_bin, atm, tree
 from motion import stride
 
@@ -12,7 +13,7 @@ TITLE = "Train passing a station"
 DESC = ("Isometric station: a train at the platform, people walking both ways, a woman reading on a bench, "
         "a canopy and a departure board.")
 UNIT = 24
-FRAMES, FPS = 125, 25           # a 5 second loop
+FRAMES, FPS = 200, 50           # a 4 second loop
 STILL_T = 0.45
 
 L = 16
@@ -44,7 +45,7 @@ def portals(s):
 
 
 def train(s, t):
-    """3 cars travelling +x; every piece is clipped to [X0, X1] so the train
+    """2 cars travelling +x; every piece is clipped to [X0, X1] so the train
     slides out of one portal and into the other."""
     def cbox(x, y, z, w, d, h, mat, **kw):
         a, b = max(x, X0), min(x + w, X1)
@@ -61,8 +62,8 @@ def train(s, t):
         if out:
             s.face_mark(X0, y, z, "l", out, on=on)
 
-    tx = -22 + t * 44
-    for c in range(3):
+    tx = -16.3 + t * 33.4
+    for c in range(2):
         x0 = tx + c * 6.5
         y0, d = -2.75, 1.9
         for bx in (0.6, 4.4):                                        # bogies
@@ -80,12 +81,25 @@ def train(s, t):
             cmarks(body, x0, sh, y0 + d, 0.4)
             for rx in (1.6, 3.8):                                    # roof units
                 cbox(x0 + rx, y0 + 0.5, 0.4 + CAR_H, 0.9, 0.9, 0.22, "steel", top="metal")
-        if c == 2 and X0 < x0 + 6.2 < X1 - 0.6:                      # lead car nose
-            n = s.box(x0 + 6.2, y0 + 0.1, 0.4, 0.5, d - 0.2, CAR_H - 0.1, "brand", snap=False)
-            s.face_mark(x0 + 6.7, y0 + 0.1, 0.4, "r", [("rect", 0.2, 1.6, d - 0.6, 0.9, "glass"),
-                        ("ell", 0.3, 0.6, 0.12, 0.12, "!light_on"), ("ell", d - 0.5, 0.6, 0.12, 0.12, "!light_on"),
-                        ("rect", 0, 1.05, d - 0.2, 0.12, "gold")], on=n)
-            s.line([(x0 + 4.0, y0 + 0.95, 3.62), (x0 + 4.6, y0 + 0.95, 4.45), (x0 + 5.2, y0 + 0.95, 3.62)], "steel", 1.6)
+        if c == 1:                                                   # lead car nose, sliding out and in as well
+            n = cbox(x0 + 6.2, y0 + 0.1, 0.4, 0.5, d - 0.2, CAR_H - 0.1, "brand")
+            if n and x0 + 6.7 < X1:
+                s.face_mark(x0 + 6.7, y0 + 0.1, 0.4, "r", [("rect", 0.2, 1.6, d - 0.6, 0.9, "glass"),
+                            ("ell", 0.3, 0.6, 0.12, 0.12, "!light_on"), ("ell", d - 0.5, 0.6, 0.12, 0.12, "!light_on"),
+                            ("rect", 0, 1.05, d - 0.2, 0.12, "gold")], on=n)
+            deep = X0 - x0 - 6.7                                     # still in the tunnel: the front comes out of the dark
+            if 0 <= deep < 2:
+                k = (1 - deep / 2) ** 2                              # a point that far in is seen through the portal this much higher and further along
+                cut = lambda ps: [(min(a + 1.35 + deep, 3.4), min(b + 0.4 + deep, 3.4)) for a, b in ps]
+                rect = lambda a, b, w, h: cut([(a, b), (a + w, b), (a + w, b + h), (a, b + h)])
+                lamp = lambda a, b: cut([(a + 0.12 * cos(i * pi / 10), b + 0.12 * sin(i * pi / 10)) for i in range(20)])
+                sh = [(rect(0, 0, d - 0.2, CAR_H - 0.1), "brand"), (rect(0.2, 1.6, d - 0.6, 0.9), "glass"), (rect(0, 1.05, d - 0.2, 0.12), "gold"),
+                      (lamp(0.3, 0.6), "!light_on"), (lamp(d - 0.5, 0.6), "!light_on")]
+                s.face_mark(X0, -4.0, 0, "r", [("poly", ps, m, k) for ps, m in sh if min(ps)[0] < 3.39 and min(b for _, b in ps) < 3.39])
+            arm = lambda x: (x, y0 + 0.95, 4.45 - 0.83 * abs(x - x0 - 4.6) / 0.6)      # the pantograph, cut off at the portals too
+            xs = sorted(min(max(x, X0), X1) for x in (x0 + 4.0, x0 + 4.6, x0 + 5.2))
+            if xs[2] - xs[0] > 0.02:
+                s.line([arm(x) for i, x in enumerate(xs) if not i or x > xs[i - 1]], "steel", 1.6)
 
 
 def platform(s):

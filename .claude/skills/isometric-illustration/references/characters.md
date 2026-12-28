@@ -38,7 +38,7 @@ sides: `sheet.py person --kw pose="'squat'" --unit 80 --out <dir>`.
   outer silhouette; a thin line in a darker shade of a part's own colour where it passes in
   front of another part (an arm over the torso, the near leg over the far one); no line at
   all where parts meet at the same depth (hair into the forehead, sleeve into the shirt,
-  thigh into the hips). Hair, garments and limbs read as single pieces. The line gets finer
+  thigh into the hips). In between, the line fades in. Hair, garments and limbs read as single pieces. The line gets finer
   on small people (`unit * h` below 40).
 - **Detail follows size.** Below about 17 px of head the face is simple (dot eyes, a line
   mouth, no modelled nose). From there up it has eye whites, irises with a highlight, upper
@@ -87,7 +87,7 @@ of `h`).
 | `carry` | `bag`, `basket`, `briefcase`, `suitcase` (rolled behind) | in the near hand while standing. `carry_color` sets the colour |
 | `walk` | -1 to 1 | a still picture of a stride (and the phase of `run`). For an animation use `gait` |
 | `gait` | walk cycles so far | a walk whose planted foot stays put: heel, flat, roll off, with the hips and arms following. One cycle is `motion.stride(h)` = 1.3 x `h` units, so pass `distance / stride(h)`. In a still, 0 to 1 picks a moment of the step (0.05 and 0.55 are the widest) |
-| `idle` | a phase | standing or sitting: breath, a slow shift of weight, one blink per cycle (3 to 5 seconds) |
+| `idle` | a phase | standing or sitting: breath, a slow shift of weight, one soft blink per cycle (3 to 5 seconds) |
 | `beat` | a phase | the arms at work: `wave`, `cheer`, `type`, `hold`, `phone`, `point`. Any whole number of beats per loop |
 | `sit` | seat height (0.6 for an adult seat) | then `z` is the seat top. The thighs rest on the seat, the shins come down to the floor in front of it |
 
