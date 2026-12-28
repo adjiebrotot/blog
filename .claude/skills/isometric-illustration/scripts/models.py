@@ -52,6 +52,11 @@ def puffs(m, balls, mat):
     return m.tube([((x, y, z), r, (x, y, z), r, mat, "r", "r") for x, y, z, r in balls])
 
 
+def _contact(m, x, y, w, d):
+    """A soft footprint under a raised body, in its local floor plane."""
+    m.shadow_poly([(x + w * u, y + d * v, z) for u, v, z in disc(0, 0, 0, 0.5)])
+
+
 def wheel_part(m, r=0.36, width=0.12, tire="navy", hub="metal", spokes=False):
     """wheel() as a placeable part: axle along y from 0 to width, touching the
     floor, centred on x=0. Place it with rot=270 for an axle along x."""
@@ -116,6 +121,7 @@ def table(m, length=1.4, depth=0.9, height=1.1, mat="wood"):
     """Table. depth x length x height (length along y). Anchor: 'top'
     (centre of the tabletop) for things on it."""
     H, L, D = height, length, depth
+    _contact(m, D * 0.53, L * 0.53, D * 1.4, L * 1.35)
     for x0, y0 in ((0.04, 0.04), (D - 0.14, 0.04), (0.04, L - 0.14), (D - 0.14, L - 0.14)):
         m.box(x0, y0, 0, 0.1, 0.1, H - 0.08, mat)
     for x0, y0, w, d in ((0.06, 0.14, 0.04, L - 0.28), (D - 0.1, 0.14, 0.04, L - 0.28),
@@ -144,6 +150,7 @@ def desk(m, length=1.6, depth=0.8, height=1.1, mat="wood", panel="white"):
     modesty panel to the front. Anchor: 'top', 'knee' (where a chair goes:
     its back corner)."""
     H, L, D = height, length, depth
+    _contact(m, D * 0.53, L * 0.53, D * 1.4, L * 1.35)
     m.box(0.02, 0.02, 0, D - 0.04, 0.06, H - 0.06, panel)           # side panel
     ped = m.box(0.02, L - 0.5, 0, D - 0.04, 0.48, H - 0.06, panel)  # drawer pedestal
     m.mark(ped, "back", [("rect", 0.04, 0.06 + i * 0.32, 0.4, 0.28, ("~", panel, 0.93)) for i in range(3)]
@@ -315,6 +322,7 @@ def food_cart(m, length=2.6, color="coral", canopy=True, steam=None):
     canopy. steam: a phase, to animate the pot's steam. 1.2 x length x 3.5. Anchors: 'seller' (at the +y end, facing +x,
     in view), 'seller_back' (behind it, at -x), 'customer' (facing -x)."""
     L, D = length, 1.2
+    _contact(m, D * 0.55, L * 0.52, D * 1.55, L * 1.23)
     for lx, ly in ((0.1, 0.1), (D - 0.25, 0.1), (0.1, L - 0.25), (D - 0.25, L - 0.25)):
         m.box(lx, ly, 0, 0.15, 0.15, 0.5, "steel")
     body = m.box(0, 0, 0.5, D, L, 1.1, "white", top="paper")
@@ -497,6 +505,7 @@ def car(m, color="sky", length=3.8, width=1.7):
     """Car, its nose at +x. length x width x 1.6. Headlights at the front,
     tail lights at the back, windows and door lines all round."""
     L, Wd = length, width
+    _contact(m, L * 0.52, Wd * 0.53, L * 1.2, Wd * 1.4)
     for cx in (0.9, L - 0.9):
         wheel(m, cx, 0.36, 0.36, -0.14, 0.0)
         wheel(m, cx, 0.36, 0.36, Wd, Wd + 0.14)
@@ -529,6 +538,7 @@ def car(m, color="sky", length=3.8, width=1.7):
 def motorbike(m, color="red"):
     """Step-through scooter, the front wheel at +x. 1.8 x 0.5 x 1.2.
     Anchor: 'rider' (standing beside it, at -y, facing +x)."""
+    _contact(m, 0.92, 0.28, 2.15, 0.84)
     wheel(m, 0.24, 0.24, 0.24, 0.18, 0.32)                          # rear wheel
     wheel(m, 1.56, 0.24, 0.24, 0.18, 0.32)                          # front wheel
     body = m.box(0.48, 0.1, 0.3, 0.5, 0.34, 0.45, color)            # rear body over the engine

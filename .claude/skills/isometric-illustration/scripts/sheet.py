@@ -14,7 +14,7 @@ top, light below) and prints the parts that pass through each other.
 facing r, l, ul and ur: the sheet for a new pose, hair style or outfit. Use
 --unit 80 or more to see the face at full detail.
 """
-import argparse, ast, importlib.util, io, sys
+import argparse, ast, importlib.util, sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -35,14 +35,10 @@ def load(spec):
 
 
 def render(build, unit, scale=1.0):
-    import cairosvg
     from PIL import Image
-    ims = []
-    for theme in ("dark", "light"):
-        sc = iso.Scene(unit=unit)
-        build(sc)
-        png = cairosvg.svg2png(bytestring=sc.svg(theme).encode(), background_color=iso.PALETTES[theme]["_bg"], scale=scale)
-        ims.append(Image.open(io.BytesIO(png)).convert("RGB"))
+    sc = iso.Scene(unit=unit)
+    build(sc)
+    ims = [iso.rasterize(sc.svg(theme), iso.PALETTES[theme]["_bg"], scale=scale) for theme in ("dark", "light")]
     out = Image.new("RGB", (max(i.width for i in ims), sum(i.height for i in ims)))
     out.paste(ims[0], (0, 0)); out.paste(ims[1], (0, ims[0].height))
     return out, sc

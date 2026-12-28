@@ -42,6 +42,6 @@ def build(s, t=0.1):
 if __name__ == "__main__":
     from iso import write_gif, write_pair
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
-    print(write_pair(build, "rainy-stall", out, unit=UNIT, title=TITLE, desc=DESC))
+    print(write_pair(build, "rainy-stall", out, unit=UNIT, snap=None, title=TITLE, desc=DESC))
     if "--gif" in sys.argv:
         print(write_gif(build, "rainy-stall", out, frames=FRAMES, fps=FPS, unit=UNIT, title=TITLE))
